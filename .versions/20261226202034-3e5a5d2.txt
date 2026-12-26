@@ -1,0 +1,17 @@
+Backgrounds-BFm2rPgD.js
+Classes-QVOawzbt.js
+Dice-BJHgS1vG.js
+EntryForms-BxxUF16M.js
+Feats-CGFtSZKS.js
+Library-Bf_nUc6C.js
+Monsters-Dzd3HvWB.js
+Races-ByJE4qbX.js
+Spells-ySzaybe-.js
+backgrounds-CfTOibnU.js
+feats-De70e9Wr.js
+index-Cohn7sD6.css
+index-l4EADNuR.js
+items-B-TZVBMA.js
+match-CSIoQv76.js
+monsters-B_T6w63K.js
+spells--cJ7PORt.js
