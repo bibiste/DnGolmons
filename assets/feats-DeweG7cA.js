@@ -1,0 +1,565 @@
+const e=[{id:"ft-grappler",fr:"Empoigneur",en:"Grappler",src:"srd",prereq:{fr:"Force 13",en:"Strength 13"},desc:{fr:`La pratique a fait de vous un adversaire coriace quand une empoignade éclate. Vous recevez les bénéfices suivants :
+
+- Vous avez l’avantage aux jets d’attaque contre une créature que vous agrippez.
+- Vous pouvez consacrer votre action à tenter d’immobiliser une créature que vous agrippez. Pour ce faire, effectuez un autre test de lutte. En cas de réussite, vous et la créature êtes tous deux entravés tant que vous l’agrippez.`,en:`You’ve developed the Skills necessary to hold your own in close--quarters Grappling. You gain the following benefits:
+
+- You have advantage on Attack Rolls against a creature you are Grappling.
+- You can use your action to try to pin a creature Grappled by you. To do so, make another grapple check. If you succeed, you and the creature are both Restrained until the grapple ends.`},alt:"Lutteur"},{id:"ftx-aberrant-dragonmark",fr:"Aberrant Dragonmark",en:"Aberrant Dragonmark",src:"Eberron",ability:"+1 CON",prereq:{fr:"Aucune autre marque draconique",en:"No other dragonmark"},desc:{fr:`- Ta marque t’apprend un tour de magie et un sort de niveau 1, pris tous deux dans la liste de l’ensorceleur. La Constitution est leur caractéristique d’incantation.
+- Le sort de niveau 1 se lance par la marque, sans emplacement. Il te faut un repos court ou long avant de repasser par elle.
+- À chaque lancer par la marque, tu peux dépenser un de tes dés de vie et le lancer. Résultat pair : tu gagnes ce nombre de PV temporaires.
+- Résultat impair : une créature tirée au hasard à 9 m ou moins de toi, toi exclu, subit ce nombre de dégâts de force. S’il n’y a personne à portée, c’est toi qui les subis.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Your mark teaches you one cantrip and one 1st-level spell, both taken from the sorcerer list. Constitution is their spellcasting ability.
+- The 1st-level spell goes through the mark, with no spell slot. You need a short or long rest before you use the mark this way again.
+- Each time you cast through the mark, you may spend one of your Hit Dice and roll it. Even result: you gain that many temporary hit points.
+- Odd result: a random creature within 30 feet of you, yourself excluded, takes that much force damage. If nobody is in range, you take it instead.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-actor",fr:"Comédien",en:"Actor",src:"MdJ",ability:"+1 CHA",desc:{fr:`- Quand tu joues le rôle d’un autre, tes tests de Charisme (Représentation ou Supercherie) ont l’avantage.
+- Tu reproduis la voix d’une personne ou les bruits d’une créature, à condition de les avoir écoutés au moins 1 minute.
+- Un auditeur perce l’imitation à jour si son test de Sagesse (Perspicacité) l’emporte sur ton test de Charisme (Supercherie).
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When you play the part of someone else, your Charisma (Deception or Performance) checks have advantage.
+- You reproduce a person’s voice or a creature’s noises, provided you have listened to them for 1 minute or more.
+- A listener sees through the imitation if their Wisdom (Insight) check beats your Charisma (Deception) check.
+- Ability score increase: 20 at most.`},resume:!0,page:166},{id:"ftx-adept-of-the-black-robes",fr:"Adept of the Black Robes",en:"Adept of the Black Robes",src:"Dragonlance",prereq:{fr:"Niveau 4, don Initiate of High Sorcery (Nuitari)",en:"Level 4, Initiate of High Sorcery (Nuitari)"},desc:{fr:`- Tu apprends un sort de niveau 2 de ton choix, de l’école d’enchantement ou de nécromancie.
+- Tu le lances sans emplacement une fois par repos long. Tes emplacements de niveau suffisant permettent de le lancer davantage.
+- Énergie vitale détournée : quand une créature à 18 m ou moins de toi rate sa sauvegarde contre un de tes sorts qui infligent des dégâts, tu peux dépenser des dés de vie, au plus autant que le niveau du sort.
+- Lance ces dés : leur total s’ajoute aux dégâts que subit cette créature, et elle seule.`,en:`- You learn one 2nd-level spell of your choice, from the enchantment or necromancy school.
+- You cast it without a spell slot once per long rest. Slots of a high enough level let you cast it more often.
+- Diverted life force: when a creature within 60 feet of you fails its saving throw against one of your damaging spells, you may spend Hit Dice, no more than the spell’s level.
+- Roll those dice: their total is added to the damage that creature takes, and to no one else.`},resume:!0},{id:"ftx-adept-of-the-red-robes",fr:"Adept of the Red Robes",en:"Adept of the Red Robes",src:"Dragonlance",prereq:{fr:"Niveau 4, don Initiate of High Sorcery (Lunitari)",en:"Level 4, Initiate of High Sorcery (Lunitari)"},desc:{fr:`- Tu apprends un sort de niveau 2 de ton choix, de l’école d’illusion ou de transmutation.
+- Tu le lances sans emplacement une fois par repos long. Tes emplacements de niveau suffisant permettent de le lancer davantage.
+- Équilibre magique : si le d20 d’un jet d’attaque ou d’un test de caractéristique affiche 9 ou moins, tu peux décider qu’il vaut 10.
+- L’équilibre magique sert autant de fois que ton bonus de maîtrise ; un repos long rend toutes les utilisations.`,en:`- You learn one 2nd-level spell of your choice, from the illusion or transmutation school.
+- You cast it without a spell slot once per long rest. Slots of a high enough level let you cast it more often.
+- Magical balance: if the d20 of an attack roll or ability check shows 9 or lower, you may decide that it counts as 10.
+- Magical balance works a number of times equal to your proficiency bonus; a long rest restores every use.`},resume:!0},{id:"ftx-adept-of-the-white-robes",fr:"Adept of the White Robes",en:"Adept of the White Robes",src:"Dragonlance",prereq:{fr:"Niveau 4, don Initiate of High Sorcery (Solinari)",en:"Level 4, Initiate of High Sorcery (Solinari)"},desc:{fr:`- Tu apprends un sort de niveau 2 de ton choix, de l’école d’abjuration ou de divination.
+- Tu le lances sans emplacement une fois par repos long. Tes emplacements de niveau suffisant permettent de le lancer davantage.
+- Protection magique, en réaction : toi ou une créature que tu vois à 9 m ou moins de toi subit des dégâts, et tu dépenses un emplacement de sort pour l’en protéger.
+- Ces dégâts baissent de 1d6 par niveau de l’emplacement dépensé, plus ton modificateur de caractéristique d’incantation.`,en:`- You learn one 2nd-level spell of your choice, from the abjuration or divination school.
+- You cast it without a spell slot once per long rest. Slots of a high enough level let you cast it more often.
+- Magical protection, as a reaction: you or a creature you can see within 30 feet of you takes damage, and you spend a spell slot to shield it.
+- That damage drops by 1d6 per level of the slot spent, plus your spellcasting ability modifier.`},resume:!0},{id:"ftx-agent-of-order",fr:"Agent of Order",en:"Agent of Order",src:"Planescape",ability:"+1 au choix",prereq:{fr:"Niveau 4, don Scion of the Outer Planes (plan loyal)",en:"Level 4, Scion of the Outer Planes (Lawful)"},desc:{fr:`- Frappe de stase : une fois par tour, quand tu infliges des dégâts à une créature à 18 m ou moins de toi, tu peux la figer un instant.
+- Elle subit 1d8 dégâts de force de plus et fait un jet de sauvegarde de Sagesse. En cas d’échec, elle est entravée jusqu’au début de ton prochain tour.
+- Tu disposes d’autant de frappes que ton bonus de maîtrise ; un repos long les rend toutes.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Stasis strike: once per turn, when you deal damage to a creature within 60 feet of you, you can freeze it for a moment.
+- It takes 1d8 extra force damage and makes a Wisdom saving throw. On a failure, it is restrained until the start of your next turn.
+- You have as many strikes as your proficiency bonus; a long rest restores them all.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-alert",fr:"Vigilant",en:"Alert",src:"MdJ",desc:{fr:`- Tu gagnes +5 à l’initiative.
+- Tant que tu es conscient, personne ne peut te surprendre.
+- Un assaillant que tu ne vois pas n’en tire aucun avantage à ses jets d’attaque contre toi.`,en:`- You gain +5 to initiative.
+- As long as you are conscious, nobody can surprise you.
+- An attacker you can’t see draws no advantage from it on attack rolls against you.`},resume:!0,page:170},{id:"ftx-artificer-initiate",fr:"Artificier en herbe",en:"Artificer Initiate",src:"Tasha",desc:{fr:`- Tu apprends un tour de magie et un sort de niveau 1, tous deux tirés de la liste de l’artificier ; tu les lances avec l’Intelligence.
+- Le sort de niveau 1 se lance une fois sans emplacement par repos long ; le reste du temps, il utilise tes emplacements.
+- Tu maîtrises aussi un type d’outils d’artisan au choix. Ces outils te servent de focaliseur pour tous tes sorts basés sur l’Intelligence.`,en:`- You learn a cantrip and a 1st-level spell, both taken from the artificer list; you cast them with Intelligence.
+- The 1st-level spell can be cast once per long rest with no slot; the rest of the time, it uses your slots.
+- You also gain proficiency with any one kind of artisan’s tools. Those tools serve as your focus for all your Intelligence-based spells.`},resume:!0,page:79},{id:"ftx-athlete",fr:"Athlète",en:"Athlete",src:"MdJ",ability:"+1 FOR/DEX",desc:{fr:`- Quand tu es à terre, te relever ne te prend que 1,50 m de déplacement.
+- Grimper ne te ralentit plus : aucun déplacement supplémentaire à payer.
+- Pour un saut avec élan, en longueur comme en hauteur, 1,50 m de course suffit au lieu de 3 m.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When you are prone, getting up takes only 5 feet of your movement.
+- Climbing no longer slows you: there is no extra movement to pay.
+- For a running jump, long or high, a 5-foot run-up is enough instead of 10 feet.
+- Ability score increase: 20 at most.`},resume:!0,page:165},{id:"ftx-baleful-scion",fr:"Baleful Scion",en:"Baleful Scion",src:"Planescape",ability:"+1 au choix",prereq:{fr:"Niveau 4, don Scion of the Outer Planes (plan mauvais)",en:"Level 4, Scion of the Outer Planes (Evil)"},desc:{fr:`- Étreinte de l’avarice : une fois par tour, quand tu infliges des dégâts à une créature à 18 m ou moins de toi, tu peux lui voler de la vie.
+- Elle subit en plus 1d6 + ton bonus de maîtrise en dégâts nécrotiques, et tu récupères autant de PV que ces dégâts nécrotiques.
+- Tu peux le faire autant de fois que ton bonus de maîtrise ; un repos long rend toutes les utilisations.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Grasp of avarice: once per turn, when you deal damage to a creature within 60 feet of you, you can steal life from it.
+- It takes an extra 1d6 + your proficiency bonus necrotic damage, and you regain as many hit points as that necrotic damage.
+- You can do this a number of times equal to your proficiency bonus; a long rest restores every use.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-bountiful-luck",fr:"Chance abondante",en:"Bountiful Luck",src:"Xanathar",prereq:{fr:"Halfelin",en:"Halfling"},desc:{fr:`- Un allié que tu vois à 9 m ou moins obtient un 1 sur le d20 pour une attaque, un test de caractéristique ou une sauvegarde : avec ta réaction, tu lui fais relancer ce dé.
+- Il garde obligatoirement le nouveau résultat.
+- Contrepartie : ton trait racial Chanceux te fait défaut jusqu’à la fin de ton tour suivant.`,en:`- An ally you can see within 30 feet gets a 1 on the d20 for an attack, an ability check or a save: with your reaction, you have them reroll that die.
+- They are bound to the new result.
+- The price: your racial Lucky trait is out of reach until your next turn ends.`},resume:!0,page:72},{id:"ftx-cartomancer",fr:"Cartomancer",en:"Cartomancer",src:"BoMT",prereq:{fr:"Niveau 4, aptitude Incantations ou Magie de pacte",en:"Level 4, Spellcasting or Pact Magic feature"},desc:{fr:`- Un jeu de cartes peut te servir de focaliseur d’incantation.
+- Tours de cartes : tu apprends Prestidigitation. Lancé sous couvert d’un tour de cartes, le sort ne laisse voir ni sa composante verbale ni sa composante somatique.
+- As caché : après un repos long, tu places dans une carte un sort de la liste de ta classe que tu es capable de lancer et dont le temps d’incantation est de 1 action.
+- Le sort tient 8 heures dans la carte. D’ici là, une action bonus suffit pour brandir la carte et lancer ce sort ; elle redevient ensuite une carte ordinaire.
+- Tu ne prépares qu’une carte par repos long.`,en:`- A deck of cards can serve as your spellcasting focus.
+- Card tricks: you learn prestidigitation. Cast under cover of a card trick, the spell shows neither its verbal nor its somatic component.
+- Hidden ace: after a long rest, you place in a card one spell from your class’s list that you are able to cast and that has a casting time of 1 action.
+- The spell keeps for 8 hours inside the card. Until then, a bonus action is enough to flourish the card and cast that spell; it then turns back into an ordinary card.
+- You prepare only one card per long rest.`},resume:!0},{id:"ftx-charger",fr:"Expert de la charge",en:"Charger",src:"MdJ",desc:{fr:`- Après l’action Foncer (se précipiter), ton action bonus te permet une attaque d’arme au corps à corps ou une bousculade.
+- Avec au moins 3 m parcourus en ligne droite juste avant, elle devient plus forte : l’attaque gagne +5 aux dégâts si elle touche, ou la bousculade réussie repousse la cible de 3 m au plus.`,en:`- After the Dash action, your bonus action allows one melee weapon attack or one shove.
+- With at least 10 feet covered in a straight line right before, it gets stronger: the attack gains +5 damage if it hits, or the successful shove pushes the target up to 10 feet away.`},resume:!0,page:167},{id:"ftx-chef",fr:"Chef cuisinier",en:"Chef",src:"Tasha",ability:"+1 CON/SAG",desc:{fr:`- Tu maîtrises les ustensiles de cuisinier.
+- Pendant un repos court, avec ces ustensiles et des ingrédients, tu cuisines pour 4 + ton bonus de maîtrise créatures. Celles qui mangent et dépensent au moins un dé de vie pour se soigner regagnent 1d8 PV de plus à la fin du repos.
+- En une heure de travail, ou à la fin d’un repos long, tu prépares autant de gourmandises que ton bonus de maîtrise. Elles se conservent 8 heures.
+- Manger une gourmandise demande une action bonus et donne des PV temporaires égaux à ton bonus de maîtrise.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You are proficient with cook’s utensils.
+- During a short rest, with those utensils and ingredients, you cook for 4 + your proficiency bonus creatures. Those who eat and spend at least one Hit Die to heal recover 1d8 more hit points when the rest ends.
+- In one hour of work, or at the end of a long rest, you prepare as many treats as your proficiency bonus. They keep for 8 hours.
+- Eating a treat takes a bonus action and gives your proficiency bonus in temporary hit points.
+- Ability score increase: 20 at most.`},resume:!0,page:79},{id:"ftx-cohort-of-chaos",fr:"Cohort of Chaos",en:"Cohort of Chaos",src:"Planescape",ability:"+1 au choix",prereq:{fr:"Niveau 4, don Scion of the Outer Planes (plan chaotique)",en:"Level 4, Scion of the Outer Planes (Chaotic)"},desc:{fr:`- Éruption chaotique : dès que le d20 d’un de tes jets d’attaque ou de sauvegarde donne 1 ou 20, tu lances 1d4 sur la table des éruptions chaotiques.
+- L’effet tiré commence aussitôt et dure jusqu’à la fin de ton prochain tour.
+- Les quatre effets sont courts et imprévisibles : aider tes alliés, blesser ou gêner les créatures proches, ou te téléporter à faible distance.
+- Augmentation de caractéristique : 20 au maximum.
+- À compléter : le détail des quatre effets du d4 est dans le livre (Planescape).`,en:`- Chaotic flare: as soon as the d20 of one of your attack rolls or saving throws shows 1 or 20, you roll 1d4 on the chaotic flares table.
+- The effect you roll starts at once and lasts until the end of your next turn.
+- The four effects are brief and unpredictable: helping your allies, hurting or hindering nearby creatures, or teleporting you a short distance.
+- Ability score increase: 20 at most.
+- To complete: the details of the four d4 effects are in the book (Planescape).`},resume:!0},{id:"ftx-crossbow-expert",fr:"Maître-arbalétrier",en:"Crossbow Expert",src:"MdJ",desc:{fr:`- La propriété de chargement ne limite plus les arbalètes que tu maîtrises.
+- Un ennemi à 1,50 m ou moins ne gêne plus tes attaques à distance : pas de désavantage.
+- Si l’action Attaquer te sert à frapper avec une arme à une main, ton action bonus te donne une attaque avec l’arbalète de poing chargée que tu tiens.
+- À noter : l’erratum officiel n’exige plus que l’arbalète de poing soit déjà chargée.`,en:`- The loading property no longer limits crossbows you are proficient with.
+- An enemy within 5 feet no longer hampers your ranged attacks: no disadvantage.
+- If you use the Attack action to strike with a one-handed weapon, your bonus action gives you one attack with the loaded hand crossbow you are holding.
+- Note: the official erratum no longer requires the hand crossbow to be loaded beforehand.`},resume:!0,page:168},{id:"ftx-crusher",fr:"Broyeur",en:"Crusher",src:"Tasha",ability:"+1 FOR/CON",desc:{fr:`- Une fois par tour, quand ton attaque inflige des dégâts contondants, tu peux déplacer la cible de 1,50 m vers un espace libre, si elle ne te dépasse pas de plus d’une catégorie de taille.
+- Un coup critique contondant ouvre la garde de la cible : jusqu’au début de ton prochain tour, tous les jets d’attaque contre elle ont l’avantage.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Once per turn, when your attack lands with bludgeoning damage, you can shift the target 5 feet into a free space, as long as it is at most one size category above yours.
+- A bludgeoning critical hit opens up the target’s guard: until your next turn starts, every attack roll against it has advantage.
+- Ability score increase: 20 at most.`},resume:!0,page:79},{id:"ftx-defensive-duelist",fr:"Duelliste défensif",en:"Defensive Duelist",src:"MdJ",prereq:{fr:"Dextérité 13",en:"Dexterity 13"},desc:{fr:`- Un coup au corps à corps te touche alors que tu manies une arme de finesse que tu maîtrises : ta réaction ajoute ton bonus de maîtrise à ta CA contre cette attaque.
+- Si ta CA dépasse alors le jet, le coup te rate.`,en:`- A melee blow hits you while you are using a finesse weapon you are proficient with: your reaction adds your proficiency bonus to your AC against that attack.
+- If your AC now exceeds the roll, the blow misses you.`},resume:!0,page:167},{id:"ftx-divinely-favored",fr:"Divinely Favored",en:"Divinely Favored",src:"Dragonlance",prereq:{fr:"Niveau 4, campagne Dragonlance",en:"Level 4, Dragonlance campaign"},desc:{fr:`- Tu apprends trois choses : un tour de magie de clerc, le sort Augure et un sort de niveau 1 qui dépend de ton alignement.
+- Liste du sort de niveau 1 : clerc si tu es bon, druide si tu es neutre, occultiste si tu es mauvais.
+- Augure et le sort de niveau 1 se lancent chacun une fois sans emplacement ; un repos long rend ces deux utilisations.
+- Tu peux aussi les lancer avec tes emplacements de niveau suffisant.
+- Intelligence, Sagesse ou Charisme : tu choisis la caractéristique d’incantation en prenant le don.`,en:`- You learn three things: a cleric cantrip, the augury spell and a 1st-level spell that depends on your alignment.
+- List for the 1st-level spell: cleric if you are good, druid if you are neutral, warlock if you are evil.
+- Augury and the 1st-level spell can each be cast once without a spell slot; a long rest restores both uses.
+- You can also cast them with your slots of a high enough level.
+- Intelligence, Wisdom or Charisma: you choose the spellcasting ability when you take the feat.`},resume:!0},{id:"ftx-dragon-fear",fr:"Peur du dragon",en:"Dragon Fear",src:"Xanathar",ability:"+1 FOR/CON/CHA",prereq:{fr:"Sangdragon",en:"Dragonborn"},desc:{fr:`- Tu peux dépenser une utilisation de ton souffle pour rugir au lieu de cracher.
+- Chaque créature de ton choix à 9 m ou moins doit tenter une sauvegarde de Sagesse contre un DD de 8 + ton bonus de maîtrise + ton modificateur de Charisme. Celles qui ne te voient pas ou ne t’entendent pas réussissent d’office.
+- Échec : la cible est effrayée par toi pendant 1 minute. Chaque fois qu’elle subit des dégâts, elle retente la sauvegarde et se libère si elle réussit.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You can spend one use of your breath weapon to roar instead of breathing.
+- Every creature you choose within 30 feet makes a Wisdom saving throw, DC 8 + your proficiency bonus + your Charisma modifier. Those that can’t see you or can’t hear you succeed automatically.
+- Failure: the target is frightened of you for 1 minute. Each time it takes damage, it tries the save again and breaks free if it succeeds.
+- Ability score increase: 20 at most.`},resume:!0,page:74},{id:"ftx-dragon-hide",fr:"Cuir de dragon",en:"Dragon Hide",src:"Xanathar",ability:"+1 FOR/CON/CHA",prereq:{fr:"Sangdragon",en:"Dragonborn"},desc:{fr:`- Sans armure, ta CA vaut 13 + ton modificateur de Dextérité ; un bouclier reste compatible.
+- Des griffes te poussent au bout des doigts. Les sortir ou les rentrer ne demande aucune action.
+- Ce sont des armes naturelles : une attaque à mains nues avec elles inflige 1d4 + ton modificateur de Force en dégâts tranchants, à la place des dégâts contondants habituels.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Without armor, your AC is 13 + your Dexterity modifier; a shield still works with it.
+- Claws grow at your fingertips. Putting them out or drawing them back takes no action.
+- They are natural weapons: an unarmed strike made with them deals slashing damage equal to 1d4 + your Strength modifier, replacing the usual bludgeoning damage.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-drow-high-magic",fr:"Haute magie drow",en:"Drow High Magic",src:"Xanathar",prereq:{fr:"Elfe (drow)",en:"Elf (drow)"},desc:{fr:`- Tu apprends Détection de la magie, à volonté et sans emplacement.
+- Tu apprends Lévitation et Dissipation de la magie : chacun se lance une fois sans emplacement par repos long.
+- Tes trois sorts reposent sur ton Charisme.`,en:`- You learn detect magic, at will and with no slot.
+- You learn levitate and dispel magic: each can be cast once per long rest with no slot.
+- All three spells rely on your Charisma.`},resume:!0,page:73},{id:"ftx-dual-wielder",fr:"Combattant à deux armes",en:"Dual Wielder",src:"MdJ",desc:{fr:`- Ta CA gagne +1 quand tes deux mains tiennent chacune une arme de corps à corps.
+- Le combat à deux armes ne t’impose plus des armes légères : n’importe quelle arme à une main de corps à corps convient.
+- Au moment de dégainer ou de ranger une arme à une main, tu peux le faire pour deux.`,en:`- With a melee weapon in each hand, your AC gains +1.
+- Two-weapon fighting no longer requires light weapons: any one-handed melee weapon will do.
+- Whenever you would draw or put away a one-handed weapon, you can do it for two.`},resume:!0,page:166},{id:"ftx-dungeon-delver",fr:"Explorateur de donjons",en:"Dungeon Delver",src:"MdJ",desc:{fr:`- Tu repères mieux les portes secrètes : avantage à la Perception (Sagesse) comme à l’Investigation (Intelligence).
+- Contre les pièges, tu as l’avantage aux sauvegardes pour les éviter ou leur résister, et leurs dégâts sont réduits de moitié (résistance).
+- Chercher des pièges ne t’oblige plus à ralentir : tu gardes une allure normale.
+- À noter : l’erratum officiel remplace ce dernier effet. À la place, voyager à allure rapide ne te donne plus le malus de -5 à la Perception passive.`,en:`- You are better at spotting secret doors: advantage on Perception (Wisdom) and Investigation (Intelligence) alike.
+- Against traps, you have advantage on saves to avoid or resist them, and their damage is halved (resistance).
+- Looking for traps no longer forces you to slow down: you keep a normal pace.
+- Note: the official erratum replaces this last benefit. Instead, traveling at a fast pace no longer gives you the -5 penalty to passive Perception.`},resume:!0,page:167},{id:"ftx-durable",fr:"Endurant",en:"Durable",src:"MdJ",ability:"+1 CON",desc:{fr:`- Chaque dé de vie lancé pour te soigner te rend au minimum deux fois ton modificateur de Constitution en PV, et jamais moins de 2.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Every Hit Die you roll to heal gives back at least double your Constitution modifier in hit points, and never less than 2.
+- Ability score increase: 20 at most.`},resume:!0,page:167},{id:"ftx-dwarven-fortitude",fr:"Vigueur naine",en:"Dwarven Fortitude",src:"Xanathar",ability:"+1 CON",prereq:{fr:"Nain",en:"Dwarf"},desc:{fr:`- En combat, prendre l’action Esquiver te permet aussi de dépenser un dé de vie.
+- Tu regagnes en PV le résultat du dé + ton modificateur de Constitution, avec un minimum de 1.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- In combat, taking the Dodge action also lets you spend a Hit Die.
+- You recover hit points equal to the die + your Constitution modifier, at least 1.
+- Ability score increase: 20 at most.`},resume:!0,page:74},{id:"ftx-eldritch-adept",fr:"Adepte occulte",en:"Eldritch Adept",src:"Tasha",prereq:{fr:"Aptitude Incantations ou Magie de pacte",en:"Spellcasting or Pact Magic feature"},desc:{fr:`- Tu apprends une invocation occulte d’occultiste au choix.
+- Celles qui ont un prérequis, quel qu’il soit, te sont fermées, sauf si tu es occultiste et que tu le remplis.
+- À chaque gain de niveau, tu peux l’échanger contre une autre invocation d’occultiste.`,en:`- You learn any one warlock Eldritch Invocation.
+- Those with a prerequisite, whatever it is, are closed to you, unless you are a warlock and satisfy it.
+- Each time you level up, you can trade it for a different warlock invocation.`},resume:!0,page:79},{id:"ftx-elemental-adept",fr:"Adepte des éléments",en:"Elemental Adept",src:"MdJ",prereq:{fr:"Capacité à lancer un sort",en:"Ability to cast a spell"},alt:"Adepte élémentaire",desc:{fr:`- Choisis un type de dégâts : acide, feu, foudre, froid ou tonnerre.
+- Tes sorts passent outre la résistance à ce type.
+- Aux dés de dégâts d’un de tes sorts de ce type, chaque 1 compte comme un 2.
+- Tu peux reprendre ce don, avec un nouveau type de dégâts à chaque fois.`,en:`- Choose a damage type: acid, fire, lightning, cold or thunder.
+- Your spells bypass resistance to that type.
+- On the damage dice of your spells of that type, every 1 counts as a 2.
+- You can take this feat again, with a new damage type each time.`},resume:!0,page:165},{id:"ftx-elven-accuracy",fr:"Précision elfe",en:"Elven Accuracy",src:"Xanathar",ability:"+1 DEX/INT/SAG/CHA",prereq:{fr:"Elfe ou demi-elfe",en:"Elf or half-elf"},alt:"Précision elfique",desc:{fr:`- Quand tu attaques avec l’avantage au moyen de la Dextérité, de l’Intelligence, de la Sagesse ou du Charisme, tu peux relancer un des deux dés, une seule fois.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When you attack with advantage by means of Dexterity, Intelligence, Wisdom or Charisma, you can roll one of the two dice again, a single time.
+- Ability score increase: 20 at most.`},resume:!0,page:74},{id:"ftx-ember-of-the-fire-giant",fr:"Ember of the Fire Giant",en:"Ember of the Fire Giant",src:"Glory",ability:"+1 FOR/CON/SAG",prereq:{fr:"Niveau 4, don Strike of the Giants (Fire Strike)",en:"Level 4, Strike of the Giants (Fire Strike)"},desc:{fr:`- Tu résistes aux dégâts de feu.
+- À ton tour, pendant l’action Attaquer, tu peux échanger une attaque contre une explosion de flammes magiques : une sphère de 4,50 m de rayon centrée sur toi, qui n’atteint que les créatures de ton choix.
+- Chacune fait un jet de sauvegarde de Dextérité, DD 8 + ton bonus de maîtrise + ton modificateur de la caractéristique augmentée par ce don.
+- Échec : 1d8 + ton bonus de maîtrise en dégâts de feu, et aveuglée jusqu’au début de ton prochain tour. Réussite : la moitié des dégâts, sans cécité.
+- Utilisations : une fois par tour au plus, et autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You resist fire damage.
+- On your turn, during the Attack action, you can trade one attack for an explosion of magical flames: a sphere with a 15-foot radius around you, which only reaches creatures you pick.
+- Each makes a Dexterity saving throw, DC 8 + proficiency bonus + your modifier in the ability this feat raised.
+- Failure: 1d8 + proficiency bonus in fire damage, and blinded until your next turn starts. Success: half the damage, no blindness.
+- Uses: at most one per turn, and as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:16},{id:"ftx-fade-away",fr:"Effacement",en:"Fade Away",src:"Xanathar",ability:"+1 DEX/INT",prereq:{fr:"Gnome",en:"Gnome"},desc:{fr:`- Juste après avoir subi des dégâts, ta réaction te rend invisible par magie jusqu’à la fin de ton prochain tour.
+- L’invisibilité cesse plus tôt si tu attaques une créature, la blesses ou lui imposes un jet de sauvegarde.
+- Une seule fois par repos court ou long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Right after taking damage, your reaction makes you magically invisible until your next turn ends.
+- The invisibility stops earlier if you attack a creature, hurt it or make it roll a saving throw.
+- Only once per short or long rest.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-fey-teleportation",fr:"Téléportation féerique",en:"Fey Teleportation",src:"Xanathar",ability:"+1 INT/CHA",prereq:{fr:"Elfe (haut-elfe)",en:"Elf (high)"},desc:{fr:`- Tu parles, lis et écris le sylvestre.
+- Tu apprends Pas brumeux, à lancer une fois sans emplacement par repos court ou long. Il repose sur ton Intelligence.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You speak, read and write Sylvan.
+- You learn misty step, castable once with no slot per short or long rest. It relies on your Intelligence.
+- Ability score increase: 20 at most.`},resume:!0,page:74},{id:"ftx-fey-touched",fr:"Faveur des fées",en:"Fey Touched",src:"Tasha",ability:"+1 INT/SAG/CHA",desc:{fr:`- Tu apprends Pas brumeux et un sort de niveau 1 au choix, de l’école de divination ou d’enchantement.
+- Chacun des deux se lance une fois sans emplacement par repos long, et aussi avec tes emplacements d’un niveau suffisant.
+- Leur caractéristique d’incantation est celle que ce don augmente.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You learn misty step and any 1st-level spell of the divination or enchantment school.
+- Each of the two can be cast once per long rest with no slot, and also with your slots of a high enough level.
+- You cast them with the ability this feat raised.
+- Ability score increase: 20 at most.`},resume:!0,page:79},{id:"ftx-fighting-initiate",fr:"Initié au combat",en:"Fighting Initiate",src:"Tasha",prereq:{fr:"Maîtrise d'une arme de guerre",en:"Martial weapon proficiency"},desc:{fr:`- Tu apprends un style de combat de la liste du guerrier, différent de celui que tu possèdes peut-être déjà.
+- À chaque niveau qui t’accorde une Amélioration de caractéristique, tu peux l’échanger contre un autre style de guerrier que tu n’as pas.`,en:`- You learn a Fighting Style from the fighter’s list, other than any you may already have.
+- At every level that gives you an Ability Score Improvement, you can trade it for a different fighter style you lack.`},resume:!0,page:80},{id:"ftx-flames-of-phlegethos",fr:"Flammes de Phlégethos",en:"Flames of Phlegethos",src:"Xanathar",ability:"+1 INT/CHA",prereq:{fr:"Tieffelin",en:"Tiefling"},desc:{fr:`- Quand tu lances les dés de dégâts de feu d’un de tes sorts, tu peux relancer chaque 1. Le nouveau résultat s’impose, même si c’est encore un 1.
+- En incantant un sort aux dégâts de feu, tu peux t’entourer de flammes jusqu’à la fin de ton prochain tour. Elles ne te blessent pas et n’abîment pas tes affaires.
+- Elles diffusent une lumière vive sur 9 m, puis une lumière faible sur 9 m de plus.
+- Pendant ce temps, quiconque te touche au corps à corps à 1,50 m ou moins subit 1d4 dégâts de feu.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When you roll the fire damage dice of one of your spells, you can reroll every 1. The new result stands, even if it is another 1.
+- When you cast a spell with fire damage, you can surround yourself with flames until your next turn ends. They don’t hurt you or damage your belongings.
+- They give off bright light for 30 feet, then dim light for another 30 feet.
+- Meanwhile, anyone within 5 feet who hits you with a melee attack takes 1d4 fire damage.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-fury-of-the-frost-giant",fr:"Fury of the Frost Giant",en:"Fury of the Frost Giant",src:"Glory",ability:"+1 FOR/CON/SAG",prereq:{fr:"Niveau 4, don Strike of the Giants (Frost Strike)",en:"Level 4, Strike of the Giants (Frost Strike)"},desc:{fr:`- Tu résistes aux dégâts de froid.
+- Une créature que tu vois à 9 m ou moins te touche avec un jet d’attaque et te blesse : aussitôt après, ta réaction déclenche contre elle une rafale de glace.
+- Elle fait un jet de sauvegarde de Constitution, DD 8 + ton bonus de maîtrise + ton modificateur de la caractéristique augmentée par ce don.
+- Échec : 1d8 + ton bonus de maîtrise en dégâts de froid, et vitesse réduite à 0 jusqu’à la fin de son prochain tour. Réussite : aucun effet.
+- Utilisations : autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You resist cold damage.
+- A creature you see within 30 feet lands an attack roll on you and hurts you: right afterward, your reaction sets off a burst of ice against it.
+- It makes a Constitution saving throw, DC 8 + proficiency bonus + your modifier in the ability this feat raised.
+- Failure: 1d8 + proficiency bonus in cold damage, and speed 0 until its next turn ends. Success: no effect.
+- Uses: as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:16},{id:"ftx-gift-of-the-chromatic-dragon",fr:"Gift of the Chromatic Dragon",en:"Gift of the Chromatic Dragon",src:"Fizban",desc:{fr:`- Infusion chromatique : en action bonus, touche une arme courante ou de guerre et choisis acide, froid, feu, foudre ou poison. Pendant une minute, chacun de ses coups inflige 1d4 dégâts de ce type en plus. Une fois par repos long.
+- Résistance réactive : quand tu subis des dégâts d’un de ces cinq types, ta réaction te fait résister à ces dégâts-là. Autant de fois que ton bonus de maîtrise par repos long.`,en:`- Chromatic Infusion: as a bonus action, touch a simple or martial weapon and pick acid, cold, fire, lightning or poison. For one minute, each of its hits adds 1d4 damage of that type. Once per long rest.
+- Reactive Resistance: when you suffer damage of one of those five types, your reaction makes you resist that damage only. As many times per long rest as your proficiency bonus.`},resume:!0,page:17},{id:"ftx-gift-of-the-gem-dragon",fr:"Gift of the Gem Dragon",en:"Gift of the Gem Dragon",src:"Fizban",ability:"+1 INT/SAG/CHA",desc:{fr:`- Représailles télékinésiques : une créature à 3 m ou moins t’inflige des dégâts ; ta réaction libère contre elle une onde de force mentale.
+- Elle fait un jet de sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur de la caractéristique augmentée par ce don.
+- Échec : 2d8 dégâts de force, et elle recule de 3 m au plus. Réussite : la moitié des dégâts, sans recul.
+- Utilisations : autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Telekinetic Reprisal: a creature within 10 feet damages you; your reaction releases a wave of mental force against it.
+- It makes a Strength saving throw, DC 8 + proficiency bonus + your modifier in the ability this feat raised.
+- Failure: 2d8 force damage, and it is driven back up to 10 feet. Success: half the damage, no push.
+- Uses: as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:17},{id:"ftx-gift-of-the-metallic-dragon",fr:"Gift of the Metallic Dragon",en:"Gift of the Metallic Dragon",src:"Fizban",desc:{fr:`- Soin draconique : tu apprends Soin des blessures, à lancer une fois sans emplacement par repos long, et aussi avec tes emplacements.
+- Choisis en prenant ce don la caractéristique d’incantation de ce sort : Intelligence, Sagesse ou Charisme.
+- Ailes protectrices : quand un jet d’attaque te touche, ou touche une créature que tu vois à 1,50 m ou moins, ta réaction fait surgir un instant des ailes spectrales de ton dos. La cible ajoute ton bonus de maîtrise à sa CA contre cette attaque, qui peut donc rater.
+- Utilisations des ailes : autant de fois que ton bonus de maîtrise par repos long.`,en:`- Draconic Healing: you learn cure wounds, castable once per long rest with no slot, and also with your slots.
+- When you take this feat, choose the ability used for that spell: Intelligence, Wisdom or Charisma.
+- Protective Wings: when an attack roll hits you, or hits a creature you see within 5 feet, your reaction makes spectral wings spring from your back for an instant. The target adds your proficiency bonus to its AC against this attack, which may therefore miss.
+- Uses of the wings: as many per long rest as your proficiency bonus.`},resume:!0,page:17},{id:"ftx-great-weapon-master",fr:"Grand maître d'armes",en:"Great Weapon Master",src:"MdJ",alt:"Maître des armes à deux mains",desc:{fr:`- Quand ton arme de corps à corps inflige un coup critique ou fait tomber une créature à 0 PV pendant ton tour, ton action bonus te donne une attaque d’arme au corps à corps.
+- Quand tu manies une arme lourde que tu maîtrises, tu peux prendre -5 pour toucher avant une attaque au corps à corps ; en cas de succès, +10 aux dégâts.`,en:`- When your melee weapon lands a critical hit or drops a creature to 0 hit points during your turn, your bonus action gives you a melee weapon attack.
+- Before a melee swing with a heavy weapon you are proficient with, you can take -5 to hit; on a success, +10 damage.`},resume:!0,page:167},{id:"ftx-guile-of-the-cloud-giant",fr:"Guile of the Cloud Giant",en:"Guile of the Cloud Giant",src:"Glory",ability:"+1 FOR/CON/CHA",prereq:{fr:"Niveau 4, don Strike of the Giants (Cloud Strike)",en:"Level 4, Strike of the Giants (Cloud Strike)"},desc:{fr:`- Une créature que tu vois te touche avec un jet d’attaque : ta réaction te fait résister aux dégâts de cette attaque.
+- Tu te téléportes ensuite dans un espace libre que tu vois, à 9 m au plus.
+- Utilisations : autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- A creature you see lands an attack roll on you: your reaction makes you resist the damage of that attack.
+- Next, you teleport into a free space in your sight, 30 feet away at most.
+- Uses: as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:17},{id:"ftx-gunner",fr:"Amateur d’armes à feu",en:"Gunner",src:"Tasha",ability:"+1 DEX",desc:{fr:`- Tu maîtrises les armes à feu (celles du Guide du Maître).
+- Leur propriété de chargement ne te limite plus.
+- Un ennemi à 1,50 m ou moins ne gêne plus tes attaques à distance : pas de désavantage.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You are proficient with firearms (those in the Dungeon Master’s Guide).
+- Their loading property no longer limits you.
+- An enemy within 5 feet no longer hampers your ranged attacks: no disadvantage.
+- Ability score increase: 20 at most.`},resume:!0,page:80},{id:"ftx-healer",fr:"Soigneur",en:"Healer",src:"MdJ",desc:{fr:`- Stabiliser un mourant avec une trousse de soins lui rend aussi 1 PV.
+- Avec une action et une utilisation de la trousse, tu rends à une créature 1d6 + 4 PV, plus autant de PV que son nombre maximum de dés de vie.
+- Elle doit ensuite finir un repos court ou long avant que ce don puisse la soigner de nouveau.`,en:`- Stabilizing a dying creature with a healer’s kit also gives it 1 hit point back.
+- With an action and one use of the kit, you give a creature 1d6 + 4 hit points, plus as many hit points as its maximum number of Hit Dice.
+- It must then finish a short or long rest before this feat can heal it again.`},resume:!0,page:170},{id:"ftx-heavily-armored",fr:"Lourdement protégé",en:"Heavily Armored",src:"MdJ",ability:"+1 FOR",prereq:{fr:"Maîtrise des armures intermédiaires",en:"Medium armor proficiency"},alt:"Protection lourde",desc:{fr:`- Tu acquiers la maîtrise des armures lourdes.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You become proficient with heavy armor.
+- Ability score increase: 20 at most.`},resume:!0,page:168},{id:"ftx-heavy-armor-master",fr:"Spécialiste des armures lourdes",en:"Heavy Armor Master",src:"MdJ",ability:"+1 FOR",prereq:{fr:"Maîtrise des armures lourdes",en:"Heavy armor proficiency"},alt:"Maître des armures lourdes",desc:{fr:`- En armure lourde, tu retranches 3 aux dégâts contondants, perforants et tranchants venant d’armes non magiques.
+- Augmentation de caractéristique : 20 au maximum.
+- À noter : l’erratum officiel étend cette réduction à toutes les attaques non magiques, avec ou sans arme (griffes ou morsure, par exemple).`,en:`- In heavy armor, you subtract 3 from bludgeoning, piercing and slashing damage coming from nonmagical weapons.
+- Ability score increase: 20 at most.
+- Note: the official erratum extends this reduction to all nonmagical attacks, with or without a weapon (claws or a bite, for example).`},resume:!0,page:170},{id:"ftx-infernal-constitution",fr:"Constitution infernale",en:"Infernal Constitution",src:"Xanathar",ability:"+1 CON",prereq:{fr:"Tieffelin",en:"Tiefling"},desc:{fr:`- Tu résistes aux dégâts de froid et aux dégâts de poison.
+- Tu as l’avantage pour toute sauvegarde contre le poison.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You resist cold damage and poison damage.
+- You have advantage on any save against poison.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-initiate-of-high-sorcery",fr:"Initiate of High Sorcery",en:"Initiate of High Sorcery",src:"Dragonlance",prereq:{fr:"Campagne Dragonlance ; ensorceleur, magicien ou historique Mage of High Sorcery",en:"Dragonlance campaign; sorcerer, wizard, or Mage of High Sorcery background"},desc:{fr:`- Tu apprends un tour de magie de magicien et tu choisis l’une des trois lunes de Krynn, qui fixe tes sorts de niveau 1 : tu en prends deux dans sa liste.
+- Nuitari (lune noire) : Maléfice, Murmures dissonants, Rayon empoisonné, Simulacre de vie.
+- Lunitari (lune rouge) : Couleurs dansantes, Déguisement, Grande foulée, Léger comme une plume.
+- Solinari (lune blanche) : Bouclier, Compréhension des langues, Détection du mal et du bien, Protection contre le mal et le bien.
+- Chacun des deux sorts se lance une fois sans emplacement par repos long, ou avec tes emplacements de niveau suffisant.
+- Intelligence, Sagesse ou Charisme : tu choisis la caractéristique d’incantation en prenant le don.`,en:`- You learn a wizard cantrip and choose one of the three moons of Krynn, which sets your 1st-level spells: you take two from its list.
+- Nuitari (black moon): dissonant whispers, false life, hex, ray of sickness.
+- Lunitari (red moon): color spray, disguise self, feather fall, longstrider.
+- Solinari (white moon): comprehend languages, detect evil and good, protection from evil and good, shield.
+- Each of the two spells can be cast once without a spell slot per long rest, or with your slots of a high enough level.
+- Intelligence, Wisdom or Charisma: you choose the spellcasting ability when you take the feat.`},resume:!0},{id:"ftx-inspiring-leader",fr:"Meneur exaltant",en:"Inspiring Leader",src:"MdJ",prereq:{fr:"Charisme 13",en:"Charisma 13"},desc:{fr:`- Un discours de 10 minutes galvanise jusqu’à six créatures amicales à 9 m ou moins ; tu peux en faire partie.
+- Il suffit qu’elles te voient ou t’entendent, et qu’elles te comprennent.
+- Chacune gagne en PV temporaires ton niveau + ton modificateur de Charisme.
+- Une même créature doit finir un repos court ou long avant d’en recevoir de nouveau par ce don.`,en:`- A 10-minute speech fires up as many as six friendly creatures within 30 feet; you can be one of them.
+- They only need to see or hear you, and to understand you.
+- Each gains your level + your Charisma modifier in temporary hit points.
+- The same creature must finish a short or long rest before receiving more from this feat.`},resume:!0,page:168},{id:"ftx-keen-mind",fr:"Esprit affûté",en:"Keen Mind",src:"MdJ",ability:"+1 INT",desc:{fr:`- Tu ne perds jamais le nord : sa direction t’est toujours connue.
+- À tout moment, tu sais combien d’heures te séparent du prochain lever ou coucher du soleil.
+- Tu te rappelles fidèlement tout ce que tes yeux et tes oreilles ont perçu depuis un mois.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You never lose your bearings: the direction of north is always known to you.
+- At any moment, you know how many hours separate you from the next sunrise or sunset.
+- You faithfully remember everything your eyes and ears have taken in over the past month.
+- Ability score increase: 20 at most.`},resume:!0,page:167},{id:"ftx-keenness-of-the-stone-giant",fr:"Keenness of the Stone Giant",en:"Keenness of the Stone Giant",src:"Glory",ability:"+1 FOR/CON/SAG",prereq:{fr:"Niveau 4, don Strike of the Giants (Stone Strike)",en:"Level 4, Strike of the Giants (Stone Strike)"},desc:{fr:`- Tu gagnes la vision dans le noir sur 18 m ; si tu l’as déjà par une autre source, sa portée augmente de 18 m.
+- En action bonus, tu lances une pierre chargée de magie : une attaque de sort à distance, portée 18 m, dont la caractéristique d’incantation est celle que ce don augmente.
+- Si elle touche : 1d10 dégâts de force, et la cible doit réussir un jet de sauvegarde de Force (DD 8 + ton bonus de maîtrise + ton modificateur de cette caractéristique), sinon elle tombe à terre.
+- Utilisations de la pierre : autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You gain darkvision out to 60 feet; if another source already gives it to you, it reaches 60 feet farther.
+- As a bonus action, you hurl a rock charged with magic: a ranged spell attack, range 60 feet, cast with the ability this feat raised.
+- If it hits: 1d10 force damage, and the target must make a Strength saving throw (DC 8 + proficiency bonus + your modifier in that ability) or fall prone.
+- Uses of the rock: as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:17},{id:"ftx-knight-of-the-crown",fr:"Knight of the Crown",en:"Knight of the Crown",src:"Dragonlance",ability:"+1 FOR/DEX/CON",prereq:{fr:"Niveau 4, don Squire of Solamnia",en:"Level 4, Squire of Solamnia"},desc:{fr:`- Ordre d’attaque : par une action bonus, tu désignes un allié à 9 m ou moins de toi. Il peut aussitôt faire une attaque d’arme avec sa réaction.
+- Si cette attaque touche, elle inflige 1d8 dégâts de plus.
+- Tu donnes autant d’ordres que ton bonus de maîtrise ; un repos long les rend tous.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Order to attack: with a bonus action, you point to an ally within 30 feet of you. They can immediately make one weapon attack with their reaction.
+- If that attack hits, it deals 1d8 extra damage.
+- You give as many orders as your proficiency bonus; a long rest restores them all.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-knight-of-the-rose",fr:"Knight of the Rose",en:"Knight of the Rose",src:"Dragonlance",ability:"+1 CON/SAG/CHA",prereq:{fr:"Niveau 4, don Squire of Solamnia",en:"Level 4, Squire of Solamnia"},desc:{fr:`- Mot d’encouragement : par une action bonus, tu donnes des PV temporaires à une créature à 9 m ou moins de toi. Tu peux te choisir.
+- Montant : 1d8 + ton bonus de maîtrise + le modificateur de la caractéristique que ce don a augmentée.
+- Autant d’utilisations que ton bonus de maîtrise, toutes rendues par un repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Word of encouragement: with a bonus action, you grant temporary hit points to a creature within 30 feet of you. You can pick yourself.
+- Amount: 1d8 + your proficiency bonus + the modifier of the ability this feat increased.
+- As many uses as your proficiency bonus, all restored by a long rest.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-knight-of-the-sword",fr:"Knight of the Sword",en:"Knight of the Sword",src:"Dragonlance",ability:"+1 INT/SAG/CHA",prereq:{fr:"Niveau 4, don Squire of Solamnia",en:"Level 4, Squire of Solamnia"},desc:{fr:`- Frappe démoralisante : une fois par tour, quand tu touches une créature avec une attaque d’arme, tu peux l’obliger à faire un jet de sauvegarde de Sagesse.
+- DD : 8 + ton bonus de maîtrise + le modificateur de la caractéristique que ce don a augmentée.
+- Échec : la cible est effrayée pour un court moment, un tour environ. Réussite : elle a quand même un désavantage à son prochain jet d’attaque.
+- Autant d’utilisations que ton bonus de maîtrise, toutes rendues par un repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Demoralizing strike: once per turn, when you hit a creature with a weapon attack, you can force it to make a Wisdom saving throw.
+- DC: 8 + your proficiency bonus + the modifier of the ability this feat increased.
+- Failure: the target is frightened for a short time, about one turn. Success: it still has disadvantage on its next attack roll.
+- As many uses as your proficiency bonus, all restored by a long rest.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-lightly-armored",fr:"Légèrement protégé",en:"Lightly Armored",src:"MdJ",ability:"+1 FOR/DEX",alt:"Protection légère",desc:{fr:`- Tu acquiers la maîtrise des armures légères.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You become proficient with light armor.
+- Ability score increase: 20 at most.`},resume:!0,page:167},{id:"ftx-linguist",fr:"Linguiste",en:"Linguist",src:"MdJ",ability:"+1 INT",desc:{fr:`- Tu apprends trois langues au choix.
+- Tu sais chiffrer tes écrits. Pour lire un de tes codes, il faut en avoir reçu la clé de ta part, utiliser la magie ou réussir un test d’Intelligence.
+- DD de ce test : ta valeur d’Intelligence + ton bonus de maîtrise.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You learn any three languages.
+- You know how to encrypt your writings. To read one of your codes, someone must have been given the key by you, use magic or succeed on an Intelligence check.
+- DC of that check: your Intelligence score + your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:167},{id:"ftx-lucky",fr:"Chanceux",en:"Lucky",src:"MdJ",desc:{fr:`- Tu as 3 points de chance ; un repos long te rend ceux que tu as dépensés.
+- Pour une de tes attaques, un de tes tests de caractéristique ou une de tes sauvegardes, un point ajoute un d20 au lancer, et tu gardes le dé que tu préfères. Tu peux attendre d’avoir vu le dé, mais pas de connaître l’issue.
+- Un point sert aussi contre une attaque qui te vise : lance un d20, puis choisis s’il remplace celui de l’attaquant.
+- Si plusieurs créatures dépensent un point sur le même jet, tout s’annule : personne ne lance de dé en plus.`,en:`- You have 3 luck points; a long rest gives back those you have spent.
+- For one of your attacks, ability checks or saves, a point adds a d20 to the throw, and you keep the die you prefer. You can wait until you have seen the die, but not until you know the outcome.
+- A point also works against an attack aimed at you: roll a d20, then choose whether it replaces the attacker’s.
+- If several creatures spend a point on the same roll, everything cancels out: nobody rolls an extra die.`},resume:!0,page:165},{id:"ftx-mage-slayer",fr:"Tueur de mages",en:"Mage Slayer",src:"MdJ",desc:{fr:`- Une créature à 1,50 m ou moins lance un sort : ta réaction te permet de lui porter une attaque d’arme au corps à corps.
+- Quand tu blesses une créature concentrée sur un sort, elle a un désavantage à la sauvegarde qui protège sa concentration.
+- Tu as l’avantage à tes sauvegardes contre les sorts, si leur lanceur est à 1,50 m ou moins.`,en:`- A creature within 5 feet casts a spell: your reaction lets you make a melee weapon attack against it.
+- When you hurt a creature that is concentrating on a spell, it has disadvantage on the save that protects its concentration.
+- You have advantage on your saves against spells if their caster is within 5 feet.`},resume:!0,page:170},{id:"ftx-magic-initiate",fr:"Initié à la magie",en:"Magic Initiate",src:"MdJ",desc:{fr:`- Choisis une classe parmi barde, clerc, druide, ensorceleur, magicien et occultiste.
+- Dans sa liste, tu apprends deux tours de magie et un sort de niveau 1.
+- Ce sort de niveau 1 se lance ainsi une fois par repos long, à son niveau minimum.
+- Ta caractéristique d’incantation suit la classe : Intelligence (magicien), Sagesse (clerc, druide) ou Charisme (barde, ensorceleur, occultiste).`,en:`- Choose a class among bard, cleric, druid, sorcerer, wizard and warlock.
+- From its list, you learn two cantrips and one 1st-level spell.
+- That 1st-level spell can be cast this way once per long rest, at its minimum level.
+- Your spellcasting ability follows the class: Intelligence (wizard), Wisdom (cleric, druid) or Charisma (bard, sorcerer, warlock).`},resume:!0,page:167},{id:"ftx-martial-adept",fr:"Expert du combat",en:"Martial Adept",src:"MdJ",alt:"Adepte martial",desc:{fr:`- Tu apprends deux manœuvres du maître de guerre, l’archétype de guerrier.
+- Un dé de supériorité les alimente : tu reçois un d6, ou un dé de plus si tu en as déjà. Chaque dé est perdu à l’usage et revient après un repos court ou long.
+- Quand une manœuvre impose une sauvegarde à la cible, son DD est 8 + ton bonus de maîtrise + ton modificateur de Force ou de Dextérité, au choix.
+- À noter : l’erratum officiel précise que le dé gagné est toujours un d6, même si tes autres dés de supériorité sont plus gros.`,en:`- You learn two maneuvers of the Battle Master, the fighter archetype.
+- A superiority die powers them: you receive a d6, or one more die if you already have some. Each die is lost when used and comes back after a short or long rest.
+- When a maneuver calls for a save from the target, its DC is 8 + your proficiency bonus + your Strength or Dexterity modifier, whichever you like.
+- Note: the official erratum states that the die you gain is always a d6, even if your other superiority dice are bigger.`},resume:!0,page:167},{id:"ftx-medium-armor-master",fr:"Spécialiste des armures intermédiaires",en:"Medium Armor Master",src:"MdJ",prereq:{fr:"Maîtrise des armures intermédiaires",en:"Medium armor proficiency"},alt:"Maître des armures intermédiaires",desc:{fr:`- En armure intermédiaire, tes tests de Dextérité (Discrétion) ne subissent plus de désavantage.
+- Avec 16 ou plus en Dextérité, cette caractéristique ajoute +3 à ta CA en armure intermédiaire, au lieu de +2.`,en:`- In medium armor, your Dexterity (Stealth) checks no longer suffer disadvantage.
+- With a Dexterity of 16 or more, that ability adds +3 to your AC in medium armor, instead of +2.`},resume:!0,page:170},{id:"ftx-metamagic-adept",fr:"Adepte de métamagie",en:"Metamagic Adept",src:"Tasha",prereq:{fr:"Aptitude Incantations ou Magie de pacte",en:"Spellcasting or Pact Magic feature"},desc:{fr:`- Tu apprends deux options de Métamagie de l’ensorceleur. À chaque niveau qui t’accorde une Amélioration de caractéristique, tu peux en échanger une.
+- Un même sort ne reçoit qu’une option quand tu le lances, sauf si l’option dit le contraire.
+- Tu gagnes 2 points de sorcellerie, utilisables uniquement pour la Métamagie ; ils s’ajoutent à ceux que tu as déjà.
+- Un repos long te rend tous les points dépensés.`,en:`- You learn two of the sorcerer’s Metamagic options. At every level that gives you an Ability Score Improvement, you can trade one of them.
+- A single spell takes only one option when you cast it, except where the option states the opposite.
+- You gain 2 sorcery points, usable for Metamagic alone; they come on top of those you already have.
+- A long rest gives back every point you spent.`},resume:!0,page:80},{id:"ftx-mobile",fr:"Mobile",en:"Mobile",src:"MdJ",desc:{fr:`- Ta vitesse augmente de 3 m.
+- Le tour où tu prends l’action Foncer (se précipiter), le terrain difficile ne te ralentit pas.
+- Attaquer une créature au corps à corps, que tu la touches ou non, la prive de toute attaque d’opportunité contre toi jusqu’à la fin du tour.`,en:`- Your speed increases by 10 feet.
+- On a turn when you take the Dash action, difficult terrain doesn’t slow you.
+- Attacking a creature in melee, whether you hit it or not, denies it any opportunity attack against you until the turn ends.`},resume:!0,page:168},{id:"ftx-moderately-armored",fr:"Modérément protégé",en:"Moderately Armored",src:"MdJ",ability:"+1 FOR/DEX",prereq:{fr:"Maîtrise des armures légères",en:"Light armor proficiency"},alt:"Protection intermédiaire",desc:{fr:`- Tu maîtrises désormais les boucliers et les armures intermédiaires.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You are now proficient with shields and medium armor.
+- Ability score increase: 20 at most.`},resume:!0,page:168},{id:"ftx-mounted-combatant",fr:"Combattant monté",en:"Mounted Combatant",src:"MdJ",desc:{fr:`- Ces bénéfices valent tant que tu es en selle et que tu n’es pas neutralisé.
+- Au corps à corps, tu as l’avantage contre toute créature sans monture et plus petite que la tienne.
+- Quand une attaque vise ta monture, tu peux en devenir la cible à sa place.
+- Face à un effet dont une sauvegarde de Dextérité réussie réduit les dégâts de moitié, ta monture ne subit rien si elle réussit, et la moitié si elle échoue.`,en:`- These benefits apply while you are in the saddle and not incapacitated.
+- In melee, you have advantage against any creature that has no mount and is smaller than yours.
+- When an attack is aimed at your mount, you can become its target instead.
+- Against an effect whose damage is halved by a successful Dexterity save, your mount takes nothing if it succeeds, and half if it fails.`},resume:!0,page:166},{id:"ftx-observant",fr:"Observateur",en:"Observant",src:"MdJ",ability:"+1 INT/SAG",desc:{fr:`- Tu lis sur les lèvres : si tu vois la bouche d’une créature et connais sa langue, tu comprends ses paroles.
+- Tu gagnes +5 à ta Perception passive (Sagesse) et à ton Investigation passive (Intelligence).
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You read lips: if you see a creature’s mouth and know its language, you understand its words.
+- You gain +5 to your passive Perception (Wisdom) and your passive Investigation (Intelligence).
+- Ability score increase: 20 at most.`},resume:!0,page:168},{id:"ftx-orcish-fury",fr:"Fureur orc",en:"Orcish Fury",src:"Xanathar",ability:"+1 FOR/CON",prereq:{fr:"Demi-orc",en:"Half-orc"},desc:{fr:`- Quand tu touches avec une arme courante ou de guerre, tu peux ajouter aux dégâts un dé supplémentaire, identique à l’un de ceux de l’arme et du même type de dégâts. Une fois par repos court ou long.
+- Juste après avoir déclenché ton trait Acharnement, ta réaction te donne une attaque d’arme.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When you hit with a simple or martial weapon, you can roll one of the weapon’s damage dice once more and add it, as the same damage type. Once per short or long rest.
+- Right after your Relentless Endurance trait kicks in, your reaction gives you a weapon attack.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-outlands-envoy",fr:"Outlands Envoy",en:"Outlands Envoy",src:"Planescape",ability:"+1 au choix",prereq:{fr:"Niveau 4, don Scion of the Outer Planes (Outreterres)",en:"Level 4, Scion of the Outer Planes (the Outlands)"},desc:{fr:`- Tu apprends deux sorts : Pas brumeux (niveau 2) et Langues (niveau 3).
+- Tu lances chacun d’eux une fois sans emplacement ; un repos long rend ces deux utilisations.
+- Tes emplacements de niveau suffisant permettent de les lancer davantage.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You learn two spells: misty step (2nd level) and tongues (3rd level).
+- You cast each of them once without a spell slot; a long rest restores both uses.
+- Slots of a high enough level let you cast them more often.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-piercer",fr:"Empaleur",en:"Piercer",src:"Tasha",ability:"+1 FOR/DEX",desc:{fr:`- Une fois par tour, quand ton attaque inflige des dégâts perforants, tu peux relancer un de ses dés de dégâts ; le nouveau résultat s’impose.
+- Sur un coup critique perforant, lance un dé de dégâts de plus parmi ceux que le critique ajoute.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Once per turn, when your attack lands with piercing damage, you can roll one of its damage dice again; the new result stands.
+- On a piercing critical hit, throw one more damage die on top of those the critical adds.
+- Ability score increase: 20 at most.`},resume:!0,page:80},{id:"ftx-planar-wanderer",fr:"Planar Wanderer",en:"Planar Wanderer",src:"Planescape",prereq:{fr:"Niveau 4, don Scion of the Outer Planes",en:"Level 4, Scion of the Outer Planes"},desc:{fr:`- Adaptation planaire : à la fin de chaque repos long, choisis acide, froid ou feu. Tu résistes à ce type de dégâts jusqu’à ton prochain repos long.
+- Sens des portails : tu perçois les portails planaires à 9 m ou moins de toi, et tu sais toujours retrouver le dernier que tu as emprunté.
+- Forcer un portail : tu peux essayer d’ouvrir ou de fermer un portail sans sa clé, avec un test d’Intelligence (Arcanes) DD 20.
+- Si le test échoue, tu subis 3d8 dégâts psychiques.`,en:`- Planar adaptation: at the end of each long rest, choose acid, cold or fire. You resist that damage type until your next long rest.
+- Portal sense: you perceive planar portals within 30 feet of you, and you can always find your way back to the last one you went through.
+- Force a portal: you can try to open or close a portal without its key, with a DC 20 Intelligence (Arcana) check.
+- If the check fails, you take 3d8 psychic damage.`},resume:!0},{id:"ftx-poisoner",fr:"Empoisonneur",en:"Poisoner",src:"Tasha",desc:{fr:`- Les dégâts de poison que tu infliges ignorent la résistance au poison.
+- Enduire de poison une arme ou une munition te prend une action bonus au lieu d’une action.
+- Tu maîtrises le matériel d’empoisonneur. Avec lui, une heure de travail et 50 po de matériaux, tu prépares autant de doses de poison puissant que ton bonus de maîtrise.
+- Une dose appliquée reste active 1 minute, ou jusqu’à ce que tu touches avec l’arme ou la munition enduite.
+- La créature blessée par celle-ci doit réussir un jet de sauvegarde de Constitution DD 14, sinon elle subit 2d8 dégâts de poison et reste empoisonnée jusqu’à la fin de ton prochain tour.`,en:`- Your poison damage bypasses resistance to poison.
+- Coating a weapon or a piece of ammunition with poison takes you a bonus action rather than an action.
+- You are proficient with the poisoner’s kit. With it, one hour of work and 50 gp in materials, you make as many doses of potent poison as your proficiency bonus.
+- An applied dose stays active for 1 minute, or until you land a hit with the coated weapon or ammunition.
+- The creature hurt by it makes a Constitution saving throw, DC 14; on a failure, it takes 2d8 poison damage and is poisoned until your next turn ends.`},resume:!0,page:80},{id:"ftx-polearm-master",fr:"Spécialiste des armes d'hast",en:"Polearm Master",src:"MdJ",alt:"Maître d’hast",desc:{fr:`- Si tu prends l’action Attaquer en ne frappant qu’avec une coutille, une hallebarde ou un bâton, ton action bonus permet un coup de l’autre bout de l’arme, au corps à corps. Il garde le même modificateur de caractéristique, avec un d4 comme dé de dégâts (contondants).
+- Avec un bâton, une coutille, une hallebarde ou une pique en main, tu peux faire une attaque d’opportunité contre toute créature qui entre dans ton allonge.
+- À noter : l’erratum officiel ajoute la lance (pas la lance d’arçon) aux armes de ces deux effets, l’attaque en action bonus et l’attaque d’opportunité.`,en:`- If you take the Attack action striking only with a glaive, a halberd or a quarterstaff, your bonus action allows a blow with the other end of the weapon, in melee. It keeps the same ability modifier, with a d4 as its damage die (bludgeoning).
+- With a glaive, a halberd, a pike or a quarterstaff in hand, you can make an opportunity attack against any creature entering your reach.
+- Note: the official erratum adds the spear to the weapons for both effects, the bonus action attack and the opportunity attack.`},resume:!0,page:170},{id:"ftx-prodigy",fr:"Prodige",en:"Prodigy",src:"Xanathar",prereq:{fr:"Demi-elfe, demi-orc ou humain",en:"Half-elf, half-orc, or human"},desc:{fr:`- Tu gagnes au choix : la maîtrise d’une compétence, la maîtrise d’un outil et une langue que tu parles couramment.
+- Désigne une compétence que tu maîtrises : ton bonus de maîtrise compte double à tous ses tests (expertise).
+- Elle ne doit pas déjà profiter d’un tel doublement, par Expertise ou une aptitude semblable.`,en:`- You gain, as you like: proficiency in one skill, proficiency with one tool and one language you speak fluently.
+- Name a skill you are proficient in: your proficiency bonus counts double on all its checks (expertise).
+- It must not already enjoy such doubling, from Expertise or a similar feature.`},resume:!0,page:74},{id:"ftx-resilient",fr:"Résistant",en:"Resilient",src:"MdJ",ability:"+1 au choix",alt:"Résilient",desc:{fr:`- Tu maîtrises désormais les jets de sauvegarde de la caractéristique que ce don augmente.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You are now proficient in saving throws with the ability this feat raises.
+- Ability score increase: 20 at most.`},resume:!0,page:169},{id:"ftx-revenant-blade",fr:"Revenant Blade",en:"Revenant Blade",src:"Eberron",ability:"+1 FOR/DEX",prereq:{fr:"Elfe",en:"Elf"},desc:{fr:`- Ce don concerne le cimeterre à double lame, l’arme traditionnelle des elfes du Valenar.
+- Tant que tu en tiens un à deux mains, tu as +1 à la CA.
+- Entre tes mains, cette arme a la propriété finesse : tu utilises au choix la Force ou la Dextérité pour l’attaque et les dégâts.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- This feat is about the double-bladed scimitar, the traditional weapon of the Valenar elves.
+- As long as you hold one in two hands, you have +1 to AC.
+- In your hands, this weapon has the finesse property: you use either Strength or Dexterity for the attack and the damage.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-righteous-heritor",fr:"Righteous Heritor",en:"Righteous Heritor",src:"Planescape",ability:"+1 au choix",prereq:{fr:"Niveau 4, don Scion of the Outer Planes (plan bon)",en:"Level 4, Scion of the Outer Planes (Good)"},desc:{fr:`- Apaiser la douleur, en réaction : toi ou une créature que tu vois à 9 m ou moins de toi subit des dégâts, et tu les réduis.
+- Réduction : 1d10 + ton bonus de maîtrise.
+- Autant d’utilisations que ton bonus de maîtrise, toutes rendues par un repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Soothe pain, as a reaction: you or a creature you can see within 30 feet of you takes damage, and you reduce it.
+- Reduction: 1d10 + your proficiency bonus.
+- As many uses as your proficiency bonus, all restored by a long rest.
+- Ability score increase: 20 at most.`},resume:!0},{id:"ftx-ritual-caster",fr:"Ritualiste",en:"Ritual Caster",src:"MdJ",prereq:{fr:"Intelligence 13 ou Sagesse 13",en:"Intelligence or Wisdom 13"},alt:"Magie rituelle",desc:{fr:`- Choisis une classe parmi barde, clerc, druide, ensorceleur, magicien et occultiste. Tu reçois un grimoire de rituels avec deux sorts de niveau 1 de sa liste, portant la mention rituel.
+- Tu lances ces sorts sous forme de rituels, grimoire en main.
+- Ta caractéristique d’incantation suit la classe : Intelligence (magicien), Sagesse (clerc, druide) ou Charisme (barde, ensorceleur, occultiste).
+- Un sort trouvé par écrit (parchemin magique, grimoire de magicien) peut rejoindre le tien s’il porte la mention rituel, s’il figure dans la liste de ta classe choisie et si son niveau ne dépasse pas la moitié du tien, arrondie au supérieur.
+- La copie prend 2 heures et 50 po par niveau du sort ; ce prix couvre les composantes des essais et l’encre fine.`,en:`- Choose a class among bard, cleric, druid, sorcerer, wizard and warlock. You receive a ritual book with two 1st-level spells from its list that carry the ritual tag.
+- You cast these spells as rituals, book in hand.
+- Your spellcasting ability follows the class: Intelligence (wizard), Wisdom (cleric, druid) or Charisma (bard, sorcerer, warlock).
+- A spell found in writing (magic scroll, wizard’s spellbook) can join yours if it carries the ritual tag, belongs to your chosen class’s list and has a level no greater than half of yours, rounded up.
+- Copying takes 2 hours and 50 gp per spell level; that price covers the components for the trials and the fine ink.`},resume:!0,page:169},{id:"ftx-rune-shaper",fr:"Rune Shaper",en:"Rune Shaper",src:"Glory",prereq:{fr:"Aptitude Incantations ou historique Rune Carver",en:"Spellcasting feature or Rune Carver background"},desc:{fr:`- Tu apprends Compréhension des langues : une fois sans emplacement par repos long, et aussi avec n’importe lequel de tes emplacements.
+- Tu connais un nombre de runes égal à la moitié de ton bonus de maîtrise, arrondie à l’inférieur. À chaque gain de niveau, tu peux en échanger une.
+- À la fin d’un repos long, tu peux inscrire chacune sur un objet non magique que tu touches (arme, armure, vêtement ou autre). Tu connais alors le sort de niveau 1 lié à chaque rune inscrite, jusqu’à la fin de ton repos long suivant, où elles s’effacent.
+- Tant que tu portes un objet marqué, tu peux lancer le sort de sa rune avec tes emplacements, et une fois par repos long sans emplacement ni composantes matérielles.
+- Choisis en prenant ce don sa caractéristique d’incantation : Intelligence, Sagesse ou Charisme.
+- Runes : Nuage (Nappe de brouillard), Mort (Blessure), Dragon (Orbe chromatique), Ennemi (Déguisement), Feu (Mains brûlantes), Ami (Communication avec les animaux), Givre (Armure d’Agathys).
+- Autres runes : Colline (Baies nourricières), Voyage (Grande foulée), Roi (Injonction), Montagne (Enchevêtrement), Pierre (Sanctuaire), Tempête (Vague tonnante).`,en:`- You learn comprehend languages: once per long rest with no slot, and also with any of your slots.
+- The number of runes you know is half your proficiency bonus, rounded down. Each time you level up, you can trade one of them.
+- At the end of a long rest, you can inscribe each one on a nonmagical object you are touching (weapon, armor, clothing or other). You then know the 1st-level spell tied to each inscribed rune, until your next long rest ends and they fade.
+- While you have a marked object on you, you can cast its rune’s spell with your slots, and once per long rest with neither slot nor material components.
+- When you take this feat, choose its spellcasting ability: Intelligence, Wisdom or Charisma.
+- Runes: Cloud (fog cloud), Death (inflict wounds), Dragon (chromatic orb), Enemy (disguise self), Fire (burning hands), Friend (speak with animals), Frost (armor of Agathys).
+- Other runes: Hill (goodberry), Journey (longstrider), King (command), Mountain (entangle), Stone (sanctuary), Storm (thunderwave).`},resume:!0,page:17},{id:"ftx-savage-attacker",fr:"Agresseur sauvage",en:"Savage Attacker",src:"MdJ",alt:"Attaquant sauvage",desc:{fr:"- Une fois par tour, quand tu touches avec une attaque d’arme au corps à corps, tu peux lancer une seconde fois les dés de dégâts de l’arme et garder le total que tu préfères.",en:"- Once per turn, when you hit with a melee weapon attack, you can throw the weapon’s damage dice a second time and keep whichever total you prefer."},resume:!0,page:165},{id:"ftx-scion-of-the-outer-planes",fr:"Scion of the Outer Planes",en:"Scion of the Outer Planes",src:"Planescape",prereq:{fr:"Campagne Planescape",en:"Planescape campaign"},desc:{fr:`- Tu choisis le plan extérieur auquel tu es lié. Il te donne une résistance à un type de dégâts et un tour de magie.
+- Plan chaotique : résistance au poison, Illusion mineure.
+- Plan mauvais : résistance aux dégâts nécrotiques, Contact glacial.
+- Plan bon : résistance aux dégâts radiants, Flamme sacrée.
+- Plan loyal : résistance aux dégâts de force, Assistance.
+- Outreterres : résistance aux dégâts psychiques, Main du mage.
+- Intelligence, Sagesse ou Charisme : tu choisis la caractéristique d’incantation du tour en prenant le don. Le plan choisi ouvre aussi l’accès au don Planescape de niveau 4 qui lui correspond.`,en:`- You choose the outer plane you are bound to. It gives you resistance to one damage type and a cantrip.
+- Chaotic plane: poison resistance, minor illusion.
+- Evil plane: necrotic resistance, chill touch.
+- Good plane: radiant resistance, sacred flame.
+- Lawful plane: force resistance, guidance.
+- The Outlands: psychic resistance, mage hand.
+- Intelligence, Wisdom or Charisma: you choose the cantrip’s spellcasting ability when you take the feat. The chosen plane also opens the matching 4th-level Planescape feat.`},resume:!0},{id:"ftx-second-chance",fr:"Deuxième chance",en:"Second Chance",src:"Xanathar",ability:"+1 DEX/CON/CHA",prereq:{fr:"Halfelin",en:"Halfling"},desc:{fr:`- Une créature que tu vois te touche avec un jet d’attaque : ta réaction l’oblige à le refaire.
+- Ce pouvoir ne sert qu’une fois ; il revient quand tu lances l’initiative au début d’un combat, ou après un repos court ou long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- A creature you see hits you with an attack roll: your reaction makes it roll again.
+- This power works only once; it comes back when you roll initiative at the start of a fight, or after a short or long rest.
+- Ability score increase: 20 at most.`},resume:!0,page:73},{id:"ftx-sentinel",fr:"Sentinelle",en:"Sentinel",src:"MdJ",desc:{fr:`- Ton attaque d’opportunité réussie cloue la cible sur place : sa vitesse tombe à 0 pour le reste du tour.
+- L’action Se désengager ne protège pas de tes attaques d’opportunité les créatures à 1,50 m ou moins de toi.
+- Si une créature à 1,50 m ou moins attaque quelqu’un d’autre que toi, qui n’a pas ce don, ta réaction te donne contre elle une attaque d’arme au corps à corps.
+- À noter : l’erratum officiel supprime la limite de 1,50 m pour les créatures qui se désengagent. Avec une plus grande allonge, tu peux donc les frapper dès qu’elles en sortent.`,en:`- A successful opportunity attack from you pins the target in place: its speed drops to 0 for the rest of the turn.
+- The Disengage action doesn’t protect creatures within 5 feet of you from your opportunity attacks.
+- If a creature within 5 feet attacks somebody other than you who lacks this feat, your reaction gives you a melee weapon attack against it.
+- Note: the official erratum drops the 5-foot limit for creatures that Disengage. With a longer reach, you can therefore strike them as soon as they leave it.`},resume:!0,page:169},{id:"ftx-shadow-touched",fr:"Faveur des ombres",en:"Shadow Touched",src:"Tasha",ability:"+1 INT/SAG/CHA",desc:{fr:`- Tu apprends Invisibilité et un sort de niveau 1 au choix, de l’école d’illusion ou de nécromancie.
+- Chacun des deux se lance une fois sans emplacement par repos long, et aussi avec tes emplacements d’un niveau suffisant.
+- Leur caractéristique d’incantation est celle que ce don augmente.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You learn invisibility and any 1st-level spell of the illusion or necromancy school.
+- Each of the two can be cast once per long rest with no slot, and also with your slots of a high enough level.
+- You cast them with the ability this feat raised.
+- Ability score increase: 20 at most.`},resume:!0,page:80},{id:"ftx-sharpshooter",fr:"Tireur d'élite",en:"Sharpshooter",src:"MdJ",desc:{fr:`- Tirer à longue portée ne te donne plus de désavantage.
+- Les abris partiels et importants ne protègent plus tes cibles de tes armes à distance.
+- Avant de tirer avec une arme à distance que tu maîtrises, tu peux prendre -5 pour toucher ; en cas de succès, +10 aux dégâts.`,en:`- Shooting at long range no longer gives you disadvantage.
+- Half cover and three-quarters cover no longer protect your targets from your ranged weapons.
+- Before shooting with a ranged weapon you are proficient with, you can take -5 to hit; on a success, +10 damage.`},resume:!0,page:170},{id:"ftx-shield-master",fr:"Spécialiste des boucliers",en:"Shield Master",src:"MdJ",alt:"Maître des boucliers",desc:{fr:`- Ces bénéfices demandent de tenir un bouclier.
+- Quand tu prends l’action Attaquer à ton tour, ton action bonus te permet de tenter une bousculade au bouclier contre une créature à 1,50 m ou moins.
+- Contre un sort ou un effet néfaste dont tu es la seule cible, tes sauvegardes de Dextérité gagnent le bonus de CA du bouclier, sauf si tu es neutralisé.
+- Face à un effet dont une sauvegarde de Dextérité réussie réduit les dégâts de moitié, ta réaction dresse le bouclier devant toi : si tu réussis, tu ne subis rien.`,en:`- These benefits require you to be holding a shield.
+- When you take the Attack action on your turn, your bonus action lets you attempt a shield shove against a creature within 5 feet.
+- Against a spell or harmful effect that has you as its sole target, your Dexterity saves gain the shield’s AC bonus, except while you are incapacitated.
+- Against an effect whose damage is halved by a successful Dexterity save, your reaction raises the shield in front of you: if you succeed, you take nothing.`},resume:!0,page:170},{id:"ftx-skill-expert",fr:"Expert",en:"Skill Expert",src:"Tasha",ability:"+1 au choix",desc:{fr:`- Tu gagnes la maîtrise d’une compétence au choix.
+- Désigne une compétence que tu maîtrises : ton bonus de maîtrise compte double à tous ses tests (expertise).
+- Elle ne doit pas déjà profiter d’un tel doublement, par Expertise ou une aptitude semblable.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You become proficient in any one skill.
+- Name a skill you are proficient in: all its checks count your proficiency bonus twice (expertise).
+- It must not already enjoy such doubling, from Expertise or a similar feature.
+- Ability score increase: 20 at most.`},resume:!0,page:80},{id:"ftx-skilled",fr:"Doué",en:"Skilled",src:"MdJ",desc:{fr:"- Choisis-en trois parmi toutes les compétences et tous les outils, en les panachant si tu veux : tu les maîtrises.",en:"- Pick three among all skills and all tools, mixing them if you want: you are proficient with them."},resume:!0,page:167},{id:"ftx-skulker",fr:"Discret",en:"Skulker",src:"MdJ",prereq:{fr:"Dextérité 13",en:"Dexterity 13"},desc:{fr:`- Tu peux tenter de te cacher d’une créature dès que sa visibilité sur toi est réduite.
+- Quand tu es caché d’une créature, lui tirer dessus avec une arme à distance et la rater ne trahit pas ta position.
+- Dans la lumière faible, tes yeux restent fiables : pas de désavantage à la Perception (Sagesse) visuelle.`,en:`- You can attempt to hide from a creature as soon as you are lightly obscured from it.
+- When you are hidden from a creature, shooting at it with a ranged weapon and missing doesn’t betray your position.
+- In dim light, your eyes stay reliable: no disadvantage on visual Perception (Wisdom).`},resume:!0,page:166},{id:"ftx-slasher",fr:"Pourfendeur",en:"Slasher",src:"Tasha",ability:"+1 FOR/DEX",desc:{fr:`- Une fois par tour, quand ton attaque inflige des dégâts tranchants, tu peux réduire la vitesse de la cible de 3 m jusqu’au début de ton prochain tour.
+- Un coup critique tranchant la blesse gravement : jusqu’au début de ton prochain tour, tous ses jets d’attaque ont un désavantage.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Once per turn, when your attack lands with slashing damage, you can cut the target’s speed by 10 feet until your next turn starts.
+- A slashing critical hit leaves a serious wound: until your next turn starts, all the target’s attack rolls have disadvantage.
+- Ability score increase: 20 at most.`},resume:!0,page:81},{id:"ftx-soul-of-the-storm-giant",fr:"Soul of the Storm Giant",en:"Soul of the Storm Giant",src:"Glory",ability:"+1 FOR/SAG/CHA",prereq:{fr:"Niveau 4, don Strike of the Giants (Storm Strike)",en:"Level 4, Strike of the Giants (Storm Strike)"},desc:{fr:`- En action bonus, une tempête de vent et d’éclairs magiques t’entoure sur 3 m dans toutes les directions, sans franchir un abri total. Elle dure jusqu’au début de ton prochain tour, ou moins si tu es neutralisé.
+- Pendant ce temps, tu résistes aux dégâts de foudre et de tonnerre, et les jets d’attaque contre toi ont un désavantage.
+- Quand une autre créature commence son tour dans l’aura, tu peux lui imposer un jet de sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur de la caractéristique augmentée par ce don.
+- Échec : sa vitesse est réduite de moitié jusqu’au début de son prochain tour.
+- Utilisations : autant de fois que ton bonus de maîtrise par repos long.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- As a bonus action, a storm of magical gusts and sparks surrounds you out to 10 feet on all sides, without passing total cover. It lasts until your next turn starts, or less if you become incapacitated.
+- Meanwhile, you resist lightning and thunder damage, and attack rolls against you suffer disadvantage.
+- When another creature begins its turn in the aura, you can call for a Strength saving throw from it, DC 8 + proficiency bonus + your modifier in the ability this feat raised.
+- Failure: it moves at half speed until its next turn starts.
+- Uses: as many per long rest as your proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:18},{id:"ftx-spell-sniper",fr:"Mage offensif",en:"Spell Sniper",src:"MdJ",prereq:{fr:"Capacité à lancer un sort",en:"Ability to cast a spell"},desc:{fr:`- La portée de tes sorts à jet d’attaque est doublée.
+- Les abris partiels et importants ne comptent pas contre tes attaques de sort à distance.
+- Tu apprends un tour de magie à jet d’attaque, pris dans la liste du barde, du clerc, du druide, de l’ensorceleur, du magicien ou de l’occultiste.
+- Sa caractéristique d’incantation suit cette liste : Intelligence (magicien), Sagesse (clerc, druide) ou Charisme (barde, ensorceleur, occultiste).`,en:`- The range of your attack-roll spells is doubled.
+- Half cover and three-quarters cover don’t count against your ranged spell attacks.
+- You learn one attack-roll cantrip, taken from the bard, cleric, druid, sorcerer, wizard or warlock list.
+- Its spellcasting ability follows that list: Intelligence (wizard), Wisdom (cleric, druid) or Charisma (bard, sorcerer, warlock).`},resume:!0,page:168},{id:"ftx-squat-nimbleness",fr:"Trapu mais agile",en:"Squat Nimbleness",src:"Xanathar",ability:"+1 FOR/DEX",prereq:{fr:"Nain ou race de Petite taille",en:"Dwarf or Small race"},alt:"Agilité des courts-sur-pattes",desc:{fr:`- Ta vitesse au sol augmente de 1,50 m.
+- Tu gagnes la maîtrise d’Athlétisme ou d’Acrobaties, au choix.
+- Pour te libérer d’une empoignade, tu as l’avantage au test, que tu utilises la Force (Athlétisme) ou la Dextérité (Acrobaties).
+- Augmentation de caractéristique : 20 au maximum.`,en:`- Your walking speed increases by 5 feet.
+- You gain proficiency in Athletics or Acrobatics, whichever you like.
+- To break out of a grapple, you have advantage on the check, whether you use Strength (Athletics) or Dexterity (Acrobatics).
+- Ability score increase: 20 at most.`},resume:!0,page:74},{id:"ftx-squire-of-solamnia",fr:"Squire of Solamnia",en:"Squire of Solamnia",src:"Dragonlance",prereq:{fr:"Campagne Dragonlance ; guerrier, paladin ou historique Knight of Solamnia",en:"Dragonlance campaign; fighter, paladin, or Knight of Solamnia background"},desc:{fr:`- Cavalier : monter sur une monture ou en descendre ne te coûte que 1,50 m de déplacement, au lieu de la moitié de ta vitesse.
+- Frappe précise : une fois par tour, quand tu fais un jet d’attaque d’arme, tu peux te donner l’avantage. Annonce-le avant de lancer le dé.
+- Si l’attaque touche, ajoute 1d8 à ses dégâts.
+- Tu as autant de frappes précises que ton bonus de maîtrise. Une attaque ratée n’en dépense pas, et un repos long les rend toutes.`,en:`- Rider: getting on or off a mount costs you only 5 feet of movement, instead of half your speed.
+- Precise strike: once per turn, when you make a weapon attack roll, you can give yourself advantage. Say so before rolling the die.
+- If the attack hits, add 1d8 to its damage.
+- You have as many precise strikes as your proficiency bonus. A missed attack does not spend one, and a long rest restores them all.`},resume:!0},{id:"ftx-strike-of-the-giants",fr:"Strike of the Giants",en:"Strike of the Giants",src:"Glory",prereq:{fr:"Maîtrise d'une arme de guerre ou historique Giant Foundling",en:"Martial weapon proficiency or Giant Foundling background"},desc:{fr:`- En prenant ce don, choisis une des six frappes ci-dessous.
+- Une fois par tour, quand tu touches avec une arme au corps à corps, ou à distance avec une arme de jet, tu peux ajouter l’effet de ta frappe au coup.
+- DD des sauvegardes : 8 + ton bonus de maîtrise + ton modificateur de Force ou de Constitution.
+- Utilisations : autant de fois que ton bonus de maîtrise par repos long.
+- Frappe des nuages : La cible subit 1d4 dégâts de tonnerre en plus. Une créature doit aussi réussir un jet de sauvegarde de Sagesse, sinon tu deviens invisible à ses yeux. Cela dure jusqu’au début de ton prochain tour, ou jusqu’à ce que tu fasses un jet d’attaque ou lances un sort.
+- Frappe du feu : La cible subit 1d10 dégâts de feu en plus.
+- Frappe du givre : La cible subit 1d6 dégâts de froid en plus. Une créature doit aussi réussir un jet de sauvegarde de Constitution, sinon sa vitesse tombe à 0 jusqu’au début de ton prochain tour.
+- Frappe des collines : La cible subit 1d6 dégâts en plus, du même type que ceux de l’arme. Une créature doit aussi réussir un jet de sauvegarde de Force, sinon elle tombe à terre.
+- Frappe de pierre : La cible subit 1d6 dégâts de force en plus. Une créature doit aussi réussir un jet de sauvegarde de Force, sinon elle est repoussée de 3 m loin de toi, en ligne droite.
+- Frappe des tempêtes : La cible subit 1d6 dégâts de foudre en plus. Une créature doit aussi réussir un jet de sauvegarde de Constitution, sinon tous ses jets d’attaque ont un désavantage jusqu’au début de ton prochain tour.`,en:`- As you take this feat, pick one of the six strikes below.
+- Once per turn, when you hit with a weapon in melee, or at range with a thrown weapon, you can add your strike’s effect to the blow.
+- Save DC: 8 + proficiency bonus + Strength or Constitution modifier.
+- Uses: as many per long rest as your proficiency bonus.
+- Cloud Strike: The target suffers 1d4 more damage, of the thunder type. A creature also makes a Wisdom saving throw; on a failure, you turn invisible to that creature alone. This lasts until your next turn starts, or until you have made an attack roll or cast a spell.
+- Fire Strike: The target suffers 1d10 more damage, of the fire type.
+- Frost Strike: The target suffers 1d6 more damage, of the cold type. A creature also makes a Constitution saving throw; on a failure, its speed drops to 0 until your next turn starts.
+- Hill Strike: The target suffers 1d6 more damage, of the same type as the weapon. A creature also makes a Strength saving throw; on a failure, it falls prone.
+- Stone Strike: The target suffers 1d6 more damage, of the force type. A creature also makes a Strength saving throw; on a failure, it is driven straight back 10 feet from you.
+- Storm Strike: The target suffers 1d6 more damage, of the lightning type. A creature also makes a Constitution saving throw; on a failure, all its attack rolls suffer disadvantage until your next turn starts.`},resume:!0,page:18},{id:"ftx-svirfneblin-magic",fr:"Svirfneblin Magic",en:"Svirfneblin Magic",src:"EEPC",prereq:{fr:"Gnome des profondeurs",en:"Deep gnome"},desc:{fr:`- Non-détection à volonté, sur toi uniquement, sans composante matérielle.
+- Tu peux aussi lancer Cécité/surdité, Déguisement et Flou, sans emplacement de sort.
+- Chacun de ces trois sorts sert une fois, puis revient après un repos long.
+- L’Intelligence est la caractéristique d’incantation de tous les sorts du don.`,en:`- Nondetection at will, on yourself only, with no material component.
+- You can also cast blindness/deafness, blur and disguise self, with no spell slot.
+- Each of these three spells works once, then comes back after a long rest.
+- Intelligence is the spellcasting ability for all the feat’s spells.`},resume:!0},{id:"ftx-tavern-brawler",fr:"Bagarreur de tavernes",en:"Tavern Brawler",src:"MdJ",ability:"+1 FOR/CON",desc:{fr:`- Tu maîtrises les armes improvisées.
+- Tes coups à mains nues ont un d4 pour dé de dégâts.
+- Si tu touches une créature à ton tour, avec une arme improvisée ou à mains nues, ton action bonus te permet de tenter de l’empoigner.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You are proficient with improvised weapons.
+- Your bare-handed blows have a d4 as their damage die.
+- If you hit a creature on your turn, with an improvised weapon or bare-handed, your bonus action lets you try to grapple it.
+- Ability score increase: 20 at most.`},resume:!0,page:165},{id:"ftx-telekinetic",fr:"Télékinésiste",en:"Telekinetic",src:"Tasha",ability:"+1 INT/SAG/CHA",desc:{fr:`- Tu apprends Main du mage. Tu le lances sans composante verbale ni somatique, et tu peux rendre la main invisible. Si tu connais déjà ce sort, sa portée augmente de 9 m.
+- Sa caractéristique d’incantation est celle que ce don augmente.
+- En action bonus, tente de déplacer par la pensée une créature que tu vois à 9 m ou moins : jet de sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur de la caractéristique augmentée par ce don.
+- Échec : elle est déplacée de 1,50 m, vers toi ou à l’opposé. Elle peut choisir de rater sa sauvegarde.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You learn mage hand. You cast it with no verbal or somatic component, and you can turn the hand invisible. If you know the spell already, it reaches 30 feet farther.
+- You cast it with the ability this feat raised.
+- As a bonus action, try to move with your mind a creature you see within 30 feet: Strength saving throw, DC 8 + proficiency bonus + your modifier in the ability this feat raised.
+- Failure: it is moved 5 feet, closer to you or farther off. It can choose to fail its save.
+- Ability score increase: 20 at most.`},resume:!0,page:81},{id:"ftx-telepathic",fr:"Télépathe",en:"Telepathic",src:"Tasha",ability:"+1 INT/SAG/CHA",desc:{fr:`- Tu parles par télépathie à toute créature que tu vois à 18 m ou moins, dans une langue que tu connais.
+- Elle ne te comprend que si elle connaît aussi cette langue, et elle ne peut pas te répondre par ce moyen.
+- Tu peux lancer Détection des pensées sans emplacement ni composantes, une fois par repos long, ou avec tes emplacements de niveau 2 et plus.
+- La caractéristique d’incantation de ce sort est celle que ce don augmente.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You talk by telepathy to any creature in your sight within 60 feet, using a language you speak.
+- It only understands you if it shares that language, and it can’t answer you by this means.
+- You can cast detect thoughts with neither slot nor components, once per long rest, or with your slots of 2nd level and up.
+- You cast that spell with the ability this feat raised.
+- Ability score increase: 20 at most.`},resume:!0,page:81},{id:"ftx-tough",fr:"Robuste",en:"Tough",src:"MdJ",desc:{fr:`- Quand tu prends ce don, ton maximum de PV augmente de deux fois ton niveau.
+- Ensuite, chaque niveau gagné lui ajoute encore 2 PV.`,en:`- When you take this feat, your hit point maximum rises by double your level.
+- After that, every level gained adds another 2 hit points to it.`},resume:!0,page:169},{id:"ftx-vigor-of-the-hill-giant",fr:"Vigor of the Hill Giant",en:"Vigor of the Hill Giant",src:"Glory",ability:"+1 FOR/CON/SAG",prereq:{fr:"Niveau 4, don Strike of the Giants (Hill Strike)",en:"Level 4, Strike of the Giants (Hill Strike)"},desc:{fr:`- Quand un effet devrait te déplacer d’au moins 1,50 m ou te mettre à terre, ta réaction te permet de tenir bon : tu ne bouges pas et tu restes debout.
+- Au cours d’un repos court, manger puis dépenser au moins un dé de vie pour te soigner te rend des PV en plus : ton modificateur de Constitution + ton bonus de maîtrise.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- When an effect should move you 5 feet or more or knock you prone, your reaction lets you hold firm: you don’t budge and you stay on your feet.
+- During a short rest, eating and then spending at least one Hit Die to heal gives you extra hit points: Constitution modifier + proficiency bonus.
+- Ability score increase: 20 at most.`},resume:!0,page:18},{id:"ftx-war-caster",fr:"Mage de guerre",en:"War Caster",src:"MdJ",prereq:{fr:"Capacité à lancer un sort",en:"Ability to cast a spell"},desc:{fr:`- Quand tu subis des dégâts, tu as l’avantage à la sauvegarde de Constitution qui protège ta concentration.
+- Un bouclier ou des armes en main, même dans les deux, ne t’empêchent pas d’accomplir les composantes somatiques.
+- Quand une créature hostile déclenche ton attaque d’opportunité en se déplaçant, ta réaction peut servir à lui lancer un sort à la place. Ce sort doit s’incanter en une action et ne cibler qu’elle.`,en:`- When you take damage, you have advantage on the Constitution save that protects your concentration.
+- A shield or weapons in hand, even in both, don’t keep you from performing somatic components.
+- When a hostile creature triggers your opportunity attack by moving, your reaction can be used to cast a spell at it instead. That spell must take one action to cast and target nobody else.`},resume:!0,page:168},{id:"ftx-weapon-master",fr:"Maître d'armes",en:"Weapon Master",src:"MdJ",ability:"+1 FOR/DEX",desc:{fr:`- Tu maîtrises quatre armes de plus, choisies parmi les armes courantes et de guerre.
+- Augmentation de caractéristique : 20 au maximum.`,en:`- You become proficient with four more weapons, chosen among simple and martial ones.
+- Ability score increase: 20 at most.`},resume:!0,page:168},{id:"ftx-wood-elf-magic",fr:"Magie des elfes sylvestres",en:"Wood Elf Magic",src:"Xanathar",prereq:{fr:"Elfe (elfe sylvestre)",en:"Elf (wood)"},alt:"Magie des elfes des bois",desc:{fr:`- Tu apprends un tour de magie de druide au choix.
+- Tu apprends aussi Grande foulée et Passage sans trace : chacun se lance une fois sans emplacement par repos long.
+- Tes trois sorts reposent sur ta Sagesse.`,en:`- You learn any one druid cantrip.
+- You also learn longstrider and pass without trace: each can be cast once per long rest with no slot.
+- All three spells rely on your Wisdom.`},resume:!0,page:73}];export{e as default};

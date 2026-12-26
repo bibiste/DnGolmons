@@ -1,0 +1,3305 @@
+const e={page:11,feats:{"magical tinkering":{fr:`- Action, outils de voleur ou d’artisan en main : tu touches un objet non magique de taille Très petite et tu lui donnes une propriété au choix.
+- Lumière : vive sur 1,50 m, faible sur 1,50 m de plus.
+- Message : 6 secondes au maximum, dicté par toi à ce moment-là ; il se rejoue quand une créature tapote l’objet et s’entend à 3 m.
+- Ambiance : une odeur ou un son sans paroles, permanent, perçu à 3 m.
+- Image fixe sur une face : dessin, formes, texte de 25 mots au plus, ou un mélange.
+- Durée illimitée ; toucher l’objet par une action annule l’effet. Un objet n’a qu’une propriété à la fois.
+- Maximum d’objets actifs : ton modificateur d’Intelligence (minimum 1). Au-delà, le plus ancien s’éteint et le nouveau prend sa place.`,en:`- Action, holding artisan’s or thieves’ tools: touch a nonmagical Tiny object and give it one property of your choice.
+- Light: bright for 5 feet, dim for 5 feet more.
+- Message: 6 seconds at most, spoken by you at that moment; it replays when a creature taps the object and carries 10 feet.
+- Ambience: a smell or a wordless sound, constant, noticeable within 10 feet.
+- Still image on one face: drawing, shapes, text of 25 words at most, or a mix.
+- No time limit; touching the object as an action cancels the effect. An object holds a single property at once.
+- Maximum active objects: your Intelligence modifier (minimum 1). Beyond that, the oldest one goes out and the new one takes its place.`},spellcasting:{fr:`- Caractéristique : Intelligence. DD des sorts = 8 + bonus de maîtrise + modificateur d’Intelligence ; attaque de sort = bonus de maîtrise + modificateur d’Intelligence.
+- Focaliseur obligatoire : des outils de voleur ou d’artisan que tu maîtrises, en main pour chaque sort (tous tes sorts d’artificier ont donc une composante matérielle). Dès le niveau 2, un objet qui porte une de tes infusions convient aussi.
+- Tours de magie : 2 au choix, 3 au niveau 10, 4 au niveau 14. À chaque niveau d’artificier gagné, tu peux en échanger un.
+- Sorts préparés : moitié de ton niveau d’artificier (arrondie à l’inférieur) + modificateur d’Intelligence, jamais moins de 1, dans la liste d’artificier, à des niveaux pour lesquels tu as un emplacement.
+- Tu changes ta sélection après un repos long, en bricolant tes focaliseurs. Temps nécessaire : pour chaque sort préparé, 1 minute ou plus multipliée par son niveau.
+- Un sort de niveau 1 ou plus consomme un emplacement de son niveau ou d’un niveau supérieur, et reste préparé. Le repos long rend tous les emplacements.
+- Rituels : possibles pour les sorts préparés qui portent la mention rituel.`,en:`- Ability: Intelligence. Spell save DC = 8 + proficiency bonus + Intelligence modifier; spell attack = proficiency bonus + Intelligence modifier.
+- Mandatory focus: thieves’ tools or artisan’s tools you are proficient with, in hand for every spell (so all your artificer spells have a material component). From level 2, an item carrying one of your infusions works too.
+- Cantrips: 2 of your choice, 3 at level 10, 4 at level 14. Each artificer level gained lets you swap one.
+- Prepared spells: half your artificer level (round down) + Intelligence modifier, never fewer than 1, from the artificer list, at levels for which you have a slot.
+- You change your selection after a long rest by tinkering with your focuses. Time needed: for each prepared spell, 1 minute or more times its level.
+- A spell of level 1 or higher uses up a slot of its own level or above, and stays prepared. A long rest gives back every slot.
+- Rituals: available for prepared spells that carry the ritual tag.`},"infuse item":{fr:`- Après un repos long, tu touches un ou plusieurs objets non magiques et tu y places chacun une infusion que tu connais : ils deviennent magiques. Chaque infusion n’accepte que certains objets.
+- Infusions connues : 4 au niveau 2, 6 au niveau 6, 8 au niveau 10, 10 au niveau 14, 12 au niveau 18. À chaque niveau d’artificier gagné, tu peux en échanger une. Certaines exigent un niveau minimum, et aucune ne s’apprend deux fois sauf mention contraire.
+- Objets infusés en même temps : 2 au niveau 2, 3 au niveau 6, 4 au niveau 10, 5 au niveau 14, 6 au niveau 18. Au-delà, la plus ancienne infusion s’arrête.
+- Une infusion n’est active que dans un objet à la fois, et un objet n’en porte qu’une.
+- Si l’objet demande un lien, tu peux te lier à lui dès l’infusion ; plus tard, la procédure normale s’applique.
+- Durée illimitée, sauf si tu échanges l’infusion contre une autre. À ta mort, elle tient encore autant de jours que ton modificateur d’Intelligence (au moins 1).
+- Si l’objet servait de contenant (sac sans fond…), son contenu réapparaît autour de lui sans dommage.`,en:`- After a long rest, you touch one or more nonmagical objects and place in each an infusion you know: they become magic items. Every infusion accepts only certain objects.
+- Infusions known: 4 at level 2, 6 at level 6, 8 at level 10, 10 at level 14, 12 at level 18. Each artificer level gained lets you swap one. Some require a minimum level, and none can be learned twice unless it says so.
+- Items infused together: 2 at level 2, 3 at level 6, 4 at level 10, 5 at level 14, 6 at level 18. Past that, the oldest infusion stops.
+- An infusion is active in only one object at once, and an object carries only one.
+- If the item needs attunement, you can attune right when you infuse it; later on, the normal procedure applies.
+- No time limit, unless you swap the infusion for another. On your death it still holds for as many days as your Intelligence modifier (at least 1).
+- If the item was a container (bag of holding…), its contents reappear around it undamaged.`,options:[{nfr:"Armure à propulsion arcanique",nen:"Arcane Propulsion Armor",niveau:14,fr:`- Objet : une armure (lien nécessaire). Prérequis : artificier de niveau 14.
+- Vitesse de marche du porteur : +1,50 m.
+- Deux gantelets, armes de corps à corps magiques que le porteur maîtrise, utilisables seulement si la main est vide : 1d8 dégâts de force, propriété lancer (6 m, 18 m à longue portée). Lancé, le gantelet revient se fixer aussitôt après l’attaque.
+- Personne ne peut retirer l’armure si le porteur s’y oppose.
+- Elle remplace les membres manquants (main, bras, pied, jambe…), qui fonctionnent comme les vrais.`,en:`- Item: a suit of armor (attunement required). Prerequisite: level 14 artificer.
+- Wearer’s walking speed: +5 feet.
+- Two gauntlets, magic melee weapons the wearer is proficient with, usable only with an empty hand: 1d8 force damage, thrown property (20 feet, 60 feet at long range). Once thrown, the gauntlet comes back and locks on right after the attack.
+- Nobody can take the armor off if the wearer objects.
+- It stands in for missing limbs (hand, arm, foot, leg…), which work like real ones.`},{nfr:"Armure de force magique",nen:"Armor of Magical Strength",niveau:2,fr:`- Objet : une armure (lien nécessaire), 6 charges.
+- 1 charge sur un test ou une sauvegarde de Force du porteur : il ajoute son modificateur d’Intelligence.
+- 1 charge et sa réaction : il évite d’être mis à terre.
+- Recharge : 1d6 charges chaque jour à l’aube.`,en:`- Item: a suit of armor (attunement required), 6 charges.
+- 1 charge on the wearer’s Strength check or save: they add their Intelligence modifier.
+- 1 charge plus their reaction: they avoid falling prone.
+- Recharge: 1d6 charges each day at dawn.`},{nfr:"Bottes du chemin sinueux",nen:"Boots of the Winding Path",niveau:6,fr:`- Objet : une paire de bottes (lien nécessaire). Prérequis : artificier de niveau 6.
+- Action bonus : le porteur se téléporte à 4,50 m au plus, dans un espace libre qu’il voit et où il s’est déjà trouvé pendant ce même tour.`,en:`- Item: a pair of boots (attunement required). Prerequisite: level 6 artificer.
+- Bonus action: the wearer teleports 15 feet at most, into a free space they see and already stood in during this same turn.`},{nfr:"Focaliseur arcanique amélioré",nen:"Enhanced Arcane Focus",niveau:2,fr:`- Objet : un sceptre, un bâton ou une baguette (lien nécessaire).
+- En main : +1 aux jets d’attaque de sort, +2 quand tu es artificier de niveau 10.
+- Ces attaques ne tiennent pas compte de l’abri partiel (demi-abri).`,en:`- Item: a rod, staff or wand (attunement required).
+- In hand: +1 to spell attack rolls, +2 once you are a level 10 artificer.
+- Those attacks disregard half cover.`},{nfr:"Défense améliorée",nen:"Enhanced Defense",niveau:2,fr:`- Objet : une armure ou un bouclier, sans lien.
+- CA du porteur : +1, puis +2 quand tu es artificier de niveau 10.`,en:`- Item: shield or suit of armor, no attunement.
+- Bearer’s AC: +1, then +2 once you are a level 10 artificer.`},{nfr:"Arme améliorée",nen:"Enhanced Weapon",niveau:2,fr:`- Objet : une arme courante ou de guerre, sans lien. Elle devient magique.
+- Attaque et dégâts : +1, puis +2 quand tu es artificier de niveau 10.`,en:`- Item: a simple or martial weapon, no attunement. It becomes magical.
+- Attack and damage: +1, then +2 once you are a level 10 artificer.`},{nfr:"Heaume de vigilance",nen:"Helm of Awareness",niveau:10,fr:`- Objet : un casque (lien nécessaire). Prérequis : artificier de niveau 10.
+- Avantage aux jets d’initiative.
+- Le porteur ne peut pas être surpris, sauf s’il est neutralisé.`,en:`- Item: a helmet (attunement required). Prerequisite: level 10 artificer.
+- Advantage on initiative rolls.
+- The wearer cannot be surprised, unless they are incapacitated.`},{nfr:"Serviteur homoncule",nen:"Homunculus Servant",niveau:2,fr:`- Objet : une gemme ou un cristal de 100 po au moins, qui devient le cœur d’une minuscule créature. Son corps se forme aussitôt, avec l’apparence de ton choix. Elle est amicale envers ton groupe et t’obéit.
+- Combat : même initiative que toi, juste après ton tour. Déplacement et réaction libres, mais elle ne fait qu’Esquiver, sauf si tu dépenses une action bonus pour lui commander une autre action (de son profil ou non). Si tu es neutralisé, elle agit comme elle veut.
+- Réparation lancé sur elle : 2d6 PV rendus. Si l’un de vous deux meurt, elle disparaît et laisse son cœur sur place.
+- Profil : créature artificielle de taille Très petite, CA 13 (naturelle), PV = ton niveau d’artificier + ton modificateur d’Intelligence + 1 (autant de dés de vie, des d4, que ton niveau). Vitesse 6 m, vol 9 m.
+- FOR 4 (-3), DEX 15 (+2), CON 12 (+1), INT 10 (+0), SAG 10 (+0), CHA 7 (-2). BM = ton bonus de maîtrise.
+- Sauvegarde DEX +2 + BM. Perception +0 + 2 × BM, Discrétion +2 + BM. Vision dans le noir 18 m, Perception passive 10 + 2 × BM. Comprend tes langues. Immunités : dégâts de poison, empoisonné, épuisement.
+- Esquive totale : sur une sauvegarde de Dextérité qui diviserait les dégâts par deux, aucun dégât si elle réussit, la moitié si elle rate. Sans effet si elle est neutralisée.
+- Action, Frappe de force : attaque d’arme à distance avec ton bonus d’attaque de sort, portée 9 m, une cible que tu vois, 1d4 + BM dégâts de force.
+- Réaction, Canaliser la magie : elle délivre à ta place un sort de contact que tu lances, si elle est à 36 m de toi au plus.`,en:`- Item: a gem or crystal worth 100 gp or more, which becomes the heart of a tiny creature. Its body forms at once, looking however you like. It is friendly to your group and obeys you.
+- Combat: same initiative as you, right after your turn. Movement and reaction are free, but it only Dodges unless you spend a bonus action to order a different action (from its profile or not). If you are incapacitated, it acts as it pleases.
+- Mending cast on it: 2d6 HP back. If either of you dies, it disappears and leaves its heart on the spot.
+- Profile: Tiny construct, AC 13 (natural), HP = your artificer level + your Intelligence modifier + 1 (as many Hit Dice, d4s, as your level). Speed 20 feet, fly 30 feet.
+- STR 4 (-3), DEX 15 (+2), CON 12 (+1), INT 10 (+0), WIS 10 (+0), CHA 7 (-2). PB = your proficiency bonus.
+- DEX save +2 + PB. Perception +0 + 2 × PB, Stealth +2 + PB. Darkvision 60 feet, passive Perception 10 + 2 × PB. Understands your languages. Immunities: poison damage, poisoned, exhaustion.
+- Evasion: on a Dexterity save that would halve damage, none on a success, half on a failure. No effect while it is incapacitated.
+- Action, Force Strike: ranged weapon attack with your spell attack bonus, range 30 feet, one target you see, 1d4 + PB force damage.
+- Reaction, Channel Magic: it delivers in your place a touch spell you cast, if it is 120 feet from you at most.`},{nfr:"Aiguiseur d’esprit",nen:"Mind Sharpener",niveau:2,fr:`- Objet : une armure ou une robe, sans lien, 4 charges.
+- Quand le porteur rate une sauvegarde de Constitution de concentration, il peut dépenser 1 charge et sa réaction pour la réussir.
+- Recharge : 1d4 charges chaque jour à l’aube.`,en:`- Item: a suit of armor or robes, no attunement, 4 charges.
+- On a failed concentration save (Constitution), the wearer can spend 1 charge and their reaction to pass it.
+- Recharge: 1d4 charges each day at dawn.`},{nfr:"Arme rayonnante",nen:"Radiant Weapon",niveau:6,fr:`- Objet : une arme courante ou de guerre (lien nécessaire), 4 charges. Prérequis : artificier de niveau 6.
+- Arme magique : +1 à l’attaque et aux dégâts.
+- Action bonus, arme en main : allumer ou éteindre une lumière vive sur 9 m, faible sur 9 m de plus.
+- Réaction, juste après avoir été touché par une attaque, 1 charge : l’attaquant fait une sauvegarde de Constitution (DD de tes sorts) ou reste aveuglé jusqu’à la fin de son tour suivant.
+- Recharge : 1d4 charges chaque jour à l’aube.`,en:`- Item: a simple or martial weapon (attunement required), 4 charges. Prerequisite: level 6 artificer.
+- Magic weapon: +1 to attack and damage.
+- Bonus action, weapon in hand: switch on or off a light, bright for 30 feet and dim for 30 feet more.
+- Reaction, just after an attack hits the wielder, 1 charge: the attacker makes a Constitution save (your spell save DC) or stays blinded until its next turn ends.
+- Recharge: 1d4 charges each day at dawn.`},{nfr:"Tir à répétition",nen:"Repeating Shot",niveau:2,fr:`- Objet : une arme courante ou de guerre à munitions (lien nécessaire).
+- Arme magique : +1 à l’attaque et aux dégâts pour ses attaques à distance. La propriété chargement ne s’applique plus.
+- Sans munition dedans, elle en crée une, magique, à chaque attaque à distance ; cette munition disparaît dès que l’attaque a touché ou raté.`,en:`- Item: a simple or martial weapon that uses ammunition (attunement required).
+- Magic weapon: +1 to attack and damage for its ranged attacks. The loading property no longer applies.
+- With nothing loaded, it creates one piece of magic ammunition per ranged attack; that piece disappears as soon as the attack has hit or missed.`},{nfr:"Réplique d’objet magique",nen:"Replicate Magic Item",niveau:2,fr:`- Tu fabriques la copie d’un objet magique précis. Cette infusion peut s’apprendre plusieurs fois, avec un objet différent à chaque fois.
+- Choix : un objet des listes ci-dessous, selon ton niveau d’artificier, ou n’importe quel objet magique courant sauf potions et parchemins. (L) = lien nécessaire. La fiche de l’objet précise le support à utiliser.
+- Niveau 2 : baguette de détection de la magie, baguette des secrets, capuchon de respiration aquatique, corde d’escalade, cruche alchimique, lunettes de nuit, pierres de communication à distance, sac sans fond.
+- Niveau 6 : anneau de marche sur l’eau, bottes elfiques, cape de la raie manta, cape elfique (L), cornemuse fantasmagorique, gants de chapardeur, lanterne de révélation, yeux de charme (L).
+- Niveau 10, sans lien : carquois efficace (carquois d’Ehlonna).
+- Niveau 10, tous (L) : amulette de cicatrisation, anneau de barrière mentale, anneau de saut, bandeau d’intellect, bottes ailées, bottes de sept lieues et de saut, bottes des terres gelées, brassards d’archer, broche de protection, cape de protection, chapeau de déguisement, chaussons d’araignée, collier d’adaptation, cornemuse des égouts, gantelets de puissance d’ogre, gants de capture de projectiles, gants de nage et d’escalade, heaume de télépathie, médaillon des pensées, yeux d’aigle.
+- Niveau 14 : amulette de bonne santé (L), anneau de liberté d’action (L), anneau de protection (L), anneau du bélier (L), bottes de lévitation (L), bottes de rapidité (L), brassards de défense (L), cape de la chauve-souris (L), ceinture de force de géant des collines (L), cor de destruction, gemme de vision (L), menottes dimensionnelles.`,en:`- You build a copy of one specific magic item. This infusion can be learned several times, with a different item each time.
+- Choice: an item from the lists below, depending on your artificer level, or any common magic item except potions and scrolls. (A) = attunement required. The item’s own entry tells you which object to start from.
+- Level 2: alchemy jug, bag of holding, cap of water breathing, goggles of night, rope of climbing, sending stones, wand of magic detection, wand of secrets.
+- Level 6: boots of elvenkind, cloak of elvenkind (A), cloak of the manta ray, eyes of charming (A), gloves of thievery, lantern of revealing, pipes of haunting, ring of water walking.
+- Level 10, no attunement: quiver of Ehlonna (efficient quiver).
+- Level 10, all (A): boots of striding and springing, boots of the winterlands, bracers of archery, brooch of shielding, cloak of protection, eyes of the eagle, gauntlets of ogre power, gloves of missile snaring, gloves of swimming and climbing, hat of disguise, headband of intellect, helm of telepathy, medallion of thoughts, necklace of adaptation, periapt of wound closure, pipes of the sewers, ring of jumping, ring of mind shielding, slippers of spider climbing, winged boots.
+- Level 14: amulet of health (A), belt of hill giant strength (A), boots of levitation (A), boots of speed (A), bracers of defense (A), cloak of the bat (A), dimensional shackles, gem of seeing (A), horn of blasting, ring of free action (A), ring of protection (A), ring of the ram (A).`},{nfr:"Bouclier de répulsion",nen:"Repulsion Shield",niveau:6,fr:`- Objet : un bouclier (lien nécessaire), 4 charges. Prérequis : artificier de niveau 6.
+- +1 à la CA, en plus du bonus normal du bouclier.
+- Réaction, juste après avoir été touché par une attaque de corps à corps, 1 charge : le porteur repousse l’attaquant de 4,50 m au plus.
+- Recharge : 1d4 charges chaque jour à l’aube.`,en:`- Item: a shield (attunement required), 4 charges. Prerequisite: level 6 artificer.
+- +1 to AC, on top of the shield’s normal bonus.
+- Reaction, just after a melee attack hits the bearer, 1 charge: they shove the attacker 15 feet away at most.
+- Recharge: 1d4 charges each day at dawn.`},{nfr:"Armure résistante",nen:"Resistant Armor",niveau:6,fr:`- Objet : une armure (lien nécessaire). Prérequis : artificier de niveau 6.
+- Le porteur résiste à un type de dégâts, fixé par toi au moment de l’infusion : acide, feu, force, foudre, froid, nécrotiques, poison, psychiques, radiants ou tonnerre.`,en:`- Item: a suit of armor (attunement required). Prerequisite: level 6 artificer.
+- The wearer resists one damage type, set by you at the moment of infusion: acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant or thunder.`},{nfr:"Arme boomerang",nen:"Returning Weapon",niveau:2,fr:`- Objet : une arme courante ou de guerre dotée de la propriété lancer, sans lien.
+- Arme magique : +1 à l’attaque et aux dégâts.
+- Après une attaque à distance, elle retourne aussitôt dans la main du lanceur.`,en:`- Item: any thrown weapon, simple or martial, no attunement.
+- Magic weapon: +1 to attack and damage.
+- After a ranged attack, it flies straight back to the thrower’s hand.`},{nfr:"Anneau de récupération de sort",nen:"Spell-Refueling Ring",niveau:6,fr:`- Objet : un anneau (lien nécessaire). Prérequis : artificier de niveau 6.
+- Action : le porteur récupère un emplacement de sort dépensé, de niveau 3 au maximum.
+- Une seule utilisation, puis il faut attendre l’aube suivante.`,en:`- Item: a ring (attunement required). Prerequisite: level 6 artificer.
+- Action: the wearer regains one spent spell slot, level 3 at most.
+- A single use, then it must wait for the following dawn.`}]},"artificer specialist":{fr:`- Tu choisis ta spécialité : Alchimiste, Armurier, Artilleur ou Forgeron de guerre.
+- Elle t’apporte ses capacités dès le niveau 3, puis aux niveaux 5, 9 et 15.`,en:`- You pick your specialty: Alchemist, Armorer, Artillerist or Battle Smith.
+- It brings its features from level 3 on, then at levels 5, 9 and 15.`},"the right tool for the job":{fr:`- Avec des outils de voleur ou d’artisan en main, tu fais apparaître un jeu d’outils d’artisan de ton choix, dans un espace libre à 1,50 m de toi au plus.
+- Il faut 1 heure de travail sans interruption, possible pendant un repos court ou long.
+- Ces outils ne sont pas magiques. Ils disparaissent quand tu te sers à nouveau de cette capacité.`,en:`- Holding artisan’s or thieves’ tools, you make a set of artisan’s tools of your choice appear, in a free space 5 feet from you at most.
+- It takes 1 hour of work with no interruption, which fits inside a short or long rest.
+- These tools are not magical. They disappear when you turn to this feature again.`},"tool expertise":{fr:"- Ton bonus de maîtrise compte double dans tout test de caractéristique où s’applique ta maîtrise d’un outil.",en:"- Your proficiency bonus counts twice in every ability check where your tool proficiency applies."},"flash of genius":{fr:`- Réaction, quand toi ou une créature visible à 9 m au plus faites un test de caractéristique ou une sauvegarde : ton modificateur d’Intelligence s’ajoute au jet.
+- Utilisations : ton modificateur d’Intelligence (minimum 1), toutes rendues par un repos long.`,en:`- Reaction, when you or a visible creature 30 feet away at most makes an ability check or a save: your Intelligence modifier is added to the roll.
+- Uses: your Intelligence modifier (minimum 1), all restored by a long rest.`},"magic item adept":{fr:`- Limite d’objets magiques liés : 4.
+- Fabriquer un objet magique courant ou peu courant te prend le quart du temps prévu et la moitié de l’or.`,en:`- Attuned magic item limit: 4.
+- Crafting a common or uncommon magic item takes you a quarter of the listed time and half the gold.`},"spell storing item":{fr:`- Après un repos long, tu touches une arme courante ou de guerre, ou un objet qui peut te servir de focaliseur, et tu y enfermes un sort d’artificier de niveau 1 ou 2 dont l’incantation prend 1 action. Il n’a pas à être préparé.
+- Toute créature qui tient l’objet peut, par une action, déclencher le sort avec ton modificateur de caractéristique d’incantation. Si le sort demande de la concentration, c’est elle qui se concentre.
+- Réserve : deux fois ton modificateur d’Intelligence (minimum 2 utilisations). Le sort se perd aussi dès que tu en stockes un nouveau.`,en:`- After a long rest, you touch a simple or martial weapon, or an item able to serve as your spellcasting focus, and lock inside it a level 1 or 2 artificer spell whose casting takes 1 action. It need not be prepared.
+- Any creature holding the object can, as an action, trigger the spell, which relies on your own spellcasting modifier. If the spell calls for concentration, that creature does the concentrating.
+- Supply: twice your Intelligence modifier (minimum 2 uses). The spell is also lost as soon as you store a new one.`},"magic item savant":{fr:`- Limite d’objets magiques liés : 5.
+- Pour te lier à un objet magique ou l’utiliser, tu n’as plus à remplir les conditions de classe, de race, de sorts ou de niveau.`,en:`- Attuned magic item limit: 5.
+- To attune to a magic item or use it, you no longer have to meet class, race, spell or level conditions.`},"magic item master":{fr:"- Limite d’objets magiques liés : 6.",en:"- Attuned magic item limit: 6."},"soul of artifice":{fr:`- Toutes tes sauvegardes : +1 par objet magique auquel tu es lié.
+- Réaction, si tu tombes à 0 PV sans mourir sur le coup : tu sacrifies une de tes infusions et tu restes à 1 PV.`,en:`- All your saves: +1 per magic item you are attuned to.
+- Reaction, if you drop to 0 HP without dying on the spot: you sacrifice one of your infusions and stay at 1 HP.`}},subclass:{alchemist:{page:14,feats:{"tool proficiency":{fr:`- Tu maîtrises le matériel d’alchimiste.
+- Si tu le maîtrisais déjà, choisis à la place un autre type d’outils d’artisan.`,en:`- You are proficient with alchemist’s supplies.
+- If you already were, choose a different type of artisan’s tools instead.`},"alchemist spells":{fr:`- Sorts toujours préparés, comptés comme sorts d’artificier et hors de ton maximum de sorts préparés.
+- Niveau 3 : Mot de guérison, Rayon empoisonné.
+- Niveau 5 : Sphère de feu, Flèche acide de Melf.
+- Niveau 9 : Forme gazeuse, Mot de guérison de groupe.
+- Niveau 13 : Flétrissement, Protection contre la mort.
+- Niveau 17 : Nuage mortel, Relever les morts.`,en:`- Spells always prepared, counted as artificer spells and outside your prepared spell limit.
+- Level 3: Healing Word, Ray of Sickness.
+- Level 5: Flaming Sphere, Melf’s Acid Arrow.
+- Level 9: Gaseous Form, Mass Healing Word.
+- Level 13: Blight, Death Ward.
+- Level 17: Cloudkill, Raise Dead.`},"experimental elixir":{fr:`- Après un repos long, tu remplis d’un élixir une fiole vide que tu touches, effet au hasard (1d6). Tu en crées 2 au niveau 6 et 3 au niveau 15, avec un jet et une fiole pour chacun.
+- Autre moyen : une action et un emplacement de sort (niveau 1 ou plus) par élixir, toujours dans une fiole vide que tu touches ; tu choisis alors l’effet.
+- Dans les deux cas, tu dois avoir ton matériel d’alchimiste sur toi. L’élixir se garde jusqu’à la fin de ton repos long suivant.
+- Boire l’élixir, ou le faire boire à une créature neutralisée, prend une action.
+- 1, Guérison : 2d4 + ton modificateur d’Intelligence PV rendus.
+- 2, Rapidité : +3 m de vitesse de marche pendant 1 heure.
+- 3, Résilience : +1 à la CA pendant 10 minutes.
+- 4, Audace : +1d4 à chaque jet d’attaque et de sauvegarde pendant 1 minute.
+- 5, Vol : vitesse de vol de 3 m pendant 10 minutes.
+- 6, Transformation : effet de Modifier son apparence pendant 10 minutes ; le buveur choisit la forme.`,en:`- After a long rest, you fill an empty flask you touch with an elixir, random effect (1d6). You make 2 at level 6 and 3 at level 15, with a roll and a flask for each.
+- Other way: an action and a spell slot (level 1 or higher) per elixir, again in an empty flask you touch; you then pick the effect.
+- In both cases you must have your alchemist’s supplies on you. The elixir keeps until your following long rest ends.
+- Drinking the elixir, or feeding it to an incapacitated creature, takes an action.
+- 1, Healing: 2d4 + your Intelligence modifier HP restored.
+- 2, Swiftness: +10 feet of walking speed for 1 hour.
+- 3, Resilience: +1 to AC for 10 minutes.
+- 4, Boldness: +1d4 to each attack roll and save for 1 minute.
+- 5, Flight: for 10 minutes, the drinker flies at a speed of 10 feet.
+- 6, Transformation: Alter Self effect for 10 minutes; the drinker picks the form.`},"alchemical savant":{fr:`- Quand ton matériel d’alchimiste sert de focaliseur pour un sort, tu ajoutes ton modificateur d’Intelligence (minimum +1) à un seul jet de ce sort.
+- Ce jet doit rendre des PV ou infliger des dégâts d’acide, de feu, nécrotiques ou de poison.`,en:`- When your alchemist’s supplies serve as the focus for a spell, you add your Intelligence modifier (minimum +1) to a single roll of that spell.
+- That roll must restore HP or deal acid, fire, necrotic or poison damage.`},"restorative reagents":{fr:`- Boire un de tes élixirs expérimentaux donne aussi 2d6 + ton modificateur d’Intelligence PV temporaires (minimum 1).
+- Tu lances Restauration inférieure sans emplacement ni préparation, avec ton matériel d’alchimiste comme focaliseur.
+- Ces lancers gratuits sont limités à ton modificateur d’Intelligence (minimum 1) ; un repos long les rend tous.`,en:`- Drinking one of your experimental elixirs also grants 2d6 + your Intelligence modifier temporary HP (minimum 1).
+- You cast Lesser Restoration with no slot and no preparation, with your alchemist’s supplies as focus.
+- These free castings are limited to your Intelligence modifier (minimum 1); a long rest restores them all.`},"chemical mastery":{fr:`- Résistance aux dégâts d’acide et de poison, immunité à l’état empoisonné.
+- Tu lances Restauration supérieure et Guérison sans emplacement, sans préparation et sans composante matérielle, avec ton matériel d’alchimiste comme focaliseur.
+- Chacun des deux sorts : une fois par repos long.`,en:`- Resistance to acid and poison damage, immunity to the poisoned condition.
+- You cast Greater Restoration and Heal with no slot, no preparation and no material components, with your alchemist’s supplies as focus.
+- Each of the two spells: once per long rest.`}}},armorer:{page:15,feats:{"tools of the trade":{fr:`- Tu maîtrises les armures lourdes et les outils de forgeron.
+- Déjà formé à ces outils ? Choisis à la place un autre type d’outils d’artisan.`,en:`- Heavy armor and smith’s tools join your proficiencies.
+- Already trained with those tools? Pick a different type of artisan’s tools instead.`},"armorer spells":{fr:`- Ces sorts sont toujours préparés, comptent comme des sorts d’artificier et ne prennent aucune place parmi ceux que tu prépares.
+- Niveau 3 : Projectile magique, Vague tonnante.
+- Niveau 5 : Image miroir, Briser.
+- Niveau 9 : Motif hypnotique, Éclair.
+- Niveau 13 : Bouclier de feu, Invisibilité supérieure.
+- Niveau 17 : Passe-muraille, Mur de force.`,en:`- These spells stay prepared at all times, are artificer spells for you and take up none of your prepared spells.
+- 3rd level: Magic Missile, Thunderwave.
+- 5th level: Mirror Image, Shatter.
+- 9th level: Hypnotic Pattern, Lightning Bolt.
+- 13th level: Fire Shield, Greater Invisibility.
+- 17th level: Passwall, Wall of Force.`},"arcane armor":{fr:`- Par une action, outils de forgeron en main, tu transformes l’armure que tu portes en armure arcanique. Elle le reste jusqu’à ta mort ou jusqu’à ce que tu enfiles une autre armure.
+- Tu ignores son éventuelle exigence de Force, et elle te sert de focaliseur pour tes sorts d’artificier.
+- Elle te couvre des pieds à la tête et personne ne peut te l’ôter contre ton gré. Par une action bonus, tu rentres ou ressors le casque.
+- Elle remplace les membres qui te manquent et fait tout ce que feraient de vrais membres.
+- La mettre ou l’enlever ne te prend qu’une action.`,en:`- With smith’s tools in hand, you spend an action to change the armor you have on into Arcane Armor. It stays that way until your death or until you put on a different suit.
+- You ignore its Strength requirement, if any, and it works as your focus when you cast artificer spells.
+- It covers you from head to toe, and nobody can take it off you by force. A bonus action folds the helmet away or brings it back.
+- It stands in for any limb you lack, working just as the real one would.
+- Putting it on or taking it off costs you only an action.`},"armor model":{fr:`- Ton armure arcanique suit un modèle, Gardien ou Infiltrateur, dont tu as les avantages tant que tu la portes.
+- Chaque modèle comporte une arme spéciale : à l’attaque comme aux dégâts, ton modificateur d’Intelligence peut y remplacer la Force ou la Dextérité.
+- À la fin d’un repos court ou long, tu peux changer de modèle si tu as des outils de forgeron en main.`,en:`- Your Arcane Armor follows one model, Guardian or Infiltrator, and grants its benefits as long as you wear it.
+- Each model comes with a special weapon: your Intelligence modifier can replace Strength or Dexterity on its attack rolls and its damage rolls.
+- At the end of a short or long rest, you can switch models if you are holding smith’s tools.`,options:[{nfr:"Gardien",nen:"Guardian",niveau:3,fr:`- Gantelets tonnants : chaque gantelet est une arme de corps à corps courante tant que cette main ne tient rien ; il inflige 1d8 dégâts de tonnerre.
+- Une créature touchée par un gantelet a un désavantage pour attaquer une autre cible que toi jusqu’au début de ton prochain tour.
+- Champ défensif : par une action bonus, tu gagnes des PV temporaires égaux à ton niveau d’artificier. Ils remplacent ceux que tu avais déjà et disparaissent si tu retires l’armure.
+- Le champ défensif s’utilise autant de fois que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- Thunder Gauntlets: each gauntlet is a simple melee weapon as long as that hand is empty; it deals 1d8 thunder damage.
+- After a gauntlet hits a creature, that creature has disadvantage when attacking anyone but you until your next turn begins.
+- Defensive Field: a bonus action gives you temporary hit points equal to your artificer level. They replace any you had and vanish if you take the armor off.
+- Defensive Field can be used as many times as your proficiency bonus; every use comes back at the end of a long rest.`},{nfr:"Infiltrateur",nen:"Infiltrator",niveau:3,fr:`- Lance-éclairs : arme à distance courante, logée sur un poing de l’armure ou sur le torse (à toi de choisir). Portée normale 27 m, longue 90 m ; 1d6 dégâts de foudre.
+- Une fois à chacun de tes tours, quand ce tir touche une créature, tu peux lui infliger 1d6 dégâts de foudre de plus.
+- Pas assistés : ta vitesse au sol augmente de 1,50 m.
+- Champ d’atténuation : avantage aux tests de Dextérité (Discrétion). Si l’armure impose d’habitude un désavantage à ces tests, les deux s’annulent.`,en:`- Lightning Launcher: a simple ranged weapon set on one of the armor’s fists or on its chest (you decide). Normal range 90 feet, long range 300 feet; 1d6 lightning damage.
+- Once on each of your turns, a creature struck by this shot can take 1d6 more lightning damage if you wish.
+- Powered Steps: you walk 5 feet faster.
+- Dampening Field: advantage on Dexterity (Stealth) checks. When the armor would usually give you disadvantage on them, the two cancel out.`}]},"extra attack":{fr:"- Quand tu fais l’action Attaquer à ton tour, tu portes deux attaques au lieu d’une.",en:"- Taking the Attack action on your turn lets you make two attacks instead of one."},"armor modifications":{fr:`- Pour ta capacité Infusion d’objets, ton armure arcanique compte comme plusieurs objets : le plastron, les bottes, le casque et l’arme spéciale du modèle.
+- Chacune de ces pièces peut porter une de tes infusions, qui reste en place si tu changes de modèle.
+- Tu peux infuser 2 objets de plus en même temps, à condition que ces objets supplémentaires soient des pièces de ton armure arcanique.`,en:`- For Infuse Items, your Arcane Armor is treated as several objects: the chest piece, the boots, the helmet and the model’s special weapon.
+- Every one of these pieces can hold one infusion of yours, which stays in place when you switch models.
+- You can have 2 more infused items at the same time, provided the additional ones are pieces of your Arcane Armor.`},"perfected armor":{fr:"- Ton armure arcanique reçoit un pouvoir de plus, qui dépend de son modèle.",en:"- Your Arcane Armor receives one more power, which depends on its model.",options:[{nfr:"Gardien",nen:"Guardian",niveau:15,fr:`- Réaction : quand une créature de taille Très grande ou plus petite, que tu vois, termine son tour à 9 m ou moins de toi, elle fait un jet de sauvegarde de Force (DD de tes sorts).
+- Si elle échoue, tu la tires vers toi de 9 m au plus, jusqu’à un espace inoccupé. Si elle arrive à 1,50 m ou moins de toi, la même réaction te permet de l’attaquer avec une arme de corps à corps.
+- Utilisable autant de fois que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- Reaction: when a creature that is Huge or smaller, and that you can see, finishes its turn no more than 30 feet from you, it makes a Strength saving throw (your spell save DC).
+- If it fails, you drag it up to 30 feet closer, into an unoccupied space. If it ends up 5 feet from you or nearer, the same reaction lets you make one melee weapon attack against it.
+- Usable as many times as your proficiency bonus; every use comes back at the end of a long rest.`},{nfr:"Infiltrateur",nen:"Infiltrator",niveau:15,fr:`- Une créature blessée par la foudre de ton lance-éclairs brille jusqu’au début de ton prochain tour et répand une lumière faible à 1,50 m à la ronde.
+- Tant qu’elle brille, elle a un désavantage pour t’attaquer.
+- Le prochain jet d’attaque contre elle a l’avantage ; s’il touche, elle subit 1d6 dégâts de foudre supplémentaires.`,en:`- A creature hurt by the lightning of your Lightning Launcher glows until your next turn begins, giving off dim light out to 5 feet.
+- While glowing, it has disadvantage when it attacks you.
+- The next attack roll made against it gets advantage; on a hit, it suffers 1d6 additional lightning damage.`}]}}},artillerist:{page:17,feats:{"tool proficiency":{fr:`- Tu maîtrises les outils de menuisier.
+- Si tu les maîtrisais déjà, choisis à la place un autre type d’outils d’artisan.`,en:`- Woodcarver’s tools become one of your proficiencies.
+- If they already were, pick another kind of artisan’s tools instead.`},"artillerist spells":{fr:`- Ces sorts sont toujours préparés dès que tu atteins le niveau d’artificier indiqué. Ils comptent comme des sorts d’artificier et ne prennent aucune place parmi tes sorts préparés.
+- Niveau 3 : bouclier, vague tonnante.
+- Niveau 5 : rayon ardent, briser.
+- Niveau 9 : boule de feu, mur de vent.
+- Niveau 13 : tempête de grêle, mur de feu.
+- Niveau 17 : cône de froid, mur de force.`,en:`- Each spell below stays prepared from the listed artificer level onward. They are artificer spells for you and take up none of your prepared spells.
+- 3rd level: shield, thunderwave.
+- 5th level: scorching ray, shatter.
+- 9th level: fireball, wind wall.
+- 13th level: ice storm, wall of fire.
+- 17th level: cone of cold, wall of force.`},"eldritch cannon":{fr:`- Par une action, avec des outils de menuisier ou de forgeron, tu fais apparaître un canon magique sur une surface horizontale, dans un espace inoccupé à 1,50 m de toi au plus. De taille P, il occupe son espace ; de taille TP, il se tient dans une main.
+- La création est gratuite une fois par repos long ; avant ce repos, chaque nouveau canon te coûte un emplacement de sort. Tu n’en as qu’un à la fois : impossible d’en créer un autre tant qu’il est là.
+- À la création, tu choisis son type (voir les options), son apparence et s’il a des pattes.
+- À chacun de tes tours, une action bonus l’active si tu es à 18 m de lui au plus. S’il a des pattes, cette même action bonus peut aussi le faire marcher ou grimper de 4,50 m au plus, jusqu’à un espace inoccupé.
+- C’est un objet magique, quelle que soit sa taille : CA 18, PV égaux à 5 × ton niveau d’artificier, immunité aux dégâts de poison et psychiques, 10 (+0) dans toutes les caractéristiques pour ses tests et ses sauvegardes.
+- Le sort réparation lui rend 2d6 PV.
+- Il disparaît à 0 PV ou après 1 heure ; tu peux aussi le renvoyer avant par une action.`,en:`- With an action and either woodcarver’s or smith’s tools, you conjure a magic cannon on a level surface, in a free space no more than 5 feet from you. A Small one fills its space; a Tiny one fits in one hand.
+- Creating one is free once per long rest; before that rest, every further cannon costs you a spell slot. You only ever have one: no new cannon while the current one is still there.
+- On creation, choose its type (see the options), its look and whether it has legs.
+- On each of your turns, a bonus action activates it if it is no more than 60 feet from you. If it has legs, that same bonus action can also make it walk or climb 15 feet at most, ending in a free space.
+- Whatever its size, it is a magical object: AC 18, hit points equal to 5 × your artificer level, immunity to poison and psychic damage, and a 10 (+0) in every ability for its checks and saves.
+- The mending spell gives it back 2d6 hit points.
+- It vanishes after 1 hour, or as soon as it drops to 0 hit points; an action also lets you dismiss it sooner.`,options:[{nfr:"Lance-flammes",nen:"Flamethrower",niveau:3,fr:`- Le canon crache du feu dans un cône de 4,50 m qui part de lui, dans la direction de ton choix. Chaque créature prise dedans fait un jet de sauvegarde de Dextérité contre le DD de tes sorts : 2d8 dégâts de feu, moitié en cas de réussite.
+- Les objets inflammables de la zone prennent feu, sauf ceux que quelqu’un porte ou transporte.`,en:`- The cannon spits fire in a 15-foot cone starting at it, aimed where you like. Creatures caught inside roll a Dexterity save against your spell DC: 2d8 fire damage, halved on a success.
+- Flammable objects in the cone catch fire, except those someone is wearing or carrying.`},{nfr:"Baliste de force",nen:"Force Ballista",niveau:3,fr:`- Fais une attaque de sort à distance qui part du canon, contre une créature ou un objet à 36 m de lui au plus : 2d8 dégâts de force si elle touche.
+- Une créature touchée est en plus repoussée de 1,50 m au plus, à l’opposé du canon.`,en:`- Roll a ranged spell attack from the cannon’s position against a creature or object no more than 120 feet from it: 2d8 force damage on a hit.
+- A creature that is hit is also shoved back as much as 5 feet, directly away from the cannon.`},{nfr:"Protecteur",nen:"Protector",niveau:3,fr:"- Une vague d’énergie positive donne des PV temporaires au canon et à chaque créature de ton choix à 3 m de lui au plus : 1d8 + ton modificateur d’Intelligence (+1 au minimum).",en:"- A wave of positive energy gives temporary hit points to the cannon and to every creature you choose no more than 10 feet from it: 1d8 + your Intelligence modifier (at least +1)."}]},"arcane firearm":{fr:`- À la fin d’un repos long, tu peux graver des symboles dans une baguette, un bâton ou un sceptre avec des outils de menuisier : l’objet devient ton arme à feu arcanique.
+- Elle te sert de focaliseur pour tes sorts d’artificier. Quand tu en lances un à travers elle, lance 1d8 et ajoute le résultat à un seul des jets de dégâts du sort.
+- Les symboles durent indéfiniment ; ils ne s’effacent que si tu les graves sur un autre objet.`,en:`- After a long rest, your woodcarver’s tools let you engrave symbols on a wand, staff or rod: it becomes your arcane firearm.
+- Your artificer spells can use it as a focus. When you cast one through it, roll 1d8 and add the result to a single damage roll of that spell.
+- The symbols never fade on their own; they only vanish if you engrave them on another object.`},"explosive cannon":{fr:`- Tous les jets de dégâts de tes canons gagnent 1d8 (le lance-flammes et la baliste passent donc à 3d8).
+- Par une action, si tu es à 18 m d’un de tes canons au plus, tu peux le faire exploser, ce qui le détruit. Chaque créature à 6 m de lui au plus fait un jet de sauvegarde de Dextérité contre le DD de tes sorts : 3d8 dégâts de force, moitié en cas de réussite.`,en:`- Every damage roll your cannons make gains 1d8 (so the flamethrower and the ballista now deal 3d8).
+- With an action, you can blow up a cannon of yours that is no more than 60 feet from you, which destroys it. Creatures up to 20 feet from it roll a Dexterity save against your spell DC: 3d8 force damage, halved on a success.`},"fortified position":{fr:`- Tes canons diffusent un champ protecteur : toi et tes alliés avez un abri partiel tant que vous êtes à 3 m de l’un d’eux au plus.
+- Tu peux désormais avoir deux canons en même temps, identiques ou non, mais jamais un troisième.
+- Une seule action suffit pour créer les deux, mais pas un seul emplacement de sort : chacun se paie à part. Une seule action bonus suffit pour les activer tous les deux.`,en:`- Your cannons project a protective field that gives half cover to you and your allies, as long as you are no more than 10 feet from one of them.
+- You can now keep two cannons at once, alike or not, but never a third.
+- One action is enough to create both, but one spell slot is not: each is paid for separately. One bonus action is enough to activate them both.`}}},"battle-smith":{page:18,feats:{"tool proficiency":{fr:`- Tu maîtrises les outils de forgeron.
+- Si tu les maîtrisais déjà, choisis à la place un autre type d’outils d’artisan.`,en:`- Smith’s tools become one of your proficiencies.
+- If they already were, pick another kind of artisan’s tools instead.`},"battle smith spells":{fr:`- Ces sorts sont toujours préparés dès que tu atteins le niveau d’artificier indiqué. Ils comptent comme des sorts d’artificier et ne prennent aucune place parmi tes sorts préparés.
+- Niveau 3 : héroïsme, bouclier.
+- Niveau 5 : frappe lumineuse, lien de protection.
+- Niveau 9 : aura de vitalité, invoquer un tir de barrage.
+- Niveau 13 : aura de pureté, bouclier de feu.
+- Niveau 17 : frappe du bannissement, soin des blessures de groupe.`,en:`- Each spell below stays prepared from the listed artificer level onward. They are artificer spells for you and take up none of your prepared spells.
+- 3rd level: heroism, shield.
+- 5th level: branding smite, warding bond.
+- 9th level: aura of vitality, conjure barrage.
+- 13th level: aura of purity, fire shield.
+- 17th level: banishing smite, mass cure wounds.`},"battle ready":{fr:`- Tu maîtrises les armes de guerre.
+- Avec une arme magique, tu peux remplacer ton modificateur de Force ou de Dextérité par celui d’Intelligence, pour les jets d’attaque et de dégâts.`,en:`- You are proficient with martial weapons.
+- With a magic weapon, your Intelligence modifier can replace your Strength or Dexterity modifier on both attack and damage rolls.`},"steel defender":{fr:`- Tu as un compagnon mécanique, amical envers toi et ton groupe, qui obéit à tes ordres. Tu choisis son apparence et s’il a deux ou quatre pattes, sans effet sur son profil.
+- En combat, il a la même initiative que toi et joue juste après toi. Il se déplace et utilise sa réaction seul, mais ne fait que l’action Esquiver, sauf si tu dépenses une action bonus à ton tour pour lui en ordonner une autre, tirée de son profil ou non. Si tu es neutralisé, il choisit librement son action.
+- Le sort réparation lui rend 2d6 PV.
+- S’il est mort depuis moins d’1 heure, tu peux le ranimer par une action, à 1,50 m de lui au plus, avec tes outils de forgeron et un emplacement de sort de niveau 1 ou plus. Il revient au bout d’1 minute avec tous ses PV.
+- À la fin d’un repos long, si tu as tes outils de forgeron, tu peux en fabriquer un nouveau ; l’ancien est aussitôt détruit. Il est aussi détruit si tu meurs.
+- Profil : créature artificielle de taille M, CA 15 (armure naturelle), vitesse 12 m. PV : 2 + 5 × ton niveau d’artificier + ton modificateur d’Intelligence. Dés de vie : autant de d8 que ton niveau d’artificier.
+- For 14 (+2), Dex 12 (+1), Con 14 (+2), Int 4 (-3), Sag 10 (+0), Cha 6 (-2).
+- Il utilise ton bonus de maîtrise (BM). Sauvegardes : Dex +1 + BM, Con +2 + BM. Compétences : Athlétisme +2 + BM, Perception +0 + 2 × BM.
+- Immunités : dégâts de poison ; états charmé, empoisonné et épuisement. Vision dans le noir 18 m, Perception passive 10 + 2 × BM. Il comprend les langues que tu parles.
+- Vigilant : il ne peut pas être surpris.
+- Action, Déchirure de force : attaque d’arme au corps à corps avec ton modificateur d’attaque de sort, allonge 1,50 m, une cible que tu vois ; 1d8 + BM dégâts de force.
+- Action, Réparation (3/jour) : il récupère 2d8 + BM PV, ou les rend à une créature artificielle ou un objet à 1,50 m de lui au plus.
+- Réaction, Attaque déviée : une créature qu’il voit à 1,50 m de lui au plus a un désavantage à son jet d’attaque, si elle vise une autre créature que lui.`,en:`- You have a mechanical companion, friendly to you and your party, that follows your orders. You choose its look and whether it stands on two or four legs, which changes nothing in its profile.
+- In combat it has the same initiative as you and acts right after you. It moves and uses its reaction by itself, but it only Dodges unless, on your turn, you spend a bonus action ordering something else, from its profile or not. If you are incapacitated, it picks its action freely.
+- The mending spell gives it back 2d6 hit points.
+- If it died less than 1 hour ago, an action lets you rebuild it: stay no more than 5 feet away, use your smith’s tools and spend a spell slot of at least 1st level. It is back 1 minute later at full hit points.
+- After a long rest, if you have your smith’s tools, you can build a new one; the old one is destroyed at once. It is also destroyed if you die.
+- Profile: Medium construct, AC 15 (natural armor), speed 40 feet. Hit points: 2 + 5 × your artificer level + your Intelligence modifier. Hit Dice: as many d8s as your artificer level.
+- Str 14 (+2), Dex 12 (+1), Con 14 (+2), Int 4 (-3), Wis 10 (+0), Cha 6 (-2).
+- It uses your proficiency bonus (PB). Saves: Dex +1 + PB, Con +2 + PB. Skills: Athletics +2 + PB, Perception +0 + 2 × PB.
+- Immunities: poison damage; charmed, poisoned and exhaustion conditions. Darkvision 60 feet, passive Perception 10 + 2 × PB. It understands every language you speak.
+- Vigilant: it cannot be surprised.
+- Action, Force-Empowered Rend: melee weapon attack using your spell attack modifier, reach 5 feet, one target that you see; 1d8 + PB force damage.
+- Action, Repair (3/day): it recovers 2d8 + PB hit points, or gives them to a construct or object no more than 5 feet away.
+- Reaction, Deflect Attack: a creature it sees no more than 5 feet away has disadvantage on its attack roll, if that attack is aimed at some creature besides the defender.`},"extra attack":{fr:"- Quand tu fais l’action Attaquer à ton tour, tu portes deux attaques au lieu d’une.",en:"- The Attack action on your turn now gives you two attacks instead of one."},"arcane jolt":{fr:`- Quand tu touches une cible avec une arme magique, ou quand ton défenseur d’acier touche, tu peux ajouter l’un de ces effets : la cible subit 2d6 dégâts de force de plus, ou une créature ou un objet que tu vois à 9 m de la cible au plus récupère 2d6 PV.
+- Une seule fois par tour.
+- Nombre d’utilisations : ton modificateur d’Intelligence (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- When your magic weapon hits a target, or when your steel defender does, you can add one of these effects: the target takes 2d6 more force damage, or a creature or object that you see no more than 30 feet from the target gets back 2d6 hit points.
+- Only once per turn.
+- Number of uses: your Intelligence modifier (at least one). They all come back after a long rest.`},"improved defender":{fr:`- Décharge arcanique passe à 4d6, pour les dégâts comme pour les soins.
+- Ton défenseur d’acier gagne +2 à la CA.
+- Quand il utilise Attaque déviée, l’attaquant subit 1d4 + ton modificateur d’Intelligence dégâts de force.`,en:`- Arcane Jolt rises to 4d6, for damage as well as healing.
+- Your steel defender gets +2 AC.
+- When it uses Deflect Attack, the attacker suffers 1d4 + your Intelligence modifier force damage.`}}}}},t={optional:{src:"Tasha",page:24,feats:{"primal knowledge":{fr:`- Tu gagnes la maîtrise d’une compétence au niveau 3, puis d’une autre au niveau 10.
+- Chacune se choisit parmi les compétences de départ du barbare : Athlétisme, Dressage, Intimidation, Nature, Perception, Survie.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- You become proficient in one skill at 3rd level, then in another at 10th level.
+- Each comes from the barbarian’s starting skills: Animal Handling, Athletics, Intimidation, Nature, Perception, Survival.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Savoir primitif",nen:"Primal Knowledge",niveau:3},"instinctive pounce":{fr:`- Quand tu entres en rage, tu peux te déplacer en même temps, sur une distance allant jusqu’à la moitié de ta vitesse.
+- Ce déplacement est compris dans l’action bonus de la rage : il ne te coûte aucune autre action.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Entering a rage also lets you travel a distance of up to half your speed.
+- That movement is included in the bonus action spent on raging: it costs you no other action.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Bond instinctif",nen:"Instinctive Pounce",niveau:7}}},subclass:{battlerager:{feats:{"battlerager armor":{fr:`- Ton armure à pointes devient une arme. En rage et vêtu d’une armure à pointes, tu peux par une action bonus faire une attaque de corps à corps avec ses pointes contre une cible à 1,50 m ou moins.
+- Touché : 1d4 dégâts perforants. L’attaque et les dégâts utilisent ton modificateur de Force.
+- Quand tu prends l’action Attaquer pour agripper une créature et que ton test réussit, elle subit 3 dégâts perforants.
+- Armure à pointes : armure intermédiaire, CA 14 + ton modificateur de Dextérité (+2 au maximum), désavantage aux tests de Discrétion, 75 po, 22,5 kg.
+- Dans les Royaumes oubliés, cette voie est réservée aux nains ; le MJ peut lever cette restriction.`,en:`- Your spiked armor becomes a weapon. While raging and dressed in spiked armor, you can spend a bonus action on a melee attack with its spikes against a target up to 5 feet away.
+- Hit: 1d4 piercing damage. Both the attack and the damage use your Strength modifier.
+- When you take the Attack action to grapple someone and your check succeeds, they suffer 3 piercing damage.
+- Spiked armor: medium armor, AC 14 + your Dexterity modifier (+2 at most), disadvantage on Stealth checks, 75 gp, 45 lb.
+- In the Forgotten Realms this path belongs to dwarves only; the DM can lift that restriction.`},"reckless abandon":{fr:`- Chaque fois que tu utilises Témérité pendant ta rage, tu gagnes des PV temporaires égaux à ton modificateur de Constitution (au moins 1).
+- Ceux qui te restent disparaissent à la fin de la rage.`,en:`- Every use of Reckless Attack during your rage gives you temporary hit points equal to your Constitution modifier (at least 1).
+- Any you still have are lost once the rage is over.`},"battlerager charge":{fr:"- Pendant ta rage, tu peux prendre l’action Foncer par une action bonus.",en:"- During your rage, Dash costs you only a bonus action."},"spiked retribution":{fr:`- Une créature à 1,50 m ou moins qui te touche avec une attaque de corps à corps subit 3 dégâts perforants.
+- Il faut que tu sois en rage, que tu portes une armure à pointes et que tu ne sois pas neutralisé. Cela ne te coûte ni action ni réaction.`,en:`- A creature no more than 5 feet away that lands a melee attack on you suffers 3 piercing damage.
+- You must be raging, wearing spiked armor and not incapacitated. It costs you neither an action nor a reaction.`}}},beast:{page:24,feats:{"form of the beast":{fr:`- À chaque entrée en rage, tu peux faire surgir de ton corps une arme naturelle, qui dure autant que la rage. Tu choisis à chaque fois sa forme : morsure, griffes ou queue.
+- C’est pour toi une arme courante de corps à corps ; ton modificateur de Force compte à l’attaque et aux dégâts.`,en:`- Each time you start raging, you can make a natural weapon burst from your body; it lasts as long as the rage. You pick its shape every time: bite, claws or tail.
+- For you it is a simple melee weapon; your Strength modifier applies to both attack and damage.`,options:[{nfr:"Morsure",nen:"Bite",niveau:3,fr:`- Gueule de bête ou mandibules, à ton choix : 1d8 dégâts perforants.
+- Une fois à chacun de tes tours, quand la morsure blesse une créature, tu récupères autant de PV que ton bonus de maîtrise. Il faut qu’il te reste moins de la moitié de tes PV au moment où tu touches.`,en:`- A beast’s jaws or mandibles, as you prefer: 1d8 piercing damage.
+- Once on each of your turns, a bite that wounds a creature heals you for as many hit points as your proficiency bonus. This only works if you are below half your hit points at the moment of the hit.`},{nfr:"Griffes",nen:"Claws",niveau:3,fr:`- Chacune de tes mains devient une griffe, utilisable comme arme si elle est vide : 1d6 dégâts tranchants.
+- Une fois à chacun de tes tours, si tu attaques avec une griffe pendant l’action Attaquer, cette action te donne une attaque de griffe de plus.`,en:`- Both hands become claws; any empty one can serve as a weapon: 1d6 slashing damage.
+- Once on each of your turns, if your Attack action includes a claw attack, that action grants you one more claw attack.`},{nfr:"Queue",nen:"Tail",niveau:3,fr:`- Queue hérissée de piquants, dotée de la propriété allonge : 1d8 dégâts perforants.
+- Réaction, quand une créature que tu vois à 3 m ou moins te touche avec un jet d’attaque : lance un d8 et ajoute-le à ta CA, ce qui peut faire rater l’attaque.`,en:`- A spiked tail with the reach property: 1d8 piercing damage.
+- Reaction, when an attack roll hits you and the attacker is visible to you and at most 10 feet away: roll a d8 and add it to your AC, which may turn the hit into a miss.`}]},"bestial soul":{fr:`- Tes armes naturelles de Forme de la bête passent pour magiques face aux résistances et aux immunités contre les attaques et dégâts non magiques.
+- À la fin d’un repos court ou long, choisis une adaptation ; elle dure jusqu’à la fin de ton repos suivant, court ou long.
+- Nage : tu nages à ta vitesse de marche et tu respires sous l’eau.
+- Escalade : tu grimpes à ta vitesse de marche, sans test de caractéristique, même sur une surface difficile ou au plafond, tête en bas.
+- Saut : une fois par tour, quand tu sautes, tu peux faire un test de Force (Athlétisme) ; ton saut s’allonge de 0,30 m par point du total.`,en:`- Your Form of the Beast natural weapons are treated as magical against resistances and immunities to nonmagical attacks and damage.
+- At the end of a short or long rest, pick one adaptation; it lasts until the end of your next rest, short or long.
+- Swimming: you swim at your walking speed and breathe underwater.
+- Climbing: you climb at your walking speed with no ability check, even on difficult surfaces or upside down on a ceiling.
+- Jumping: once per turn, a Strength (Athletics) check can lengthen one of your jumps, by 1 foot per point of the total.`},"infectious fury":{fr:`- En rage, quand tu touches une créature avec une arme naturelle, tu peux lui transmettre ta fureur : jet de sauvegarde de Sagesse, DD 8 + ton modificateur de Constitution + ton bonus de maîtrise.
+- En cas d’échec, tu choisis l’effet. Soit elle doit, par sa réaction, attaquer au corps à corps une autre créature que tu désignes et que tu vois ; soit elle subit 2d12 dégâts psychiques.
+- Utilisations : autant que ton bonus de maîtrise, toutes récupérées après un repos long.`,en:`- While raging, when one of your natural weapons hits a creature, you can pass your fury on to it: Wisdom saving throw, DC 8 + your proficiency bonus + your Constitution modifier.
+- On a failure, you choose the effect. Either it has to spend its reaction on a melee attack against another creature that you pick and can see, or it takes 2d12 psychic damage.
+- Uses: as many as your proficiency bonus; a long rest restores them all.`},"call the hunt":{fr:`- Quand tu entres en rage, tu peux rallier d’autres créatures consentantes que tu vois à 9 m ou moins : au plus ton modificateur de Constitution (minimum 1).
+- Tu gagnes 5 PV temporaires par créature qui accepte.
+- Jusqu’à la fin de ta rage, une fois à chacun de ses tours, chacune peut ajouter 1d6 aux dégâts quand elle touche une cible avec un jet d’attaque et la blesse.
+- Utilisations : autant que ton bonus de maîtrise, toutes récupérées après un repos long.`,en:`- When you start raging, you can rally other willing creatures that you see within 30 feet: at most your Constitution modifier (minimum 1).
+- You gain 5 temporary hit points per creature that accepts.
+- Until your rage ends, once on each of its turns, each of them can add 1d6 to the damage when its attack roll hits and wounds a target.
+- Uses: as many as your proficiency bonus; a long rest restores them all.`}}},"gardien-ancestral":{page:8,feats:{"ancestral protectors":{fr:`- En rage, la première créature que tu touches à ton tour est marquée jusqu’au début de ton tour suivant.
+- Marquée, elle attaque avec un désavantage toute cible autre que toi, et les autres créatures qu’elle touche résistent aux dégâts de ces attaques.
+- La marque disparaît si ta rage prend fin.`,en:`- While raging, the first creature you hit on your turn is marked until your next turn starts.
+- While marked, it has disadvantage when attacking anyone but you, and other creatures it hits resist the damage of those attacks.
+- The mark is gone if your rage ends.`},"spirit shield":{fr:`- Réaction, en rage, quand une autre créature visible à 9 m au plus subit des dégâts : tu en retires 2d6.
+- Réduction : 3d6 au niveau 10, 4d6 au niveau 14.`,en:`- Reaction, while raging, when another visible creature 30 feet away at most takes damage: you subtract 2d6 from it.
+- Reduction: 3d6 at level 10, 4d6 at level 14.`},"consult the spirits":{fr:`- Tu lances Augure ou Clairvoyance sans emplacement ni composante matérielle, avec la Sagesse comme caractéristique d’incantation.
+- Pour Clairvoyance, un esprit ancestral invisible se place à l’endroit voulu et remplace le capteur habituel.
+- Un seul des deux sorts, une fois par repos court ou long.`,en:`- You cast Augury or Clairvoyance with no slot and no material components, using Wisdom as the spellcasting ability.
+- For Clairvoyance, an unseen ancestral spirit takes position at the chosen spot in place of the usual sensor.
+- Only one of the two spells, once per short or long rest.`},"vengeful ancestors":{fr:"- Quand ton Bouclier spirituel réduit les dégâts d’une attaque, l’attaquant encaisse en dégâts de force le montant retiré.",en:"- When your Spirit Shield reduces an attack’s damage, the attacker suffers the amount removed as force damage."}}},giant:{page:10,feats:{"giant's power":{fr:`- Tu parles, lis et écris le géant ; si tu connaissais déjà cette langue, prends-en une autre à ton choix.
+- Tu gagnes aussi un tour de magie, druidisme ou thaumaturgie, avec la Sagesse comme caractéristique d’incantation.`,en:`- Giant joins the languages you speak, read and write; if you already knew it, pick any other language instead.
+- You also gain one cantrip, druidcraft or thaumaturgy, which you cast using Wisdom.`},"giant's havoc":{fr:`- Tant que tu es en rage, tu profites des deux avantages suivants.
+- Lancer écrasant : quand tu touches à distance avec une arme de lancer en utilisant la Force, ajoute ton bonus de dégâts de rage aux dégâts.
+- Stature de géant : ton allonge augmente de 1,50 m et, si tu es plus petit que la taille G, tu passes à la taille G avec tout ce que tu portes.
+- Sans la place nécessaire pour grandir, tu gardes ta taille.`,en:`- You enjoy the two benefits below for as long as you rage.
+- Crushing Throw: a ranged hit scored with a thrown weapon, using Strength, also gets your Rage Damage bonus.
+- Giant Stature: you gain 5 feet of reach, and a body smaller than Large grows to Large together with everything worn on it.
+- With too little room to grow, you keep your current size.`},"elemental cleaver":{fr:`- En entrant en rage, tu peux charger d’énergie une arme que tu tiens : acide, feu, foudre, froid ou tonnerre, au choix.
+- Tant que dure ta rage et que tu manies cette arme, ses dégâts deviennent du type choisi et chaque coup au but inflige 1d6 dégâts de ce type en plus.
+- Elle gagne la propriété lancer (portée 6 m, 18 m au maximum) et revient dans ta main juste après le lancer, que tu touches ou non.
+- En rage et l’arme en main, tu peux passer à un autre type de la liste par une action bonus.
+- Entre les mains d’une autre créature, l’arme perd ces avantages le temps qu’elle la manie.`,en:`- On entering a rage, you may charge a weapon in your hand with one kind of energy: acid, cold, fire, lightning or thunder.
+- For as long as you rage and wield it, all its damage becomes that type, and each hit adds 1d6 damage of the same type.
+- It also counts as a thrown weapon (20 feet normal range, 60 feet long range) and is back in your hand right after each throw, hit or miss.
+- With the weapon in hand during your rage, a bonus action switches it to another type from the list.
+- In another creature’s hands, the weapon loses all of this for as long as that creature wields it.`},"mighty impel":{fr:`- En rage, par une action bonus, tu projettes une créature de taille M ou inférieure située à ton allonge : elle arrive dans un espace inoccupé que tu vois, à 9 m de toi au plus.
+- Une cible non consentante résiste si elle réussit un jet de sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur de Force.
+- Si rien ne peut la porter à l’arrivée (ni sol, ni liquide), elle tombe, subit les dégâts de chute habituels et se retrouve à terre.`,en:`- While raging, a bonus action lets you fling a Medium or smaller creature that is within your reach: it ends up in an empty space you can see, no farther than 30 feet from you.
+- A target that doesn’t want to be thrown resists with a successful Strength save, DC 8 + proficiency bonus + Strength modifier.
+- If nothing at the destination can hold it up, neither ground nor liquid, it drops, takes the usual falling damage and ends up prone.`},"demiurgic colossus":{fr:`- En rage, ton allonge augmente de 3 m et tu peux devenir de taille G ou TG, à ton choix.
+- Poussée puissante fonctionne désormais aussi sur les créatures de taille G.
+- Les dégâts supplémentaires de Fendoir élémentaire passent à 2d6.`,en:`- During a rage, you gain 10 feet of reach and may grow to Large or Huge, as you prefer.
+- Mighty Impel now works on Large creatures too.
+- Elemental Cleaver adds 2d6 damage instead of the earlier amount.`}}},"heraut-tempetes":{page:9,feats:{"storm aura":{fr:`- En rage, une aura de 3 m t’entoure ; un abri total l’arrête.
+- Son effet se déclenche quand la rage commence, puis à chacun de tes tours si tu y consacres une action bonus.
+- Choisis un milieu : désert, mer ou toundra. Tu peux en changer à chaque niveau de barbare gagné.
+- DD des sauvegardes : 8 + bonus de maîtrise + modificateur de Constitution.`,en:`- While raging, a 10-foot aura surrounds you; total cover stops it.
+- Its effect triggers when the rage begins, then on each of your turns if you devote a bonus action to it.
+- Pick an environment: desert, sea or tundra. You can change it at each barbarian level gained.
+- Save DC: 8 + proficiency bonus + Constitution modifier.`,options:[{nfr:"Désert",nen:"Desert",niveau:3,fr:`- Toutes les créatures de l’aura subissent 2 dégâts de feu, sans sauvegarde ; tu ne peux pas épargner tes alliés.
+- Dégâts : 3 au niveau 5, 4 au niveau 10, 5 au niveau 15, 6 au niveau 20.
+- À noter : la version originale dit « toutes les autres créatures » ; toi, tu ne subis donc rien.`,en:`- All creatures in the aura take 2 fire damage, with no save; you cannot spare allies.
+- Damage: 3 at level 5, 4 at level 10, 5 at level 15, 6 at level 20.
+- Note: the original version says “all other creatures”, so you take nothing yourself.`},{nfr:"Mer",nen:"Sea",niveau:3,fr:`- Une autre créature visible dans l’aura fait une sauvegarde de Dextérité : 1d6 dégâts de foudre, moitié si elle réussit.
+- Dégâts : 2d6 au niveau 10, 3d6 au niveau 15, 4d6 au niveau 20.`,en:`- One other visible creature in the aura makes a Dexterity save: 1d6 lightning damage, half if it succeeds.
+- Damage: 2d6 at level 10, 3d6 at level 15, 4d6 at level 20.`},{nfr:"Toundra",nen:"Tundra",niveau:3,fr:`- Les créatures que tu désignes dans l’aura reçoivent 2 PV temporaires.
+- PV temporaires : 3 au niveau 5, 4 au niveau 10, 5 au niveau 15, 6 au niveau 20.`,en:`- The creatures you designate in the aura receive 2 temporary HP.
+- Temporary HP: 3 at level 5, 4 at level 10, 5 at level 15, 6 at level 20.`}]},"storm soul":{fr:"- Bienfait permanent, même hors de ta rage, fixé par le milieu de ton Aura de tempête.",en:"- Permanent benefit, even outside your rage, set by the environment of your Storm Aura.",options:[{nfr:"Désert",nen:"Desert",niveau:6,fr:`- Résistance au feu ; la chaleur extrême n’a plus d’effet sur toi.
+- Action : tu enflammes en le touchant un objet inflammable que personne d’autre ne porte.`,en:`- Resistance to fire damage; extreme heat no longer affects you.
+- Action: by touch, you set alight a flammable object that nobody else is wearing or carrying.`},{nfr:"Mer",nen:"Sea",niveau:6,fr:"- Résistance à la foudre, respiration aquatique et vitesse de nage de 9 m.",en:"- Resistance to lightning damage, underwater breathing and a swimming speed of 30 feet."},{nfr:"Toundra",nen:"Tundra",niveau:6,fr:`- Résistance au froid ; le froid extrême n’a plus d’effet sur toi.
+- Action : tu gèles en la touchant un cube d’eau de 1,50 m de côté, qui fond après 1 minute. Impossible si une créature est dedans.`,en:`- Resistance to cold damage; extreme cold no longer affects you.
+- Action: by touch, you freeze a 5-foot cube of water, which melts after 1 minute. Impossible if a creature is inside.`}]},"shielding storm":{fr:"- Les créatures que tu choisis dans ton aura partagent la résistance que te donne Âme des tempêtes (feu, foudre ou froid).",en:"- The creatures you choose in your aura share the resistance Storm Soul gives you (fire, lightning or cold)."},"raging storm":{fr:"- Ton aura gagne un effet de plus, selon le milieu choisi. DD : celui de ton Aura de tempête.",en:"- Your aura gains one more effect, depending on the chosen environment. DC: that of your Storm Aura.",options:[{nfr:"Désert",nen:"Desert",niveau:14,fr:"- Réaction, juste après qu’une créature de l’aura t’a touché avec une attaque : sauvegarde de Dextérité, ou elle subit la moitié de ton niveau de barbare en dégâts de feu.",en:"- Reaction, just after a creature in the aura hits you with an attack: Dexterity save, or it takes half your barbarian level in fire damage."},{nfr:"Mer",nen:"Sea",niveau:14,fr:"- Réaction, quand ton attaque touche une créature de l’aura : sauvegarde de Force, ou elle tombe à terre.",en:"- Reaction, when your attack hits a creature in the aura: Strength save, or it falls prone."},{nfr:"Toundra",nen:"Tundra",niveau:14,fr:"- À chaque déclenchement de l’aura, une créature visible à l’intérieur fait une sauvegarde de Force. Échec : vitesse 0 jusqu’au début de ton tour suivant.",en:"- Each time the aura triggers, one visible creature inside makes a Strength save. Failure: speed 0 until your next turn starts."}]}}},totem:{page:48,feats:{"spirit seeker":{fr:"- Tu apprends Sens animal et Communication avec les animaux, que tu ne peux lancer qu’en rituel.",en:"- You learn Beast Sense and Speak with Animals, which you can cast only as rituals."},"totem spirit":{fr:`- Tu choisis un animal totem et tu reçois son pouvoir.
+- Il te faut un totem physique, trouvé ou fait de tes mains : une amulette ou une parure du même genre, avec un morceau de l’animal (poils, plumes, griffes, dents ou os).
+- Si tu veux, ton corps prend un léger trait de l’animal, sans effet de jeu : peau épaisse et poils drus pour l’ours, iris jaunes pour l’aigle.
+- Tu peux remplacer l’animal par un cousin de ta région, par exemple un vautour ou un faucon pour l’aigle.`,en:`- You choose a totem animal and receive its power.
+- You need a physical totem, found or made by you: an amulet or similar adornment holding a piece of the animal (fur, feathers, claws, teeth or bones).
+- If you like, your body takes on a slight trait of the animal, with no game effect: thick skin and heavy hair for the bear, yellow eyes for the eagle.
+- You can swap the animal for a relative from your homeland, such as a vulture or a hawk for the eagle.`,options:[{nfr:"Aigle",nen:"Eagle",niveau:3,fr:`- En rage et sans armure lourde, tu imposes un désavantage aux attaques d’opportunité des autres créatures contre toi.
+- Dans les mêmes conditions, tu peux faire l’action Se précipiter par une action bonus à ton tour.`,en:`- While raging and not in heavy armor, you impose disadvantage on other creatures’ opportunity attacks against you.
+- Under the same conditions, you can Dash as a bonus action on your turn.`},{nfr:"Loup",nen:"Wolf",niveau:3,fr:"- En rage, tu donnes à tes alliés l’avantage aux attaques de corps à corps contre tout ennemi placé à 1,50 m ou moins de toi.",en:"- While raging, you give your friends advantage on melee attack rolls against any enemy that stands 5 feet from you or nearer."},{nfr:"Ours",nen:"Bear",niveau:3,fr:"- En rage, tu as la résistance à tous les types de dégâts, sauf psychiques.",en:"- While raging, you have resistance to every damage type except psychic."}]},"aspect of the beast":{fr:"- Tu reçois un autre pouvoir d’animal totem : celui de l’animal pris au niveau 3, ou d’un autre.",en:"- You receive another totem animal power: that of the animal you took at 3rd level, or of a different one.",options:[{nfr:"Aigle",nen:"Eagle",niveau:6,fr:`- Tu vois sans peine jusqu’à 1,5 km, et les petits détails te sont aussi nets que s’ils étaient à 30 m au plus.
+- La lumière faible ne te donne pas de désavantage aux tests de Sagesse (Perception).`,en:`- You see up to 1 mile away without trouble, and small details are as sharp to you as if they were no more than 100 feet away.
+- Dim light does not give you disadvantage on Wisdom (Perception) checks.`},{nfr:"Loup",nen:"Wolf",niveau:6,fr:`- En voyage, tu peux pister une créature tout en gardant une allure rapide.
+- Tu peux aussi rester discret à allure normale.`,en:`- While travelling, you can track a creature and still keep a fast pace.
+- You can also stay stealthy at a normal pace.`},{nfr:"Ours",nen:"Bear",niveau:6,fr:`- Ta capacité de charge est doublée, y compris le poids maximal que tu peux porter ou soulever.
+- Tu as l’avantage aux tests de Force pour casser, soulever, tirer ou pousser quelque chose.`,en:`- Your carrying capacity is doubled, including the most you can carry or lift.
+- You have advantage on Strength checks to break, lift, pull or push something.`}]},"spirit walker":{fr:`- Tu peux lancer Communion avec la nature, uniquement en rituel.
+- L’animal de ton totem spirituel ou de ton aspect de la bête se montre alors sous forme d’esprit et te livre les réponses.`,en:`- You can cast Commune with Nature, but only as a ritual.
+- The animal of your Totem Spirit or Aspect of the Beast then shows itself as a spirit and gives you the answers.`},"totemic attunement":{fr:"- Tu reçois un dernier pouvoir d’animal totem, celui d’un animal que tu as déjà ou d’un nouveau.",en:"- You receive one last totem animal power, from an animal you already have or from a new one.",options:[{nfr:"Aigle",nen:"Eagle",niveau:14,fr:`- En rage, tu peux voler ; ta vitesse de vol est celle que tu as alors au sol.
+- Ce vol ne tient pas : si rien ne te soutient en l’air à la fin de ton tour, tu tombes.`,en:`- While raging, you can fly; your flying speed matches your walking speed at that moment.
+- This flight does not last: if nothing holds you up when your turn ends, you fall.`},{nfr:"Loup",nen:"Wolf",niveau:14,fr:"- En rage, à ton tour, quand ton attaque d’arme de corps à corps touche une créature de taille Grande ou plus petite, tu peux la jeter à terre par une action bonus.",en:"- While raging, on your turn, when your melee weapon attack hits a creature that is Large or smaller, you can knock it prone with a bonus action."},{nfr:"Ours",nen:"Bear",niveau:14,fr:`- En rage, tu gênes les ennemis à 1,50 m ou moins de toi : ils ont un désavantage pour attaquer toute autre cible que toi ou qu’un personnage qui possède aussi ce pouvoir.
+- Un ennemi échappe à cet effet s’il ne peut ni te voir ni t’entendre, ou s’il ne peut pas être effrayé.`,en:`- While raging, you hamper enemies that are 5 feet from you or nearer: they have disadvantage when attacking any target except you or a character who also has this power.
+- An enemy escapes this effect if it can neither see nor hear you, or if it cannot be frightened.`}]}}},"wild-magic-b":{page:25,feats:{"magic awareness":{fr:`- Action : jusqu’à la fin de ton tour suivant, tu localises les sorts et les objets magiques à 18 m au plus, sauf derrière un abri total. Pour un sort, tu en connais l’école.
+- Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- Action: until your next turn ends, you locate spells and magic items 60 feet away at most, except behind total cover. For a spell, you know its school.
+- Uses: your proficiency bonus, all restored by a long rest.`},"wild surge":{fr:`- En entrant en rage, lance 1d8 pour savoir quel effet magique se produit. DD des sauvegardes : 8 + bonus de maîtrise + modificateur de Constitution.
+- 1, Vrilles d’ombre : les créatures visibles de ton choix à 9 m au plus font une sauvegarde de Constitution ou subissent 1d12 dégâts nécrotiques. Tu gagnes 1d12 PV temporaires.
+- 2, Téléportation : 9 m au plus, vers un espace libre que tu vois. Répétable par une action bonus à chacun de tes tours pendant la rage.
+- 3, Esprit explosif (flumph ou pixie) : il surgit à 1,50 m d’une créature visible située à 9 m de toi au plus, puis éclate à la fin du tour en cours. Chaque créature à 1,50 m de lui fait une sauvegarde de Dextérité ou subit 1d6 dégâts de force. Répétable par une action bonus à chacun de tes tours pendant la rage.
+- 4, Arme chargée : pendant la rage, une arme que tu tiens inflige des dégâts de force et devient légère et lançable (6 m, 18 m à longue portée). Si elle quitte ta main, elle y revient à la fin du tour en cours.
+- 5, Représailles : pendant la rage, toute créature qui te touche avec un jet d’attaque subit 1d6 dégâts de force.
+- 6, Lueurs protectrices : pendant la rage, +1 à la CA pour toi et pour tes alliés à 3 m de toi au plus.
+- 7, Végétation : pendant la rage, le sol à 4,50 m autour de toi est un terrain difficile pour tes ennemis.
+- 8, Trait de lumière : une autre créature visible à 9 m au plus fait une sauvegarde de Constitution, ou subit 1d6 dégâts radiants et reste aveuglée jusqu’au début de ton tour suivant. Répétable par une action bonus à chacun de tes tours pendant la rage.`,en:`- On entering your rage, roll 1d8 to learn which magical effect occurs. Save DC: 8 + proficiency bonus + Constitution modifier.
+- 1, Shadow tendrils: visible creatures you pick 30 feet away at most make a Constitution save or take 1d12 necrotic damage. You gain 1d12 temporary HP.
+- 2, Teleport: 30 feet at most, to a free space you see. Repeatable with a bonus action on each of your turns during the rage.
+- 3, Exploding spirit (flumph or pixie): it pops up 5 feet from a visible creature that is 30 feet from you at most, then bursts when the current turn ends. Everyone within 5 feet of it makes a Dexterity save or takes 1d6 force damage. Repeatable with a bonus action on each of your turns during the rage.
+- 4, Charged weapon: during the rage, one weapon you hold deals force damage and becomes light and thrown (20 feet, 60 feet at long range). If it leaves your hand, it returns there when the current turn ends.
+- 5, Retribution: during the rage, any creature that hits you with an attack roll takes 1d6 force damage.
+- 6, Protective glow: during the rage, +1 to AC for you and for allies 10 feet from you at most.
+- 7, Vegetation: during the rage, your enemies treat the ground 15 feet around you as difficult terrain.
+- 8, Light bolt: one other visible creature 30 feet away at most makes a Constitution save, or takes 1d6 radiant damage and stays blinded until your next turn starts. Repeatable with a bonus action on each of your turns during the rage.`},"bolstering magic":{fr:`- Action : tu touches une créature, toi compris, et tu choisis un des deux bienfaits.
+- Soutien : pendant 10 minutes, elle ajoute 1d3 à chacun de ses jets d’attaque et tests de caractéristique.
+- Recharge : lance 1d3 ; elle récupère un emplacement de sort dépensé, de ce niveau ou moins, à son choix. Une seule fois par créature entre deux repos longs.
+- Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- Action: you touch a creature, yourself included, and pick one of two benefits.
+- Support: for 10 minutes, it adds 1d3 to each of its attack rolls and ability checks.
+- Recharge: roll 1d3; it regains one spent spell slot of that level or less, its choice. Only once per creature between two long rests.
+- Uses: your proficiency bonus, all restored by a long rest.`},"unstable backlash":{fr:`- Réaction, en rage, juste après avoir subi des dégâts ou raté une sauvegarde : tu relances la table du Sursaut sauvage.
+- Le nouvel effet s’applique tout de suite et prend la place de l’ancien.`,en:`- Reaction, while raging, just after taking damage or failing a save: you roll again on the Wild Surge table.
+- The new effect applies right away and takes the place of the old one.`},"controlled surge":{fr:`- Pour la table du Sursaut sauvage, tu lances deux dés et tu gardes l’effet que tu préfères.
+- Sur un double, tu prends l’effet de ton choix dans toute la table.`,en:`- For the Wild Surge table, you roll two dice and keep the effect you prefer.
+- On a double, you take any effect you like from the whole table.`}}},zelote:{page:10,feats:{"divine fury":{fr:`- En rage, ajoute 1d6 + la moitié de ton niveau de barbare aux dégâts de ton premier coup d’arme au but à chacun de tes tours.
+- Ce bonus est nécrotique ou radiant : tu fixes le type une fois pour toutes en obtenant la capacité.`,en:`- While raging, add 1d6 + half your barbarian level to the damage of the first weapon hit you score on each of your turns.
+- This bonus is either necrotic or radiant: you settle the type for good when you gain the feature.`},"warrior of the gods":{fr:`- Un sort dont l’unique effet est de te rendre la vie, comme relever les morts, ne demande aucune composante matérielle à son lanceur.
+- Les sorts qui te transforment en mort-vivant ne sont pas concernés.`,en:`- If all a spell does is bring you back to life, as raise dead does, its caster can skip the material components.
+- Spells that turn you into an undead don’t count.`},"fanatical focus":{fr:`- En rage, tu peux relancer un jet de sauvegarde raté ; le nouveau résultat compte, même s’il est moins bon.
+- Une seule relance par rage.`,en:`- While raging, you may roll a failed saving throw again; the new result stands, even if it is worse.
+- You get one such reroll per rage.`},"zealous presence":{fr:`- Par une action bonus, ton cri de guerre galvanise jusqu’à dix autres créatures de ton choix, à 18 m ou moins, à condition qu’elles l’entendent.
+- Jusqu’au début de ton tour suivant, elles ont l’avantage pour attaquer et pour leurs jets de sauvegarde.
+- Une fois par repos long.`,en:`- As a bonus action, your battle cry fires up to ten other creatures you pick, no more than 60 feet away and able to hear it.
+- They have advantage on their attacks and saving throws until your next turn starts.
+- Once per long rest.`},"rage beyond death":{fr:`- Tant que tu es en rage, tomber à 0 PV ne te fait pas perdre connaissance.
+- Tu fais quand même tes jets de sauvegarde contre la mort, et les dégâts reçus à 0 PV gardent leurs conséquences habituelles.
+- Si ces jets ratés devaient te tuer, tu tiens jusqu’à la fin de ta rage ; tu ne meurs alors que si tu es toujours à 0 PV.`,en:`- Dropping to 0 hit points doesn’t knock you out while your rage lasts.
+- You still roll death saves, and damage dealt to you at 0 hit points has its usual consequences.
+- Should those failed saves kill you, you hold on until the rage is over, then die only if you are still at 0 hit points.`}}}}},n={optional:{src:"Tasha",page:27,feats:{"additional bard spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du barde, rangés par niveau de sort (et non par niveau de personnage).
+- Niveau 1 : Couleurs dansantes, Injonction.
+- Niveau 2 : Aide, Agrandir/rétrécir, Image miroir.
+- Niveau 3 : Forteresse d’intellect, Mot de guérison de groupe, Lenteur.
+- Niveau 4 : Assassin imaginaire.
+- Niveau 5 : Lien télépathique de Rary (rituel).
+- Niveau 6 : Festin des héros.
+- Niveau 7 : Songe du voile bleu, Embruns prismatiques.
+- Niveau 8 : Répulsion/attirance.
+- Niveau 9 : Mur prismatique.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The bard list also includes these spells, sorted by spell level (not character level).
+- Level 1: Color Spray, Command.
+- Level 2: Aid, Enlarge/Reduce, Mirror Image.
+- Level 3: Intellect Fortress, Mass Healing Word, Slow.
+- Level 4: Phantasmal Killer.
+- Level 5: Rary’s Telepathic Bond (ritual).
+- Level 6: Heroes’ Feast.
+- Level 7: Dream of the Blue Veil, Prismatic Spray.
+- Level 8: Antipathy/Sympathy.
+- Level 9: Prismatic Wall.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de barde supplémentaires",nen:"Additional Bard Spells",niveau:1},"magical inspiration":{fr:`- Une créature qui possède un de tes dés d’Inspiration bardique peut l’utiliser quand elle lance un sort qui rend des PV ou qui inflige des dégâts.
+- Elle lance ce dé et désigne une cible affectée par le sort : le résultat s’ajoute aux PV que cette cible récupère, ou aux dégâts qu’elle subit.
+- Le dé d’Inspiration bardique est alors dépensé.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Anyone holding one of your Bardic Inspiration dice may use it while casting a spell that heals or damages.
+- They roll it and name one target the spell affects: the result is added to the hit points that target recovers, or to the damage it takes.
+- That Bardic Inspiration die is then spent.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Inspiration magique",nen:"Magical Inspiration",niveau:2},"bardic versatility":{fr:`- À chaque niveau de barde qui te donne Amélioration de caractéristiques, tu peux faire un des deux échanges suivants.
+- Expertise : une compétence choisie pour cette capacité cède sa place à une autre compétence que tu maîtrises et qui n’a pas déjà l’Expertise.
+- Tour de magie : un tour de magie appris grâce à la capacité Sorts de barde est remplacé par un autre de la liste du barde.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every bard level that gives you Ability Score Improvement also lets you make one of these two swaps.
+- Expertise: a skill picked for that feature gives way to another skill you are proficient in, as long as Expertise does not already apply to it.
+- Cantrip: one you know through the bard Spellcasting feature is exchanged for a different one on the bard list.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence bardique",nen:"Bardic Versatility",niveau:4}}},subclass:{creation:{page:28,feats:{"mote of potential":{fr:`- Quand tu donnes un dé d’Inspiration bardique, tu peux y joindre un grain de potentiel : un petit symbole (note, étoile, fleur… à toi de choisir), de taille Très petite, qui gravite à 1,50 m au plus du bénéficiaire. Rien ne peut le toucher ni l’abîmer, et il dure tant que le dé n’est pas perdu.
+- Lorsque le bénéficiaire se sert du dé, le grain ajoute un effet qui dépend du jet aidé.
+- Test de caractéristique : il peut lancer le dé d’Inspiration une deuxième fois et garder celui des deux résultats qu’il préfère.
+- Jet d’attaque : juste après le lancer du dé, le grain explose. La cible de l’attaque et les créatures de ton choix que tu vois à 1,50 m d’elle ou moins font un jet de sauvegarde de Constitution (DD de tes sorts) ; celles qui échouent subissent des dégâts de tonnerre égaux au résultat du dé.
+- Jet de sauvegarde : juste après le lancer du dé, le bénéficiaire gagne des PV temporaires égaux au résultat du dé + ton modificateur de Charisme (minimum 1).`,en:`- When you hand out a Bardic Inspiration die, you can attach a mote of potential to it: a Tiny symbol (note, star, flower… your pick) that circles the recipient, never more than 5 feet away. Nothing can touch or harm it, and it remains as long as the die isn’t lost.
+- When the recipient spends the die, the mote adds an effect that depends on the roll being helped.
+- Ability check: they can roll the Inspiration die a second time and keep whichever result they prefer.
+- Attack roll: right after the die is rolled, the mote explodes. The attack’s target, plus any creatures you pick and can see within 5 feet of that target, make a Constitution saving throw (your spell save DC); those that fail take thunder damage equal to the die’s result.
+- Saving throw: right after the die is rolled, the recipient gains temporary hit points equal to the die’s result + your Charisma modifier (minimum 1).`},"performance of creation":{fr:`- Par une action, tu fais apparaître un objet non magique de ton choix dans un espace libre à 3 m de toi ou moins, sur une surface ou dans un liquide capable de le porter.
+- Taille maximale : Moyenne, puis Grande au niveau 6 et Très grande au niveau 14.
+- Prix maximal de l’objet : 20 po × ton niveau de barde.
+- L’objet luit doucement et une musique ténue s’entend quand on le touche. Il disparaît après un nombre d’heures égal à ton bonus de maîtrise.
+- Un seul objet à la fois : en créer un nouveau efface aussitôt l’ancien.
+- Une utilisation par repos long ; pour recommencer avant, dépense un emplacement de sort de niveau 2 ou plus.`,en:`- As an action, you make a nonmagical item of your choice appear in an empty space no more than 10 feet away, on a surface or in a liquid able to hold it up.
+- Maximum size: Medium, then Large at 6th level and Huge at 14th level.
+- Maximum price of the item: 20 gp × your bard level.
+- The item glows softly, and faint music is heard by anyone touching it. It lasts as many hours as your proficiency bonus, then vanishes.
+- One item at a time: making a new one erases the old one at once.
+- One use per long rest; to do it again sooner, spend a slot of level 2 or above.`},"animating performance":{fr:`- Par une action, tu animes un objet non magique de taille Grande ou moins que tu vois à 9 m ou moins. Il devient un objet dansant, amical envers toi et tes compagnons, et il t’obéit. Il s’arrête au bout de 1 heure, s’il tombe à 0 PV ou si tu meurs.
+- En combat, il a ton initiative et joue juste après toi. Il se déplace et utilise sa réaction tout seul, mais sa seule action est Esquiver, sauf si tu dépenses une action bonus pour lui en ordonner une autre (de son profil ou non). Si tu es neutralisé, il choisit librement son action.
+- Tu peux donner cet ordre dans la même action bonus que ton Inspiration bardique.
+- Une utilisation par repos long ; pour recommencer avant, dépense un emplacement de sort de niveau 3 ou plus. Un seul objet animé à la fois : en animer un autre rend le premier inerte.
+- Objet dansant : créature artificielle de taille Grande ou moins ; CA 16 (armure naturelle) ; PV 10 + 5 × ton niveau de barde ; vitesse 9 m, vol 9 m (stationnaire) ; son bonus de maîtrise est le tien.
+- For 18 (+4), Dex 14 (+2), Con 16 (+3), Int 4 (−3), Sag 10 (+0), Cha 6 (−2).
+- Immunisé aux dégâts de poison et psychiques, et aux états charmé, empoisonné, épuisement et effrayé. Vision dans le noir 18 m, Perception passive 10. Il comprend les langues que tu parles.
+- Forme immuable : aucun sort ni effet ne peut changer sa forme.
+- Danse irrépressible : quand une créature commence son tour à 3 m de l’objet ou moins, il peut augmenter ou réduire (à toi de choisir) sa vitesse de marche de 3 m jusqu’à la fin du tour, sauf s’il est neutralisé.
+- Coup chargé de force (action) : attaque d’arme au corps à corps avec ton modificateur d’attaque de sort, allonge 1,50 m, une cible que tu vois ; 1d10 + ton bonus de maîtrise dégâts de force.`,en:`- As an action, you animate a nonmagical item, Large at most, that you can see no more than 30 feet away. It becomes a dancing item, on your side and that of your companions, and does as you say. It stops after 1 hour, if it drops to 0 hit points or if you die.
+- In combat, it has your initiative and acts right after you. It moves and uses its reaction by itself, but Dodge is its only action, unless you spend a bonus action ordering a different one (from its stat block or not). If you’re incapacitated, it freely picks its action.
+- You can give this order within the same bonus action as your Bardic Inspiration.
+- One use per long rest; to do it again sooner, spend a slot of level 3 or above. One animated item at a time: animating another makes the first one inert.
+- Dancing Item: Large or smaller construct; AC 16 (natural armor); 10 + 5 × your bard level hit points; speed 30 feet, fly 30 feet (hover); its proficiency bonus is yours.
+- STR 18 (+4), DEX 14 (+2), CON 16 (+3), INT 4 (−3), WIS 10 (+0), CHA 6 (−2).
+- Immune to poison and psychic damage, and to the charmed, exhaustion, frightened and poisoned conditions. Darkvision 60 feet, passive Perception 10. It understands any language you speak.
+- Immutable Form: no spell or effect can change its shape.
+- Irrepressible Dance: when a creature starts its turn 10 feet from the item or closer, the item can raise or lower (you choose) that creature’s walking speed by 10 feet for the rest of the turn, unless the item is incapacitated.
+- Force-Empowered Slam (action): melee weapon attack using your spell attack modifier, reach 5 feet, one target you can see; 1d10 + your proficiency bonus force damage.`},"creative crescendo":{fr:`- Performance de création produit maintenant plusieurs objets d’un coup : un nombre égal à ton modificateur de Charisme (minimum 2).
+- Un seul d’entre eux peut avoir la plus grande taille que tu peux créer ; les autres sont de taille Petite ou Très petite.
+- Si un nouvel objet te fait dépasser ce nombre, tu choisis lequel des anciens disparaît.
+- La limite de prix en po ne s’applique plus.`,en:`- Performance of Creation now makes several items in one go: a number equal to your Charisma modifier (minimum 2).
+- A single one of them can have the largest size available to you; the others are Small or Tiny.
+- If a new item takes you past that number, you pick which older one vanishes.
+- The gp price limit no longer applies.`}}},eloquence:{page:29,feats:{"silver tongue":{fr:"- Pour un test de Charisme (Persuasion) ou de Charisme (Supercherie), tu peux compter comme un 10 tout résultat de 9 ou moins au d20.",en:"- For a Charisma (Persuasion) or Charisma (Deception) check, any 9 or lower on the d20 can count as a 10."},"unsettling words":{fr:`- Par une action bonus, dépense une utilisation d’Inspiration bardique, choisis une créature que tu vois à 18 m ou moins et lance le dé.
+- Elle retire ce résultat de son prochain jet de sauvegarde, à condition qu’il ait lieu avant le début de ton tour suivant.`,en:`- As a bonus action, spend one Bardic Inspiration use, pick a creature you can see no more than 60 feet away and roll the die.
+- That result is taken off its next saving throw, provided it happens before your next turn starts.`},"unfailing inspiration":{fr:"- Quand une créature ajoute ton dé d’Inspiration bardique à un jet (test de caractéristique, attaque ou sauvegarde) et échoue quand même, elle ne perd pas le dé : elle peut le garder pour plus tard.",en:"- When a creature adds your Bardic Inspiration die to a roll (ability check, attack or save) and still fails, the die isn’t lost: it can save it for later."},"universal speech":{fr:`- Par une action, choisis une ou plusieurs créatures à 18 m de toi ou moins, au maximum ton modificateur de Charisme (minimum 1).
+- Pendant 1 heure, elles comprennent par magie tout ce que tu dis, quelle que soit ta langue.
+- Une utilisation par repos long ; pour recommencer avant, dépense un emplacement de sort de n’importe quel niveau.`,en:`- As an action, pick one or more creatures no more than 60 feet from you, at most your Charisma modifier (minimum 1).
+- For 1 hour, magic lets them understand everything you say, whatever your language.
+- One use per long rest; to do it again sooner, spend a spell slot of any level.`},"infectious inspiration":{fr:`- Réaction, quand une créature à 18 m de toi ou moins réussit un jet (test de caractéristique, attaque ou sauvegarde) auquel elle a ajouté ton dé d’Inspiration bardique : tu donnes un dé d’Inspiration bardique à une autre créature.
+- Cette autre créature ne peut pas être toi ; elle doit t’entendre et se trouver à 18 m ou moins. Ce dé ne te coûte aucune utilisation d’Inspiration.
+- Utilisations de cette réaction : ton modificateur de Charisme (minimum 1), toutes rendues par un repos long.`,en:`- Reaction, when a creature no more than 60 feet from you succeeds on a roll (ability check, attack or save) to which it added your Bardic Inspiration die: you hand a Bardic Inspiration die to another creature.
+- That other creature can’t be you; it must hear you and be no more than 60 feet away. This die costs you no Inspiration use.
+- Uses of this reaction: your Charisma modifier (minimum 1), all restored by a long rest.`}}},epees:{page:14,feats:{"bonus proficiencies":{fr:`- Tu maîtrises les armures intermédiaires et le cimeterre.
+- Toute arme de corps à corps courante ou de guerre que tu maîtrises peut te servir de focaliseur pour tes sorts de barde.`,en:`- You become proficient with medium armor and the scimitar.
+- Any simple or martial melee weapon you are proficient with can act as the focus for your bard spells.`},"fighting style":{fr:`- Prends un style de combat : Duel ou Combat à deux armes.
+- Un même style ne se prend jamais deux fois, même si une autre capacité t’en offre un nouveau.`,en:`- Take one style: Dueling or Two-Weapon Fighting.
+- The same style can never be taken twice, even if something else later grants you another pick.`,options:[{nfr:"Duel",nen:"Dueling",niveau:3,fr:"- Avec une arme de corps à corps tenue à une main et aucune autre arme, tu as +2 aux dégâts de cette arme.",en:"- Holding one melee weapon in one hand and no other weapon, you deal +2 damage with it."},{nfr:"Combat à deux armes",nen:"Two-Weapon Fighting",niveau:3,fr:"- Quand tu te bats avec deux armes, ta seconde attaque ajoute elle aussi ton modificateur de caractéristique aux dégâts.",en:"- When you fight with two weapons, the second attack also gets your ability modifier on its damage."}]},"blade flourish":{fr:`- À ton tour, l’action Attaquer te donne 3 m de vitesse de marche en plus jusqu’à la fin du tour.
+- Si une attaque d’arme de cette action touche une créature, tu peux y ajouter un des moulinets ci-dessous, un seul par tour.
+- Un moulinet dépense une utilisation d’Inspiration bardique ; le dé lancé donne les dégâts supplémentaires de l’arme.`,en:`- Taking the Attack action on your turn makes you 10 feet faster on foot for the rest of the turn.
+- When a weapon attack from that action hits a creature, you may add one of the flourishes below, only one per turn.
+- A flourish spends one use of Bardic Inspiration; the die you roll is the weapon’s extra damage.`,options:[{nfr:"Moulinet défensif",nen:"Defensive Flourish",niveau:3,fr:`- La créature touchée subit en plus le résultat du dé.
+- Ta CA augmente du même nombre jusqu’au début de ton tour suivant.`,en:`- The creature you hit takes the die’s result as extra damage.
+- Your AC goes up by the same number until your next turn starts.`},{nfr:"Moulinet tranchant",nen:"Slashing Flourish",niveau:3,fr:"- La créature touchée subit en plus le résultat du dé, ainsi que toute autre créature de ton choix que tu vois à 1,50 m de toi ou moins.",en:"- The die’s result is dealt as extra damage to the creature you hit, and also to any other creature of your choosing that you see no more than 5 feet from you."},{nfr:"Moulinet mobile",nen:"Mobile Flourish",niveau:3,fr:`- La créature touchée subit en plus le résultat du dé.
+- Tu peux la repousser jusqu’à 1,50 m, plus 0,30 m par point obtenu sur le dé.
+- Aussitôt après, ta réaction te permet de te déplacer, jusqu’à ta vitesse de marche, vers un espace inoccupé à 1,50 m d’elle ou moins.`,en:`- The creature you hit takes the die’s result as extra damage.
+- You may shove it up to 5 feet away, plus 1 foot per point rolled on the die.
+- Right after that, your reaction lets you walk, up to your speed, to an empty space no more than 5 feet from it.`}]},"extra attack":{fr:"- Quand tu choisis l’action Attaquer à ton tour, tu portes deux attaques au lieu d’une seule.",en:"- Your Attack action now contains two attacks rather than one, on your own turn."},"master's flourish":{fr:"- À chaque moulinet, tu peux lancer un d6 à la place de ton dé d’Inspiration bardique : aucune utilisation n’est alors dépensée.",en:"- For any flourish, you may roll a d6 in place of your Bardic Inspiration die, in which case no use is spent."}}},murmures:{page:15,feats:{"psychic blades":{fr:`- Quand ton arme touche une créature, tu peux dépenser une Inspiration bardique pour ajouter 2d6 dégâts psychiques.
+- Limite : une fois par round, et seulement à ton tour.
+- Dés selon ton niveau de barde : 3d6 (niveau 5), 5d6 (niveau 10), 8d6 (niveau 15).`,en:`- When your weapon hits a creature, you can spend one Bardic Inspiration to add 2d6 psychic damage.
+- Limit: once per round, and only on your turn.
+- Dice by bard level: 3d6 (level 5), 5d6 (level 10), 8d6 (level 15).`},"words of terror":{fr:`- Discute au moins 1 minute, seul à seul, avec un humanoïde. À la fin, il fait une sauvegarde de Sagesse contre le DD de tes sorts.
+- Échec : il est effrayé par toi ou par une autre créature de ton choix pendant 1 heure. La peur cesse si lui ou ses alliés sont attaqués ou blessés.
+- Réussite : il ne se doute de rien.
+- Une fois par repos court ou long.
+- À noter : dans la version originale, une attaque contre ses alliés ne met fin à la peur que si la cible en est témoin.`,en:`- Talk for at least 1 minute, one on one, with a humanoid. At the end, it makes a Wisdom save against your spell save DC.
+- Failure: it is frightened of you or of another creature you pick for 1 hour. The fear stops if it or its allies are attacked or hurt.
+- Success: it suspects nothing.
+- Once per short or long rest.
+- Note: in the original version, an attack on its allies only ends the fear if the target witnesses it.`},"mantle of whispers":{fr:`- Réaction, quand un humanoïde meurt à 9 m de toi au plus : tu captures son ombre. Tu la gardes jusqu’à ton prochain repos long ou jusqu’à ce que tu t’en serves. Une capture par repos court ou long.
+- Action : tu consommes l’ombre et tu prends l’apparence du défunt, vivant et en bonne santé, pendant 1 heure. Une action bonus y met fin plus tôt.
+- Déguisé, tu sais ce que cette personne dirait à une simple connaissance (vie, passé en général), mais aucun secret. C’est assez pour te faire passer pour elle.
+- Pour te démasquer, une créature doit gagner un test de Sagesse (Perspicacité) contre ton test de Charisme (Supercherie), auquel tu ajoutes +5.`,en:`- Reaction, when a humanoid dies 30 feet from you at most: you capture its shadow. You keep it until your next long rest or until you make use of it. One capture per short or long rest.
+- Action: you consume the shadow and take on the look of the deceased, alive and healthy, for 1 hour. A bonus action ends it sooner.
+- Disguised, you know what that person would tell a casual acquaintance (life, general past), but no secrets. It is enough to pass as them.
+- To unmask you, a creature must win a Wisdom (Insight) check against your Charisma (Deception) check, to which you add +5.`},"shadow lore":{fr:`- Action : tu chuchotes à une créature à 9 m au plus, seule à t’entendre. Sauvegarde de Sagesse contre le DD de tes sorts, réussie d’office si elle ne t’entend pas ou si vous n’avez aucune langue commune.
+- Réussite : elle ne perçoit qu’un murmure confus.
+- Échec : elle est charmée pendant 8 heures, persuadée que tu connais son pire secret (toi, tu l’ignores).
+- Charmée, elle t’obéit de peur d’être trahie, te rend service et t’offre des cadeaux comme à un ami proche. Elle ne se bat pas et ne risque pas sa vie pour toi, sauf si elle y était déjà prête.
+- Le charme cesse si toi ou tes alliés l’attaquez, la blessez ou lui imposez une sauvegarde. Ensuite, elle ne sait plus pourquoi elle te craignait.
+- Une fois par repos long.`,en:`- Action: you whisper to one creature 30 feet away at most, the only one to hear you. Wisdom save against your spell save DC, passed automatically if it cannot hear you or you have no language in common.
+- Success: it only catches a muddled murmur.
+- Failure: it is charmed for 8 hours, convinced that you know its worst secret (you do not).
+- While charmed, it obeys you for fear of being exposed, does you favors and offers gifts as to a close friend. It will not fight or risk its life for you, unless it was already willing to.
+- The charm stops if you or your allies attack it, hurt it or impose a save on it. Afterwards, it no longer knows why it feared you.
+- Once per long rest.`}}},seduction:{page:13,feats:{"mantle of inspiration":{fr:`- Par une action bonus, dépense une utilisation d’Inspiration bardique : des créatures de ton choix à 18 m ou moins, que tu vois et qui te voient, gagnent chacune 5 PV temporaires.
+- Nombre de cibles : jusqu’à ton modificateur de Charisme (au moins une).
+- Chaque cible peut aussitôt, par sa réaction, bouger jusqu’à sa vitesse sans s’exposer aux attaques d’opportunité.
+- Les PV temporaires montent à 8 (niveau 5), 11 (niveau 10), puis 14 (niveau 15).`,en:`- Spend a bonus action and one use of Bardic Inspiration: creatures you choose up to 60 feet away, who see you and whom you see, each gain 5 temporary hit points.
+- Number of targets: up to your Charisma modifier (at least one).
+- Each target may use its reaction right away to move up to its speed, safe from opportunity attacks.
+- The temporary hit points rise to 8 (5th level), 11 (10th level), then 14 (15th level).`},"enthralling performance":{fr:`- Chante, déclame ou danse pendant au moins 1 minute ; à la fin, vise des humanoïdes à 18 m ou moins qui ont tout vu et tout entendu.
+- Nombre de cibles : jusqu’à ton modificateur de Charisme (au moins une).
+- Chacune fait un jet de sauvegarde de Sagesse (DD de tes sorts) ; si elle le rate, tu la charmes pendant 1 heure.
+- Une cible charmée t’adore, te vante auprès de tous ceux à qui elle parle et gêne tes opposants. Elle reste non violente, à moins d’avoir déjà été disposée à combattre à tes côtés.
+- Le charme cesse plus tôt si elle subit des dégâts, si tu l’attaques ou si elle te voit t’en prendre à l’un de ses alliés (attaque ou dégâts).
+- Une cible qui réussit son jet ne se rend compte de rien.
+- Une fois par repos court ou long.`,en:`- Sing, recite or dance for at least 1 minute; when you finish, target humanoids up to 60 feet away who saw and heard the whole thing.
+- Number of targets: up to your Charisma modifier (at least one).
+- Each rolls a Wisdom save against your spell save DC; on a failure, you charm it for 1 hour.
+- A charmed target adores you, sings your praises to anyone it talks to and gets in the way of your opponents. It stays nonviolent, unless it was already willing to fight at your side.
+- The charm breaks early if the target takes damage, if you attack it, or if it sees you attack or hurt an ally of its own.
+- A target that succeeds never notices the attempt.
+- Once per short or long rest.`},"mantle of majesty":{fr:`- Par une action bonus, tu prends une beauté surnaturelle et lances injonction sans emplacement de sort.
+- Cette apparence dure 1 minute et demande ta concentration, comme un sort.
+- Pendant ce temps, à chacun de tes tours, une action bonus suffit pour lancer encore injonction, toujours sans emplacement.
+- Une créature que tu as charmée rate d’office sa sauvegarde contre ces injonctions.
+- Une fois par repos long.`,en:`- With a bonus action, you take on an unearthly beauty and cast command for free, no spell slot needed.
+- This look lasts 1 minute and requires your concentration, just like a spell.
+- Meanwhile, a bonus action on each of your turns casts command again, still without a slot.
+- A creature you have charmed is bound to fail its save against these commands.
+- Once per long rest.`},"unbreakable majesty":{fr:`- Par une action bonus, tu prends une allure majestueuse pendant 1 minute ; elle cesse si tu es neutralisé.
+- La première fois qu’une créature veut t’attaquer au cours d’un tour, elle fait d’abord un jet de sauvegarde de Charisme (DD de tes sorts).
+- Échec : tu es hors d’atteinte de ses attaques pour ce tour ; elle change de cible ou perd son attaque.
+- Réussite : elle peut t’attaquer ce tour-ci, mais elle a un désavantage aux sauvegardes contre tes sorts pendant ton tour suivant.
+- Une fois par repos court ou long.`,en:`- A bonus action gives you a majestic air for 1 minute; it ends if you become incapacitated.
+- The first time in a turn that a creature wants to attack you, it first makes a Charisma save (your spell save DC).
+- Failure: its attacks can’t be aimed at you for this turn; it switches targets or loses the attack.
+- Success: it may attack you this turn, but it has disadvantage on saves against your spells during your next turn.
+- Once per short or long rest.`}}},spirits:{feats:{"guiding whispers":{fr:`- Tu apprends le tour de magie assistance, en plus de tes tours de magie de barde connus.
+- Quand tu le lances, sa portée passe à 18 m au lieu du contact.`,en:`- You learn the guidance cantrip on top of your known bard cantrips.
+- When you cast it, its range becomes 60 feet instead of touch.`},"spiritual focus":{fr:`- Tu peux lancer tes sorts de barde avec un de ces objets comme focaliseur : bougie, boule de cristal, crâne, planche de spiritisme ou jeu de tarokka.
+- Niveau 6 : quand un sort de barde lancé à travers ce focaliseur inflige des dégâts ou rend des PV, lance 1d6 et ajoute-le à un seul jet de dégâts ou de soins du sort.`,en:`- One of these objects can serve as the focus for your bard spells: a candle, crystal ball, skull, spirit board or tarokka deck.
+- 6th level: when a bard spell cast through that focus deals damage or restores hit points, roll 1d6 and add it to a single damage or healing roll of the spell.`},"tales from beyond":{fr:`- Ton focaliseur spirituel en main, dépense une utilisation d’Inspiration bardique par une action bonus et lance ce dé : le résultat désigne le récit que les esprits te confient.
+- 1 animal rusé, 2 duelliste renommé, 3 amis chers, 4 fugitif, 5 vengeur, 6 voyageur, 7 enjôleur, 8 fantôme, 9 brute, 10 dragon, 11 ange, 12 briseur d’esprit. Les récits élevés demandent donc un dé plus gros : d6 au niveau 3, d8 au niveau 5, d10 au niveau 10, d12 au niveau 15.
+- Tu gardes le récit en tête jusqu’à ce que tu le racontes ou que tu finisses un repos court ou long. Un seul à la fois : un nouveau jet remplace aussitôt l’ancien.
+- Par une action, raconte-le à une créature que tu vois à 9 m ou moins (toi-même si tu veux) : elle en est la cible. Il te faut ensuite un nouveau jet pour recommencer.
+- Si un récit demande un jet de sauvegarde, le DD est celui de tes sorts. « Dé » désigne ci-dessous ton dé d’Inspiration bardique.`,en:`- With your spiritual focus in hand, spend one use of Bardic Inspiration as a bonus action and roll that die: the result tells which tale the spirits hand you.
+- 1 clever animal, 2 renowned duelist, 3 beloved friends, 4 runaway, 5 avenger, 6 traveler, 7 beguiler, 8 phantom, 9 brute, 10 dragon, 11 angel, 12 mind-bender. High tales therefore need a bigger die: d6 at 3rd level, d8 at 5th, d10 at 10th, d12 at 15th.
+- The tale stays with you until you tell it or finish a short or long rest. Only one at a time: a new roll replaces the old one at once.
+- As an action, tell it to a creature you see no more than 30 feet away (yourself if you like), who becomes its target. You then need a new roll to do it again.
+- When a tale calls for a saving throw, your spell save DC applies. Below, “die” means your Bardic Inspiration die.`,options:[{nfr:"Animal rusé (1)",nen:"Clever Animal",niveau:3,fr:"- Pendant 10 minutes, à chaque test d’Intelligence, de Sagesse ou de Charisme, la cible peut lancer un dé juste après son d20 et l’ajouter au test.",en:"- For 10 minutes, on each Intelligence, Wisdom or Charisma check, the target can roll one die right after its d20 and add it to the check."},{nfr:"Duelliste renommé (2)",nen:"Renowned Duelist",niveau:3,fr:"- Fais une attaque de sort au corps à corps contre la cible. Touchée, elle subit des dégâts de force égaux à deux dés + ton modificateur de Charisme.",en:"- Make a melee spell attack against the target. On a hit it takes force damage equal to two dice + your Charisma modifier."},{nfr:"Amis chers (3)",nen:"Beloved Friends",niveau:3,fr:"- La cible et une autre créature de son choix, qu’elle voit à 1,50 m ou moins d’elle, gagnent des PV temporaires égaux à un dé + ton modificateur de Charisme.",en:"- The target and one other creature of its choice, seen no more than 5 feet from it, gain temporary hit points equal to one die + your Charisma modifier."},{nfr:"Fugitif (4)",nen:"Runaway",niveau:3,fr:`- La cible peut aussitôt se téléporter par sa réaction, à 9 m au plus, dans un espace inoccupé qu’elle voit.
+- Si elle le fait, elle peut offrir la même réaction à des créatures qu’elle voit à 9 m ou moins d’elle, jusqu’à ton modificateur de Charisme (minimum 0).`,en:`- The target can at once teleport with its reaction, up to 30 feet, into an empty space it sees.
+- If it does, it can offer the same reaction to creatures it sees no more than 30 feet away, up to your Charisma modifier in number (minimum 0).`},{nfr:"Vengeur (5)",nen:"Avenger",niveau:3,fr:"- Pendant 1 minute, toute créature qui touche la cible avec une attaque de corps à corps subit des dégâts de force égaux à un dé.",en:"- For 1 minute, whoever hits the target with a melee attack takes force damage equal to one die."},{nfr:"Voyageur (6)",nen:"Traveler",niveau:3,fr:`- La cible gagne des PV temporaires égaux à un dé + ton niveau de barde.
+- Tant qu’il lui en reste, elle a +3 m de vitesse à pied et +1 à la CA.`,en:`- The target gains temporary hit points equal to one die + your bard level.
+- While any of them remain, it has +10 feet of walking speed and +1 to AC.`},{nfr:"Enjôleur (7)",nen:"Beguiler",niveau:3,fr:"- La cible fait un jet de sauvegarde de Sagesse. En cas d’échec, elle subit des dégâts psychiques égaux à deux dés et elle est neutralisée jusqu’à la fin de son prochain tour.",en:"- The target rolls a Wisdom saving throw. If it fails, it takes psychic damage equal to two dice and is incapacitated up to the end of its next turn."},{nfr:"Fantôme (8)",nen:"Phantom",niveau:3,fr:`- La cible devient invisible jusqu’à la fin de son prochain tour, ou jusqu’à ce qu’elle touche une créature avec une attaque.
+- La créature touchée pendant cette invisibilité subit des dégâts nécrotiques égaux à un dé et reste effrayée par la cible jusqu’à la fin de son propre prochain tour.`,en:`- The target turns invisible up to the end of its next turn, or until it hits a creature with an attack.
+- The creature hit during that invisibility takes necrotic damage equal to one die and is frightened of the target up to the end of its own next turn.`},{nfr:"Brute (9)",nen:"Brute",niveau:3,fr:`- Chaque créature choisie par la cible, parmi celles qu’elle voit à 9 m ou moins d’elle, fait un jet de sauvegarde de Force.
+- Échec : dégâts de tonnerre égaux à trois dés, et elle tombe à terre. Réussite : moitié des dégâts, sans chute.`,en:`- Each creature the target picks among those it sees no more than 30 feet away rolls a Strength saving throw.
+- Failure: thunder damage equal to three dice, and it falls prone. Success: half the damage and no fall.`},{nfr:"Dragon (10)",nen:"Dragon",niveau:3,fr:"- La cible crache du feu dans un cône de 9 m. Chaque créature prise dedans fait un jet de sauvegarde de Dextérité : dégâts de feu égaux à quatre dés, moitié en cas de réussite.",en:"- The target breathes fire in a 30-foot cone. Everyone caught inside rolls a Dexterity saving throw: fire damage equal to four dice, halved on a success."},{nfr:"Ange (11)",nen:"Angel",niveau:3,fr:`- La cible récupère des PV égaux à deux dés + ton modificateur de Charisme.
+- Tu mets aussi fin à un de ces états sur elle : assourdi, aveuglé, empoisonné, paralysé ou pétrifié.`,en:`- The target regains hit points equal to two dice + your Charisma modifier.
+- You also remove one of these conditions from it: blinded, deafened, paralyzed, petrified or poisoned.`},{nfr:"Briseur d’esprit (12)",nen:"Mind-Bender",niveau:3,fr:"- La cible fait un jet de sauvegarde d’Intelligence. En cas d’échec, elle subit des dégâts psychiques égaux à trois dés et elle est étourdie jusqu’à la fin de son prochain tour.",en:"- The target rolls an Intelligence saving throw. If it fails, it takes psychic damage equal to three dice and is stunned up to the end of its next turn."}]},"spirit session":{fr:`- Mène un rituel de 1 heure (possible pendant un repos court ou long) avec des créatures consentantes, toi compris, jusqu’à ton bonus de maîtrise. Il te faut ton focaliseur spirituel.
+- À la fin, tu apprends pour un temps un sort de divination ou de nécromancie, pris dans la liste de n’importe quelle classe.
+- Son niveau ne dépasse ni le nombre de participants au rituel, ni le niveau de sort que tu peux lancer.
+- C’est un sort de barde pour toi, hors de ton quota de sorts connus. Tu le gardes jusqu’au début de ton prochain repos long, et le rituel n’est de nouveau possible qu’à partir de là.`,en:`- Lead a 1-hour ritual (it can take place during a short or long rest) with willing creatures, yourself included, up to your proficiency bonus in number. You need your spiritual focus.
+- When it ends, you learn for a while one divination or necromancy spell from any class’s list.
+- Its level can’t exceed the number of participants, nor the spell level you are able to cast.
+- You treat it as a bard spell outside your spells known. You keep it up to the start of your next long rest, and only from then on is the ritual possible again.`},"mystical connection":{fr:`- À chaque jet pour tes Récits de l’au-delà, lance deux dés et garde le récit que tu préfères.
+- Si les deux dés donnent le même nombre, choisis librement n’importe quel récit de la table.`,en:`- Whenever you roll for your Tales from Beyond, roll two dice and keep the tale you prefer.
+- If both dice show the same number, freely pick any tale on the table.`}}},vaillance:{page:52,feats:{"bonus proficiencies":{fr:"- Tu gagnes la maîtrise des armes de guerre, des boucliers et des armures intermédiaires.",en:"- You gain proficiency with martial weapons, shields and medium armor."},"combat inspiration":{fr:`- Une créature qui détient un de tes dés d’Inspiration bardique a deux façons de plus de s’en servir.
+- Dégâts : juste après avoir fait un jet de dégâts d’arme, elle y ajoute le résultat du dé.
+- Défense : quand on l’attaque, elle peut, par sa réaction, ajouter le dé à sa CA contre cette attaque. Elle peut attendre de voir le jet de l’attaquant, mais doit se décider avant de savoir s’il touche.`,en:`- A creature holding one of your Bardic Inspiration dice has two more ways to use it.
+- Damage: right after making a weapon damage roll, it adds the die’s result to it.
+- Defense: when someone attacks it, it can use its reaction to add the die to its AC against that attack. It may wait to see the attacker’s roll, but must decide before learning whether it hits.`},"extra attack":{fr:"- Quand tu prends l’action Attaquer à ton tour, tu portes deux attaques au lieu d’une seule.",en:"- When you take the Attack action on your turn, you make two attacks instead of a single one."},"battle magic":{fr:"- Si ton action sert à lancer un sort de barde, tu peux ajouter une seule attaque d’arme par une action bonus.",en:"- If you spend your action casting a bard spell, you can add a single weapon attack as a bonus action."}}}}},a={optional:{src:"Tasha",page:30,feats:{"additional cleric spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du clerc, rangés par niveau de sort (et non par niveau de personnage).
+- Niveau 3 : Aura de vitalité, Voile spirituel.
+- Niveau 4 : Aura de vie, Aura de pureté.
+- Niveau 5 : Convocation de céleste.
+- Niveau 6 : Rayon de soleil.
+- Niveau 8 : Éclat du soleil.
+- Niveau 9 : Mot de pouvoir guérisseur.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The cleric list also includes these spells, sorted by spell level (not character level).
+- Level 3: Aura of Vitality, Spirit Shroud.
+- Level 4: Aura of Life, Aura of Purity.
+- Level 5: Summon Celestial.
+- Level 6: Sunbeam.
+- Level 8: Sunburst.
+- Level 9: Power Word Heal.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de clerc supplémentaires",nen:"Additional Cleric Spells",niveau:1},"harness divine power":{fr:`- Action bonus : tu dépenses une utilisation de Canalisation d’énergie divine pour récupérer un emplacement de sort dépensé. Tu dois toucher ton symbole sacré et dire une prière.
+- Niveau maximal de cet emplacement : la moitié de ton bonus de maîtrise, arrondie au supérieur.
+- Utilisations entre deux repos longs : 1 dès le niveau 2, 2 dès le niveau 6, 3 dès le niveau 18 (niveaux de clerc).
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Bonus action: spend one Channel Divinity use to get back a spell slot you have spent. You have to touch your holy symbol and say a prayer.
+- Maximum level of that slot: half your proficiency bonus, rounded up.
+- Uses between long rests: 1 from 2nd level, 2 from 6th level, 3 from 18th level (cleric levels).
+- Optional feature: take it only in agreement with your DM.`,nfr:"Exploitation du pouvoir divin",nen:"Harness Divine Power",niveau:2},"cantrip versatility":{fr:`- À chaque niveau de clerc qui te donne Amélioration de caractéristiques, tu peux échanger un tour de magie contre un autre de la liste du clerc.
+- Le tour de magie échangé doit être un de ceux appris grâce à la capacité Sorts de clerc.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every cleric level that gives you Ability Score Improvement also lets you swap one cantrip for a different one on the cleric list.
+- The cantrip you give up must be one you know through the cleric Spellcasting feature.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Tours de magie polyvalents",nen:"Cantrip Versatility",niveau:4},"blessed strikes":{fr:`- Quand un de tes tours de magie ou une de tes attaques d’arme blesse une créature, tu peux lui infliger 1d8 dégâts radiants de plus.
+- Une fois ces dégâts infligés, tu dois attendre le début de ton prochain tour pour t’en resservir.
+- Remplace Frappe divine ou Incantation puissante, selon ton domaine : tu perds tout bénéfice de la capacité remplacée et tu ne remplis plus les conditions qui la demandent.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- If one of your cantrips or weapon attacks hurts a creature, you may deal it 1d8 more radiant damage.
+- Having dealt it, you must wait for your next turn to begin before doing so again.
+- Replaces Divine Strike or Potent Spellcasting, depending on your domain: you lose every benefit of the replaced feature and no longer meet requirements that call for it.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Frappes bénies",nen:"Blessed Strikes",niveau:8}}},subclass:{arcana:{feats:{"domain spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de clerc pour toi.
+- Niveau 1 : détection de la magie, projectile magique.
+- Niveau 3 : arme magique, aura magique de Nystul.
+- Niveau 5 : cercle magique, dissipation de la magie.
+- Niveau 7 : coffre secret de Léomund, œil magique.
+- Niveau 9 : cercle de téléportation, entrave planaire.`,en:`- These spells are always prepared, never use up your prepared spells, and are cleric spells for you.
+- 1st level: detect magic, magic missile.
+- 3rd level: magic weapon, Nystul’s magic aura.
+- 5th level: dispel magic, magic circle.
+- 7th level: arcane eye, Leomund’s secret chest.
+- 9th level: planar binding, teleportation circle.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"arcane initiate":{fr:`- Tu maîtrises la compétence Arcanes.
+- Tu apprends deux tours de magie de ton choix de la liste du magicien. Ce sont pour toi des tours de magie de clerc.`,en:`- The Arcana skill is one of your proficiencies.
+- You learn two cantrips of your choice from the wizard list. For you they are cleric cantrips.`},"channel divinity: arcane abjuration":{fr:`- Par une action, brandis ton symbole sacré : un céleste, un élémentaire, une fée ou un fiélon de ton choix, à 9 m ou moins, qui te voit ou t’entend, fait un jet de sauvegarde de Sagesse contre le DD de tes sorts.
+- Échec : la créature est repoussée pendant 1 minute, ou jusqu’à ce qu’elle subisse des dégâts.
+- Repoussée, elle consacre ses tours à te fuir le plus loin possible, ne peut pas s’arrêter de son plein gré à 9 m ou moins de toi et n’a pas de réaction. Elle n’a droit qu’à l’action Foncer ou à une tentative pour se libérer de ce qui la retient ; si elle n’a nulle part où aller, elle peut Esquiver.
+- À partir du niveau 5, une créature qui rate ce jet est bannie pendant 1 minute, comme avec le sort bannissement mais sans concentration, si elle n’est pas sur son plan d’origine et si son indice de dangerosité ne dépasse pas la limite.
+- Limite : 1/2 au niveau 5, 1 au niveau 8, 2 au niveau 11, 3 au niveau 14, 4 au niveau 17.`,en:`- As an action, raise your holy symbol: one celestial, elemental, fey or fiend you choose, up to 30 feet away and able to see or hear you, rolls a Wisdom save against your spell save DC.
+- Failure: the creature is turned for 1 minute, or until it takes damage.
+- While turned, it devotes its turns to fleeing you as far as it can, can’t willingly stop 30 feet or less from you and has no reactions. Its only actions are Dash or an attempt to break free from whatever holds it; with nowhere to go, it may Dodge.
+- From 5th level on, a creature that fails this save is banished for 1 minute, like the banishment spell but without concentration, if it is away from its home plane and its challenge rating is within the limit.
+- Limit: 1/2 at 5th level, 1 at 8th, 2 at 11th, 3 at 14th, 4 at 17th.`},"spell breaker":{fr:`- Quand tu rends des PV à un allié avec un sort de niveau 1 ou plus, tu peux aussi mettre fin à un sort de ton choix qui agit sur lui.
+- Le niveau du sort supprimé ne peut pas dépasser celui de l’emplacement dépensé pour soigner.`,en:`- When a spell of 1st level or higher lets you restore hit points to an ally, you can also end one spell of your choice affecting them.
+- The spell removed can’t have a higher level than the slot spent on the healing.`},"potent spellcasting":{fr:"- Ajoute ton modificateur de Sagesse aux dégâts de tous tes tours de magie de clerc, y compris ceux d’Initié des arcanes.",en:"- Add your Wisdom modifier to the damage of all your cleric cantrips, Arcane Initiate’s included."},"arcane mastery":{fr:`- Choisis quatre sorts dans la liste du magicien : un de niveau 6, un de niveau 7, un de niveau 8 et un de niveau 9.
+- Ils rejoignent tes sorts de domaine : toujours préparés, hors quota, et considérés comme des sorts de clerc.`,en:`- Choose four spells from the wizard list: one of 6th level, one of 7th, one of 8th and one of 9th.
+- They join your domain spells: always prepared, outside your limit, and treated as cleric spells.`}}},connaissance:{page:60,feats:{"blessings of knowledge":{fr:`- Tu apprends deux langues au choix.
+- Tu gagnes aussi la maîtrise de deux compétences à prendre dans cette liste : Arcanes, Histoire, Nature, Religion. Ton bonus de maîtrise compte double pour les tests faits avec elles.`,en:`- You learn two languages of your choosing.
+- You also gain proficiency in two skills taken from this list: Arcana, History, Nature, Religion. Your proficiency bonus counts twice on checks made with them.`},"channel divinity: knowledge of the ages":{fr:"- Par une action, dépense ta Canalisation d’énergie divine et nomme une compétence ou un outil : tu en as la maîtrise pendant 10 minutes.",en:"- As an action, spend your Channel Divinity and name a skill or a tool: you’re proficient with it for 10 minutes."},"channel divinity: read thoughts":{fr:`- Par une action, dépense ta Canalisation d’énergie divine et vise une créature que tu vois à 18 m ou moins : elle fait un jet de sauvegarde de Sagesse.
+- Réussite : tu ne peux plus la viser avec cette capacité avant d’avoir fini un repos long.
+- Échec : pendant 1 minute, tu perçois ses pensées de surface (ce qu’elle a en tête et ce qu’elle ressent sur le moment) tant qu’elle reste à 18 m de toi ou moins.
+- Pendant cette minute, tu peux prendre une action pour arrêter la lecture et lancer Suggestion sur elle sans emplacement de sort. Elle échoue d’office à sa sauvegarde contre ce sort.`,en:`- As an action, spend your Channel Divinity and target a creature you can see up to 60 feet away: it makes a Wisdom saving throw.
+- Success: you can’t target it with this feature again before finishing a long rest.
+- Failure: for 1 minute, you pick up its surface thoughts (what is on its mind and how it feels right now) as long as it stays 60 feet from you or closer.
+- During that minute, you can take an action to stop reading and cast Suggestion on it with no spell slot. It fails its save against that spell outright.`},"potent spellcasting":{fr:"- Les dégâts de tes tours de magie de clerc augmentent de ton modificateur de Sagesse.",en:"- The damage of your cleric cantrips goes up by your Wisdom modifier."},"visions of the past":{fr:`- Tu médites et pries au moins 1 minute, un objet en main ou en t’ouvrant au lieu où tu es, et tu reçois des visions de son passé récent.
+- Tu peux continuer pendant un nombre de minutes égal à ta valeur de Sagesse, en gardant ta concentration tout du long comme pour un sort.
+- Une utilisation par repos court ou long.
+- Objet tenu : tu vois son dernier propriétaire. Après 1 minute, tu sais comment il l’a obtenu, comment il l’a perdu et quel est le dernier événement marquant qui les concerne tous les deux. Chaque minute de plus t’apprend la même chose sur un autre propriétaire, s’il possédait l’objet il y a au plus autant de jours que ta valeur de Sagesse.
+- Lieu : tu vois les environs immédiats (pièce, rue, tunnel, clairière…), dans un cube de 15 m de côté au plus, en remontant un nombre de jours égal à ton modificateur de Sagesse. Chaque minute te montre un événement important, en partant du plus récent.
+- Il s’agit souvent d’un moment d’émotion forte (bataille, trahison, mariage, meurtre, naissance, funérailles), parfois d’un fait banal mais utile à ta situation.
+- À noter : pour un lieu, la version originale remonte à un nombre de jours égal à ta valeur de Sagesse, pas à ton modificateur.`,en:`- You meditate and pray for at least 1 minute, either holding an object or opening yourself to the place you’re in, and get visions of its recent past.
+- You can keep going for a number of minutes equal to your Wisdom score, holding concentration the whole time as you would for a spell.
+- One use per short or long rest.
+- Held object: you see its last owner. After 1 minute, you know how they got it, how they lost it and the latest notable event involving both of them. Each extra minute tells you the same about another owner, if they had the object no more days ago than your Wisdom score.
+- Place: you see your close surroundings (room, street, tunnel, clearing…), in a cube at most 50 feet on a side, reaching back a number of days equal to your Wisdom modifier. Each minute shows you one important event, starting from the latest.
+- It is often a moment of strong emotion (battle, betrayal, wedding, murder, birth, funeral), sometimes an ordinary fact that matters to your situation.
+- Note: for a place, the original version reaches back a number of days equal to your Wisdom score, not your modifier.`},"domain spells":{fr:`- Dès que tu as le niveau de clerc indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de clerc.
+- Niveau 1 : Identification, Injonction.
+- Niveau 3 : Augure, Suggestion.
+- Niveau 5 : Communication avec les morts, Non-détection.
+- Niveau 7 : Confusion, Œil magique.
+- Niveau 9 : Légende, Scrutation.`,en:`- From the cleric level shown, these spells are permanently prepared, on top of the ones you prepare. They count as cleric spells for you.
+- Level 1: Command, Identify.
+- Level 3: Augury, Suggestion.
+- Level 5: Nondetection, Speak with Dead.
+- Level 7: Arcane Eye, Confusion.
+- Level 9: Legend Lore, Scrying.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1}}},death:{feats:{"domain spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de clerc pour toi.
+- Niveau 1 : rayon empoisonné, simulacre de vie.
+- Niveau 3 : cécité/surdité, rayon affaiblissant.
+- Niveau 5 : animation des morts, caresse du vampire.
+- Niveau 7 : flétrissement, protection contre la mort.
+- Niveau 9 : coquille antivie, nuage mortel.`,en:`- These spells are always prepared, never use up your prepared spells, and are cleric spells for you.
+- 1st level: false life, ray of sickness.
+- 3rd level: blindness/deafness, ray of enfeeblement.
+- 5th level: animate dead, vampiric touch.
+- 7th level: blight, death ward.
+- 9th level: antilife shell, cloudkill.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"bonus proficiency":{fr:"- Tu maîtrises les armes de guerre.",en:"- Martial weapons are among your proficiencies."},reaper:{fr:`- Tu apprends un tour de magie de nécromancie de ton choix, pris dans la liste de n’importe quelle classe.
+- Quand tu lances un tour de magie de nécromancie qui ne vise normalement qu’une créature, tu peux en viser deux, à condition qu’elles soient à portée et à 1,50 m ou moins l’une de l’autre.`,en:`- You learn a necromancy cantrip of your choice, taken from any class’s list.
+- When you cast a necromancy cantrip that would normally aim at a single creature, you can aim at two, as long as they are in range and no more than 5 feet apart.`},"channel divinity: touch of death":{fr:"- Quand tu touches une créature avec une attaque de corps à corps, tu peux dépenser ta Canalisation d’énergie divine pour lui infliger des dégâts nécrotiques supplémentaires : 5 + deux fois ton niveau de clerc.",en:"- When your melee attack hits a creature, you can spend your Channel Divinity to deal it extra necrotic damage: 5 + twice your cleric level."},"inescapable destruction":{fr:`- Les dégâts nécrotiques de tes sorts de clerc et de tes options de Canalisation d’énergie divine ignorent la résistance aux dégâts nécrotiques.
+- L’immunité, elle, protège toujours la cible.`,en:`- Necrotic damage from your cleric spells and from your Channel Divinity options passes through resistance to necrotic damage.
+- Immunity still protects the target.`},"divine strike":{fr:`- Une fois à chacun de tes tours, quand tu touches une créature avec une attaque d’arme, tu peux ajouter 1d8 dégâts nécrotiques.
+- Niveau 14 : 2d8.`,en:`- Once on each of your turns, when a weapon attack of yours hits a creature, you can add 1d8 necrotic damage.
+- 14th level: 2d8.`},"improved reaper":{fr:`- Quand tu lances un sort de nécromancie de niveau 1 à 5 qui ne vise qu’une créature, tu peux en viser deux, à condition qu’elles soient à portée et à 1,50 m ou moins l’une de l’autre.
+- Si le sort consomme ses composantes matérielles, il te les faut en double, une fois par cible.`,en:`- When you cast a necromancy spell of 1st to 5th level that aims at a single creature, you can aim at two, as long as they are in range and no more than 5 feet apart.
+- If the spell consumes its material components, you need them twice, once per target.`}}},forge:{page:17,feats:{"domain spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de clerc pour toi.
+- Niveau 1 : frappe ardente, identification.
+- Niveau 3 : arme magique, chauffer le métal.
+- Niveau 5 : arme élémentaire, protection contre l’énergie.
+- Niveau 7 : fabrication, mur de feu.
+- Niveau 9 : animation des objets, création.`,en:`- These spells are always prepared, never use up your prepared spells, and are cleric spells for you.
+- 1st level: identify, searing smite.
+- 3rd level: heat metal, magic weapon.
+- 5th level: elemental weapon, protection from energy.
+- 7th level: fabricate, wall of fire.
+- 9th level: animate objects, creation.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"bonus proficiencies":{fr:"- Tu maîtrises les armures lourdes et les outils de forgeron.",en:"- You are now proficient with heavy armor and smith’s tools."},"blessing of the forge":{fr:`- À la fin d’un repos long, touche une armure non magique, ou une arme courante ou de guerre non magique : elle devient magique.
+- Une armure ainsi bénie donne +1 à la CA ; une arme gagne +1 pour toucher et +1 aux dégâts.
+- L’effet dure jusqu’à la fin de ton repos long suivant, ou s’arrête à ta mort.
+- Une fois par repos long.`,en:`- When a long rest ends, touch a nonmagical suit of armor, or a nonmagical simple or martial weapon: it turns magical.
+- Blessed armor gives +1 to AC; a blessed weapon gets +1 to hit and +1 to damage.
+- The effect holds until your following long rest is over, or stops if you die.
+- Once per long rest.`},"channel divinity: artisan's blessing":{fr:`- Ta Canalisation d’énergie divine alimente un rituel de 1 heure qui crée un objet non magique contenant du métal : arme courante ou de guerre, armure, dix munitions, jeu d’outils ou autre objet métallique.
+- L’objet vaut 100 po au maximum. Tu fournis du métal pour la même valeur (les pièces de monnaie conviennent) ; il est définitivement consommé, et la magie façonne les parties non métalliques.
+- À la fin du rituel, l’objet se forme dans un espace inoccupé de ton choix, à 1,50 m au plus.
+- Si tu as avec toi, pendant le rituel, un objet non magique contenant du métal (une clé par exemple), tu peux en fabriquer le double.`,en:`- Your Channel Divinity powers a 1-hour ritual that makes a nonmagical item containing metal: a simple or martial weapon, armor, ten pieces of ammunition, a set of tools or some other metal object.
+- The item is worth 100 gp at most. You supply metal of the same value (coins will do); it is used up for good, and magic shapes whatever isn’t metal.
+- When the ritual ends, the item forms in an empty space you choose, no more than 5 feet away.
+- If you have a nonmagical item containing metal with you during the ritual, a key for instance, you can make its double.`},"soul of the forge":{fr:`- Tu as la résistance aux dégâts de feu.
+- En armure lourde, ta CA augmente de 1.`,en:`- You have resistance to fire damage.
+- In heavy armor, your AC goes up by 1.`},"divine strike":{fr:`- À chacun de tes tours, une seule fois, un coup d’arme qui touche une créature peut lui infliger 1d8 dégâts de feu en plus.
+- Au niveau 14, ce bonus passe à 2d8.`,en:`- One time on each of your turns, a weapon hit on a creature can add 1d8 fire damage.
+- At 14th level, this bonus becomes 2d8.`},"saint of forge and fire":{fr:`- Tu as l’immunité aux dégâts de feu.
+- En armure lourde, tu résistes aux dégâts contondants, perforants et tranchants des attaques non magiques.`,en:`- You have immunity to fire damage.
+- In heavy armor, you resist the bludgeoning, piercing and slashing damage of nonmagical attacks.`}}},guerre:{page:57,feats:{"bonus proficiencies":{fr:"- Maîtrises gagnées : armes de guerre, armures lourdes.",en:"- Proficiencies gained: martial weapons, heavy armor."},"war priest":{fr:`- Quand tu choisis l’action Attaquer, une action bonus te donne une attaque d’arme de plus.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- When you choose the Attack action, a bonus action gives you one more weapon attack.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"channel divinity: guided strike":{fr:`- Canalisation d’énergie divine : +10 à un de tes jets d’attaque.
+- Tu te décides en voyant le dé, mais avant que le MJ dise si le coup porte.`,en:`- Channel Divinity: +10 to one of your attack rolls.
+- You decide on seeing the die, but before the DM says whether the blow lands.`},"channel divinity: war god's blessing":{fr:`- Réaction et Canalisation d’énergie divine : +10 au jet d’attaque d’une créature située à 9 m de toi au plus.
+- Tu te décides en voyant le dé, mais avant que le MJ dise si le coup porte.`,en:`- Reaction and Channel Divinity: +10 to the attack roll of a creature 30 feet from you at most.
+- You decide on seeing the die, but before the DM says whether the blow lands.`},"divine strike":{fr:`- Une fois par tour, quand ton arme touche une créature, tu ajoutes 1d8 dégâts, du même type que ceux de l’arme.
+- Dégâts : 2d8 au niveau 14.`,en:`- Once per turn, when your weapon hits a creature, you add 1d8 damage, of the same type as the weapon’s.
+- Damage: 2d8 at level 14.`},"avatar of battle":{fr:"- Résistance aux dégâts contondants, perforants et tranchants causés par des armes non magiques.",en:"- Resistance to bludgeoning, piercing and slashing damage caused by nonmagical weapons."},"domain spells":{fr:`- Dès que tu as le niveau de clerc indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de clerc.
+- Niveau 1 : Bouclier de la foi, Faveur divine.
+- Niveau 3 : Arme magique, Arme spirituelle.
+- Niveau 5 : Aura du croisé, Esprits gardiens.
+- Niveau 7 : Liberté de mouvement, Peau de pierre.
+- Niveau 9 : Colonne de flamme, Immobiliser un monstre.`,en:`- From the cleric level shown, these spells are permanently prepared, on top of the ones you prepare. They count as cleric spells for you.
+- Level 1: Divine Favor, Shield of Faith.
+- Level 3: Magic Weapon, Spiritual Weapon.
+- Level 5: Crusader’s Mantle, Spirit Guardians.
+- Level 7: Freedom of Movement, Stoneskin.
+- Level 9: Flame Strike, Hold Monster.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1}}},lumiere:{page:58,feats:{"bonus cantrip":{fr:"- Tu connais le tour de magie Lumière, si tu ne l’avais pas déjà.",en:"- You know the Light cantrip, if you did not already have it."},"warding flare":{fr:`- Réaction, quand une créature visible à 9 m au plus t’attaque : un éclat de lumière lui donne un désavantage au jet, à déclencher avant de savoir si elle touche.
+- Sans effet sur un assaillant immunisé à l’état aveuglé.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- Reaction, when a visible creature 30 feet away at most attacks you: a burst of light gives it disadvantage on the roll, triggered before knowing whether it hits.
+- No effect on an attacker immune to the blinded condition.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"channel divinity: radiance of the dawn":{fr:`- Action, symbole sacré brandi, Canalisation d’énergie divine : les ténèbres magiques à 9 m de toi au plus disparaissent.
+- Chaque créature hostile dans cette zone fait une sauvegarde de Constitution : 2d10 + ton niveau de clerc en dégâts radiants, moitié si elle réussit.
+- Une créature qui a un camouflage total par rapport à toi est épargnée.
+- À noter : la version originale parle d’un abri total, pas d’un camouflage total.`,en:`- Action, holy symbol raised, Channel Divinity: magical darkness 30 feet from you at most disappears.
+- Each hostile creature in that area makes a Constitution save: 2d10 + your cleric level in radiant damage, half if it succeeds.
+- A creature with total concealment from you is spared.
+- Note: the original version speaks of total cover, not total concealment.`},"improved flare":{fr:"- Ton Illumination protectrice peut aussi défendre quelqu’un d’autre, quand son attaquant est visible et à 9 m de toi au plus.",en:"- Your Warding Flare can also defend someone else, when their attacker is visible and 30 feet from you at most."},"potent spellcasting":{fr:"- Tes tours de magie de clerc infligent ton modificateur de Sagesse en dégâts supplémentaires.",en:"- Your cleric cantrips deal your Wisdom modifier as extra damage."},"corona of light":{fr:`- Action : tu rayonnes comme un soleil pendant 1 minute, ou jusqu’à ce qu’une autre action l’éteigne.
+- Lumière vive sur 18 m, faible sur 9 m de plus.
+- Dans la lumière vive, tes ennemis ont un désavantage aux sauvegardes contre les sorts qui infligent des dégâts de feu ou radiants.`,en:`- Action: you shine like a sun for 1 minute, or until another action puts it out.
+- Bright light for 60 feet, dim for 30 feet more.
+- In the bright light, your enemies have disadvantage on saves against spells that deal fire or radiant damage.`},"domain spells":{fr:`- Dès que tu as le niveau de clerc indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de clerc.
+- Niveau 1 : Lueurs féeriques, Mains brûlantes.
+- Niveau 3 : Rayon ardent, Sphère de feu.
+- Niveau 5 : Boule de feu, Lumière du jour.
+- Niveau 7 : Gardien de la foi, Mur de feu.
+- Niveau 9 : Colonne de flamme, Scrutation.`,en:`- From the cleric level shown, these spells are permanently prepared, on top of the ones you prepare. They count as cleric spells for you.
+- Level 1: Burning Hands, Faerie Fire.
+- Level 3: Flaming Sphere, Scorching Ray.
+- Level 5: Daylight, Fireball.
+- Level 7: Guardian of Faith, Wall of Fire.
+- Level 9: Flame Strike, Scrying.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1}}},"nature-c":{page:58,feats:{"domain spells":{fr:`- Ces sorts sont toujours préparés, ne comptent pas dans ton nombre de sorts préparés et sont pour toi des sorts de clerc. Tu les reçois à ces niveaux de clerc :
+- Niveau 1 : communication avec les animaux, amitié avec les animaux.
+- Niveau 3 : peau d’écorce, croissance d’épines.
+- Niveau 5 : mur de vent, croissance végétale.
+- Niveau 7 : liane agrippeuse, dominer une bête.
+- Niveau 9 : passage par les arbres, fléau d’insectes.`,en:`- These spells are always prepared, don’t count toward your number of prepared spells and are cleric spells for you. You get them at these cleric levels:
+- Level 1: speak with animals, animal friendship.
+- Level 3: barkskin, spike growth.
+- Level 5: wind wall, plant growth.
+- Level 7: grasping vine, dominate beast.
+- Level 9: tree stride, insect plague.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"acolyte of nature":{fr:`- Tu apprends un tour de magie, à prendre dans la liste du druide.
+- Tu gagnes aussi la maîtrise d’une compétence : Survie, Nature ou Dressage, à ton choix.`,en:`- You learn one cantrip, taken from the druid list.
+- You also gain proficiency in one skill: Survival, Nature or Animal Handling, as you choose.`},"bonus proficiency":{fr:"- Tu gagnes la maîtrise des armures lourdes.",en:"- You gain proficiency with heavy armor."},"channel divinity: charm animals and plants":{fr:`- Canalisation d’énergie divine, par une action : tu montres ton symbole sacré et tu appelles ton dieu par son nom. Chaque bête ou plante que tu vois à 9 m ou moins de toi fait un jet de sauvegarde de Sagesse (DD de tes sorts de clerc).
+- En cas d’échec, tu la charmes pendant 1 minute ; le moindre dégât qu’elle subit rompt l’effet.
+- Une créature ainsi charmée est amicale avec toi et avec ceux que tu désignes.
+- À noter : la version originale vise les bêtes et les plantes qui peuvent te voir, et non celles que tu vois.`,en:`- Channel Divinity, as an action: you hold up your holy symbol and call on your god by name. Every beast or plant that you can see within 30 feet of you makes a Wisdom saving throw (your cleric spell save DC).
+- On a failure, you charm it for 1 minute; any damage it takes breaks the effect.
+- A creature charmed this way is friendly to you and to anyone you designate.
+- Note: the original version targets the beasts and plants that can see you, not those you can see.`},"dampen elements":{fr:"- Réaction, quand toi ou une créature à 9 m ou moins de toi subit des dégâts de feu, de froid, de foudre, de tonnerre ou d’acide : la victime a la résistance à ces dégâts, pour cette fois seulement.",en:"- Reaction, when you or a creature within 30 feet of you takes fire, cold, lightning, thunder or acid damage: the victim has resistance to that damage, this one time only."},"divine strike":{fr:`- Une fois par tour, quand ton attaque d’arme touche une créature, elle subit en plus 1d8 dégâts de feu, de foudre ou de froid, selon ton choix.
+- Au niveau 14, ce supplément devient 2d8.
+- À noter : la version originale dit « une fois à chacun de tes tours » ; ce bonus ne vaut donc pas pour une attaque faite pendant le tour d’un autre.`,en:`- Once per turn, when your weapon attack hits a creature, it takes an extra 1d8 fire, lightning or cold damage, as you choose.
+- At 14th level, this extra damage becomes 2d8.
+- Note: the original version says once on each of your own turns, so this bonus does not apply to an attack made during someone else’s turn.`},"master of nature":{fr:"- À ton tour, par une action bonus, tu peux dicter à voix haute aux créatures que tu charmes avec ta canalisation Charmer les animaux et les plantes ce que chacune fera à son prochain tour.",en:"- On your turn, as a bonus action, you can tell the creatures you have charmed with your Charm Animals and Plants option, out loud, what each of them will do on its next turn."}}},order:{page:31,feats:{"bonus proficiencies":{fr:"- Maîtrises gagnées : armures lourdes, et une compétence au choix, Intimidation ou Persuasion.",en:"- Proficiencies gained: heavy armor, and one skill of your choice, Intimidation or Persuasion."},"voice of authority":{fr:`- Quand tu lances un sort avec un emplacement (niveau 1 ou plus) et qu’il cible un allié, celui-ci peut aussitôt utiliser sa réaction pour une attaque d’arme. Tu désignes la cible, que tu dois voir.
+- Si le sort vise plusieurs alliés, un seul attaque, à ton choix.`,en:`- When you use a slot (level 1 or higher) for a spell that targets an ally, that ally can at once use their reaction for one weapon attack. You name the target, which you must see.
+- If the spell is aimed at several allies, only one attacks, your choice.`},"channel divinity: order's demand":{fr:`- Action, symbole sacré présenté, Canalisation d’énergie divine : les créatures de ton choix à 9 m au plus, si elles te voient ou t’entendent, font une sauvegarde de Sagesse.
+- Échec : charmées par toi jusqu’à la fin de ton tour suivant, ou jusqu’à ce qu’elles subissent des dégâts.
+- Au moment de l’échec, tu peux aussi faire lâcher à celles que tu veux ce qu’elles tiennent.`,en:`- Action, holy symbol presented, Channel Divinity: creatures you pick 30 feet away at most, if they see or hear you, make a Wisdom save.
+- Failure: charmed by you until your next turn ends, or until they take damage.
+- At the moment of failure, you can also force any of them to let go of what they hold.`},"embodiment of the law":{fr:`- Un sort d’enchantement que tu lances avec un emplacement (niveau 1 ou plus) peut passer d’une action à une action bonus. Seuls les sorts dont l’incantation prend 1 action sont concernés.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- An enchantment spell you cast with a slot (level 1 or higher) can go from an action to a bonus action. Only spells whose casting takes 1 action qualify.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"divine strike":{fr:`- Quand ton arme touche une créature pendant ton tour, tu peux, une fois ce tour-là, ajouter 1d8 dégâts psychiques.
+- Dégâts : 2d8 au niveau 14.`,en:`- When your weapon hits a creature on your turn, you can, once that turn, add 1d8 psychic damage.
+- Damage: 2d8 at level 14.`},"order's wrath":{fr:`- Si ta Frappe divine blesse une créature pendant ton tour, tu peux la maudire jusqu’au début de ton tour suivant. Une malédiction par tour.
+- Le premier allié qui la touche ensuite avec une attaque lui inflige 2d8 dégâts psychiques de plus, ce qui lève la malédiction.`,en:`- If your Divine Strike hurts a creature during your turn, you can curse it until your next turn starts. One curse per turn.
+- The first ally to hit it afterwards with an attack deals it 2d8 more psychic damage, which lifts the curse.`},"domain spells":{fr:`- Dès que tu as le niveau de clerc indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de clerc.
+- Niveau 1 : Héroïsme, Injonction.
+- Niveau 3 : Immobiliser un humanoïde, Zone de vérité.
+- Niveau 5 : Lenteur, Mot de guérison de groupe.
+- Niveau 7 : Compulsion, Localiser une créature.
+- Niveau 9 : Communion, Dominer un humanoïde.`,en:`- From the cleric level shown, these spells are permanently prepared, on top of the ones you prepare. They count as cleric spells for you.
+- Level 1: Command, Heroism.
+- Level 3: Hold Person, Zone of Truth.
+- Level 5: Mass Healing Word, Slow.
+- Level 7: Compulsion, Locate Creature.
+- Level 9: Commune, Dominate Person.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1}}},peace:{page:32,feats:{"domain spells":{fr:`- Ces sorts sont toujours préparés, ne comptent pas dans ton nombre de sorts préparés et sont pour toi des sorts de clerc. Tu les reçois à ces niveaux de clerc :
+- Niveau 1 : sanctuaire, héroïsme.
+- Niveau 3 : lien de protection, aide.
+- Niveau 5 : envoi de message, lueur d’espoir.
+- Niveau 7 : sphère résiliente d’Otiluke, aura de pureté.
+- Niveau 9 : lien télépathique de Rary, restauration supérieure.`,en:`- These spells are always prepared, don’t count toward your number of prepared spells and are cleric spells for you. You get them at these cleric levels:
+- Level 1: sanctuary, heroism.
+- Level 3: warding bond, aid.
+- Level 5: sending, beacon of hope.
+- Level 7: Otiluke’s resilient sphere, aura of purity.
+- Level 9: Rary’s telepathic bond, greater restoration.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"implement of peace":{fr:"- Tu gagnes la maîtrise d’une compétence : Persuasion, Perspicacité ou Représentation, à ton choix.",en:"- You become proficient in one skill: Persuasion, Insight or Performance, as you choose."},"emboldening bond":{fr:`- Action : choisis des créatures consentantes à 9 m ou moins de toi, au plus autant que ton bonus de maîtrise ; tu peux en faire partie. Un lien magique les unit pendant 10 minutes ; il cesse si tu réutilises cette capacité.
+- Une créature liée qui se trouve à 9 m ou moins d’une autre peut lancer un d4 et l’ajouter à un jet de sauvegarde, un test de caractéristique ou un jet d’attaque, une seule fois par tour.
+- Utilisations : autant que ton bonus de maîtrise, toutes récupérées après un repos long.`,en:`- Action: pick willing creatures at most 30 feet away, as many as your proficiency bonus at most; you can be one of them. A magical bond unites them for 10 minutes; using this feature again ends it.
+- A bonded creature that is within 30 feet of another one can roll a d4 and add it to a saving throw, an ability check or an attack roll, only once per turn.
+- Uses: as many as your proficiency bonus; a long rest restores them all.`},"channel divinity: balm of peace":{fr:`- Canalisation d’énergie divine, par une action : tu te déplaces au plus de ta vitesse, sans provoquer d’attaque d’opportunité.
+- Pendant cette action, quand tu passes à 1,50 m ou moins d’une autre créature, tu peux lui rendre 2d6 + ton modificateur de Sagesse PV (minimum 1).
+- Chaque créature n’est soignée qu’une fois par action de ce type.`,en:`- Channel Divinity, as an action: you move at most your speed, and this movement provokes no opportunity attacks.
+- During this action, when you pass within 5 feet of another creature, you can heal it for 2d6 + your Wisdom modifier hit points (minimum 1).
+- Each creature is healed only once per action of this kind.`},"protective bond":{fr:`- Quand une créature unie par ton Lien encourageant va subir des dégâts, une autre créature liée, à 9 m ou moins d’elle, peut utiliser sa réaction pour se téléporter dans un espace libre à 1,50 m ou moins d’elle.
+- Celle qui s’est téléportée subit alors tous les dégâts à sa place.`,en:`- When a creature joined by your Emboldening Bond is about to be hurt, another bonded creature within 30 feet of it can use its reaction to teleport into an unoccupied space, 5 feet or less from it.
+- The one that teleported then suffers all of the damage in its place.`},"potent spellcasting":{fr:"- Ton modificateur de Sagesse s’ajoute aux dégâts de tous tes tours de magie de clerc.",en:"- Your Wisdom modifier is added to the damage of all your cleric cantrips."},"expansive bond":{fr:`- Lien encourageant et Lien protecteur marchent désormais jusqu’à 18 m entre les créatures liées.
+- Une créature qui prend les dégâts d’une autre grâce à Lien protecteur a la résistance à ces dégâts.`,en:`- Emboldening Bond and Protective Bond now work with up to 60 feet between bonded creatures.
+- A creature that takes another’s damage through Protective Bond has resistance to that damage.`}}},ruse:{page:59,feats:{"blessing of the trickster":{fr:`- Par une action, tu touches une créature consentante (pas toi) : elle a l’avantage aux tests de Dextérité (Discrétion).
+- L’effet tient 1 heure, ou moins si tu emploies de nouveau cette bénédiction.`,en:`- As an action, you touch a willing creature (not yourself): it has advantage on Dexterity (Stealth) checks.
+- The effect holds for 1 hour, or less if you use this blessing again.`},"channel divinity: invoke duplicity":{fr:`- Par une action et une Canalisation d’énergie divine, tu fais apparaître ton double illusoire dans un espace inoccupé que tu vois, à 9 m ou moins.
+- Il dure 1 minute et demande ta concentration, comme un sort.
+- Par une action bonus à ton tour, tu le déplaces de 9 m au plus vers un endroit que tu vois, sans qu’il soit jamais à plus de 36 m de toi.
+- Tes sorts peuvent partir de l’endroit où il se tient, mais tu gardes tes propres sens.
+- Si ton double et toi êtes tous deux à 1,50 m ou moins d’une créature qui peut voir l’illusion, tu as l’avantage pour attaquer cette créature.`,en:`- With an action and one use of Channel Divinity, you make your illusory double appear in an unoccupied space you can see, no more than 30 feet away.
+- It lasts 1 minute and needs your concentration, as a spell would.
+- As a bonus action on your turn, you move it up to 30 feet to a spot you can see, never more than 120 feet from you.
+- Your spells can start from the place where it stands, but you keep using your own senses.
+- If you and your double are both 5 feet or less from a creature that can see the illusion, you have advantage when attacking that creature.`},"channel divinity: cloak of shadows":{fr:`- Par une action et une Canalisation d’énergie divine, tu deviens invisible jusqu’à la fin de ton tour suivant.
+- L’invisibilité cesse plus tôt dès que tu lances un sort ou que tu attaques.`,en:`- With an action and one use of Channel Divinity, you turn invisible until your next turn ends.
+- The invisibility stops sooner as soon as you cast a spell or attack.`},"divine strike":{fr:`- Une fois par tour, quand ton attaque d’arme touche une créature, tu peux lui infliger en plus 1d8 dégâts de poison.
+- À partir du niveau 14, ce supplément est de 2d8.
+- À noter : la version originale dit « une fois à chacun de tes tours » ; ce bonus ne vaut donc pas pour une attaque faite pendant le tour d’un autre.`,en:`- Once per turn, when your weapon attack hits a creature, you can deal 1d8 more poison damage to it.
+- From 14th level on, this bonus is 2d8.
+- Note: the original version says once on each of your own turns, so this bonus does not apply to an attack made during someone else’s turn.`},"improved duplicity":{fr:`- Ton invocation de duplicata fait apparaître jusqu’à quatre doubles au lieu d’un.
+- Une même action bonus à ton tour en déplace autant que tu veux, chacun de 9 m au plus, dans la limite de 36 m autour de toi.`,en:`- Your Invoke Duplicity brings forth up to four doubles instead of one.
+- A single bonus action on your turn moves as many of them as you like, each up to 30 feet, within a limit of 120 feet around you.`},"domain spells":{fr:`- Toujours préparés, en plus de ta limite, dès que tu atteins le niveau de clerc indiqué.
+- Niveau 1 : Charme-personne, Déguisement.
+- Niveau 3 : Image miroir, Passage sans trace.
+- Niveau 5 : Clignotement, Dissipation de la magie.
+- Niveau 7 : Porte dimensionnelle, Métamorphose.
+- Niveau 9 : Dominer un humanoïde, Modification de mémoire.`,en:`- Always prepared, on top of your limit, once you reach the listed cleric level.
+- Level 1: Charm Person, Disguise Self.
+- Level 3: Mirror Image, Pass without Trace.
+- Level 5: Blink, Dispel Magic.
+- Level 7: Dimension Door, Polymorph.
+- Level 9: Dominate Person, Modify Memory.`}}},tempete:{page:60,feats:{"domain spells":{fr:`- Ces sorts de domaine sont toujours préparés dès que tu atteins le niveau de clerc indiqué, sans compter dans tes sorts préparés. Ce sont tous des sorts de clerc pour toi.
+- Niveau 1 : nappe de brouillard, vague tonnante.
+- Niveau 3 : bourrasque, briser.
+- Niveau 5 : appel de la foudre, tempête de neige.
+- Niveau 7 : contrôle de l’eau, tempête de grêle.
+- Niveau 9 : fléau d’insectes, vague destructrice.`,en:`- These domain spells stay prepared from the listed cleric level onward and take up none of your prepared spells. All of them are cleric spells for you.
+- 1st level: fog cloud, thunderwave.
+- 3rd level: gust of wind, shatter.
+- 5th level: call lightning, sleet storm.
+- 7th level: control water, ice storm.
+- 9th level: insect plague, destructive wave.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1},"bonus proficiencies":{fr:"- Tu maîtrises les armures lourdes et les armes de guerre.",en:"- You are proficient with heavy armor and martial weapons."},"wrath of the storm":{fr:`- Quand une créature que tu vois, à 1,50 m de toi au plus, te touche avec une attaque, ta réaction peut la frapper en retour : 2d8 dégâts, de tonnerre ou de foudre à ton choix.
+- Un jet de sauvegarde de Dextérité réussi réduit ces dégâts de moitié.
+- Nombre d’utilisations : ton modificateur de Sagesse (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- When a creature that you see, no more than 5 feet away, hits you with an attack, your reaction can strike back at it: 2d8 lightning or thunder damage, whichever you prefer.
+- A successful Dexterity saving throw halves that damage.
+- Number of uses: your Wisdom modifier (at least one). They all come back after a long rest.`},"channel divinity: destructive wrath":{fr:"- Au moment de lancer les dés pour des dégâts de tonnerre ou de foudre, tu peux dépenser ta Canalisation d’énergie divine : pas de jet, tu infliges le maximum possible.",en:"- When you are about to roll lightning or thunder damage, you can spend your Channel Divinity: skip the roll and deal the highest possible total."},"thunderbolt strike":{fr:"- Quand tes dégâts de foudre blessent une créature de taille G ou plus petite, tu peux en plus la repousser de 3 m au plus.",en:"- Whenever your lightning damage hurts a creature that is Large or smaller, you may also shove it back as much as 10 feet."},"divine strike":{fr:`- Une fois par tour, quand ton arme touche une créature, tu ajoutes 1d8 dégâts de tonnerre.
+- Au niveau 14, ce bonus passe à 2d8.
+- À noter : la version originale limite ce bonus à une fois à chacun de tes propres tours.`,en:`- Once per turn, when your weapon hits a creature, you add 1d8 thunder damage.
+- At 14th level, this bonus becomes 2d8.
+- Note: the original version limits this bonus to once on each of your own turns.`},stormborn:{fr:"- Dehors et à l’air libre, tu peux voler à la même vitesse que ta vitesse au sol du moment. Ce vol ne marche ni sous terre ni en intérieur.",en:"- Outdoors, you can fly as fast as you currently walk. This flight does not work underground or indoors."}}},tombe:{page:18,feats:{"circle of mortality":{fr:`- Quand un de tes sorts rend des PV à une créature à 0 PV, ne lance pas les dés : chacun donne son maximum.
+- Tu connais Épargner les mourants, en plus de tes autres tours de magie de clerc. Pour toi, ce sort porte à 9 m et peut se lancer par une action bonus.`,en:`- When one of your spells restores HP to a creature at 0 HP, do not roll the dice: each one gives its maximum.
+- You know Spare the Dying, on top of your other cleric cantrips. For you, that spell reaches 30 feet and can be cast as a bonus action.`},"eyes of the grave":{fr:`- Action : jusqu’à la fin de ton tour suivant, tu sais où sont les morts-vivants à 18 m de toi au plus.
+- Tu ne détectes pas ceux que la divination ne peut atteindre ou qu’un abri total cache, et tu n’apprends ni leur identité ni leurs pouvoirs.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- Action: until your next turn ends, you know where undead are, 60 feet from you at most.
+- You do not detect those behind total cover or shielded from divination, and you learn neither their identity nor their powers.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"channel divinity: path to the grave":{fr:`- Action, Canalisation d’énergie divine : tu maudis une créature visible à 9 m au plus, jusqu’à la fin de ton tour suivant.
+- La première attaque réussie contre elle, par toi ou un allié, la rend vulnérable à tous les dégâts de cette attaque. La malédiction s’arrête alors.`,en:`- Action, Channel Divinity: you curse a visible creature 30 feet away at most, until your next turn ends.
+- The first attack to hit it, by you or an ally, makes it vulnerable to all of that attack’s damage. The curse then stops.`},"sentinel at death's door":{fr:`- Réaction, quand toi ou une créature visible à 9 m au plus recevez un coup critique : il devient un coup normal, et les effets liés au critique sont annulés.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- Reaction, when you or a visible creature 30 feet away at most suffers a critical hit: it becomes a normal hit, and effects tied to the critical are canceled.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"potent spellcasting":{fr:"- Tes tours de magie de clerc infligent ton modificateur de Sagesse en dégâts supplémentaires.",en:"- Your cleric cantrips deal your Wisdom modifier as extra damage."},"keeper of souls":{fr:`- Quand un ennemi visible meurt à 18 m de toi au plus, toi ou une créature de ton choix à 18 m au plus récupérez autant de PV que le mort avait de dés de vie.
+- Impossible si tu es neutralisé. Une seule fois jusqu’au début de ton tour suivant.`,en:`- When a visible enemy dies 60 feet from you at most, you or a creature you pick 60 feet away at most regains as many HP as the dead enemy had Hit Dice.
+- Impossible if you are incapacitated. Only once until your next turn starts.`},"domain spells":{fr:`- Dès que tu as le niveau de clerc indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de clerc.
+- Niveau 1 : Fléau, Simulacre de vie.
+- Niveau 3 : Doux repos, Rayon affaiblissant.
+- Niveau 5 : Caresse du vampire, Revigorer.
+- Niveau 7 : Flétrissement, Protection contre la mort.
+- Niveau 9 : Coquille antivie, Relever les morts.`,en:`- From the cleric level shown, these spells are permanently prepared, on top of the ones you prepare. They count as cleric spells for you.
+- Level 1: Bane, False Life.
+- Level 3: Gentle Repose, Ray of Enfeeblement.
+- Level 5: Revivify, Vampiric Touch.
+- Level 7: Blight, Death Ward.
+- Level 9: Antilife Shell, Raise Dead.`,nfr:"Sorts de domaine",nen:"Domain Spells",niveau:1}}},twilight:{page:34,feats:{"bonus proficiencies":{fr:"- Tu maîtrises les armures lourdes et les armes de guerre.",en:"- Heavy armor and martial weapons join your proficiencies."},"eyes of night":{fr:`- Vision dans le noir à 90 m : dans ce rayon, la lumière faible vaut pour toi une lumière vive, et les ténèbres une lumière faible.
+- Par une action, tu partages cette vision pendant 1 heure avec des créatures consentantes que tu vois à 3 m ou moins ; leur nombre maximal est ton modificateur de Sagesse (minimum 1).
+- Un seul partage par repos long. Pour recommencer avant, dépense un emplacement de sort, quel que soit son niveau.`,en:`- Darkvision with a range of 300 feet: inside it, dim light counts as bright light for you, and darkness as dim light.
+- With an action, you share this sight for 1 hour with willing creatures you see no more than 10 feet away; their maximum number is your Wisdom modifier (at least 1).
+- Only one sharing per long rest. To do it again sooner, spend a spell slot, whatever its level.`},"vigilant blessing":{fr:`- Par une action, tu touches une créature, toi compris : elle a l’avantage à son prochain jet d’initiative.
+- L’effet s’arrête juste après ce jet, ou dès que tu utilises de nouveau cette capacité.`,en:`- With an action, you touch a creature, yourself included: its next initiative roll has advantage.
+- The effect stops right after that roll, or as soon as you use this power again.`},"channel divinity: twilight sanctuary":{fr:`- Par une action, tu présentes ton symbole sacré et dépenses une Canalisation d’énergie divine : une sphère de 9 m de rayon, remplie de lumière faible, t’entoure et te suit.
+- Elle tient 1 minute, mais disparaît si tu es neutralisé ou si tu meurs.
+- Chaque fois qu’une créature (toi compris) finit son tour dedans, tu peux lui accorder un des deux effets suivants.
+- Vigueur : PV temporaires égaux à 1d6 + ton niveau de clerc.
+- Apaisement : fin d’un effet qui la charme ou qui l’effraie.`,en:`- With an action, you hold up your holy symbol and spend one use of Channel Divinity: a sphere of dim light, 30 feet in radius, surrounds you and follows you.
+- It holds for 1 minute, but disappears if you become incapacitated or die.
+- Each time a creature (you too) finishes its turn inside, you may give it one of the next two effects.
+- Vigor: 1d6 + your cleric level in temporary hit points.
+- Calm: one effect that charms or frightens it stops.`},"steps of night":{fr:`- Dans une lumière faible ou les ténèbres, tu peux, par une action bonus, gagner pendant 1 minute une vitesse de vol égale à ta vitesse au sol.
+- Autant d’utilisations que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- While in darkness or dim light, you can use a bonus action to gain, for 1 minute, a flying speed that matches your walking speed.
+- You have as many uses as your proficiency bonus; all of them come back at the end of a long rest.`},"divine strike":{fr:`- Une fois à chacun de tes tours, quand ton attaque d’arme touche une créature, tu peux lui infliger en plus 1d8 dégâts radiants.
+- À partir du niveau 14, ce supplément est de 2d8.`,en:`- One of your weapon hits on each of your turns can deal 1d8 more radiant damage to the creature struck.
+- From 14th level on, this bonus is 2d8.`},"twilight shroud":{fr:"- Dans la sphère de ton sanctuaire du crépuscule, tes alliés et toi bénéficiez d’un abri partiel.",en:"- Inside the sphere of your Twilight Sanctuary, half cover protects both your allies and yourself."},"domain spells":{fr:`- Toujours préparés, en plus de ta limite, dès que tu atteins le niveau de clerc indiqué.
+- Niveau 1 : Lueurs féeriques, Sommeil.
+- Niveau 3 : Rayon de lune, Voir l’invisible.
+- Niveau 5 : Aura de vitalité, Petite hutte de Léomund.
+- Niveau 7 : Aura de vie, Invisibilité supérieure.
+- Niveau 9 : Cercle de pouvoir, Tromperie.`,en:`- Always prepared, on top of your limit, once you reach the listed cleric level.
+- Level 1: Faerie Fire, Sleep.
+- Level 3: Moonbeam, See Invisibility.
+- Level 5: Aura of Vitality, Leomund’s Tiny Hut.
+- Level 7: Aura of Life, Greater Invisibility.
+- Level 9: Circle of Power, Mislead.`}}},vie:{feats:{"domain spells":{fr:`- Toujours préparés, en plus de ta limite, dès que tu atteins le niveau de clerc indiqué.
+- Niveau 1 : Bénédiction, Soin des blessures.
+- Niveau 3 : Restauration inférieure, Arme spirituelle.
+- Niveau 5 : Lueur d’espoir, Revigorer.
+- Niveau 7 : Protection contre la mort, Gardien de la foi.
+- Niveau 9 : Soin des blessures de groupe, Relever les morts.`,en:`- Always prepared, on top of your limit, once you reach the listed cleric level.
+- Level 1: Bless, Cure Wounds.
+- Level 3: Lesser Restoration, Spiritual Weapon.
+- Level 5: Beacon of Hope, Revivify.
+- Level 7: Death Ward, Guardian of Faith.
+- Level 9: Mass Cure Wounds, Raise Dead.`}}}}},o={optional:{src:"Tasha",page:35,feats:{"additional druid spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du druide, rangés par niveau de sort (et non par niveau de personnage).
+- Niveau 1 : Protection contre le mal et le bien.
+- Niveau 2 : Augure (rituel), Flamme éternelle, Agrandir/rétrécir, Convocation de bête.
+- Niveau 3 : Aura de vitalité, Arme élémentaire, Revigorer, Convocation de fée.
+- Niveau 4 : Divination (rituel), Bouclier de feu, Convocation d’élémentaire.
+- Niveau 5 : Cône de froid.
+- Niveau 6 : Pétrification.
+- Niveau 7 : Symbole.
+- Niveau 8 : Nuage incendiaire.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The druid list also includes these spells, sorted by spell level (not character level).
+- Level 1: Protection from Evil and Good.
+- Level 2: Augury (ritual), Continual Flame, Enlarge/Reduce, Summon Beast.
+- Level 3: Aura of Vitality, Elemental Weapon, Revivify, Summon Fey.
+- Level 4: Divination (ritual), Fire Shield, Summon Elemental.
+- Level 5: Cone of Cold.
+- Level 6: Flesh to Stone.
+- Level 7: Symbol.
+- Level 8: Incendiary Cloud.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de druide supplémentaires",nen:"Additional Druid Spells",niveau:1},"wild companion":{fr:`- Action : tu dépenses une utilisation de Forme sauvage pour lancer Appel de familier, sans composantes matérielles. Un esprit vient à toi sous une forme animale.
+- Ce familier est une fée, et non une bête.
+- Il reste pendant la moitié de ton niveau de druide, en heures, puis il disparaît.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Action: spend one Wild Shape use to cast Find Familiar, with no material components. A spirit comes to you in animal shape.
+- This familiar is a fey, not a beast.
+- It stays for half your druid level, in hours, then vanishes.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Compagnon sauvage",nen:"Wild Companion",niveau:2},"cantrip versatility":{fr:`- À chaque niveau de druide qui te donne Amélioration de caractéristiques, tu peux échanger un tour de magie contre un autre de la liste du druide.
+- Le tour de magie échangé doit être un de ceux appris grâce à la capacité Sorts de druide.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every druid level that gives you Ability Score Improvement also lets you swap one cantrip for a different one on the druid list.
+- The cantrip you give up must be one you know through the druid Spellcasting feature.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Tours de magie polyvalents",nen:"Cantrip Versatility",niveau:4}}},subclass:{berger:{page:22,feats:{"speech of the woods":{fr:`- Tu sais parler, lire et écrire le sylvestre.
+- Les animaux comprennent tes paroles, et tu déchiffres leurs cris et leurs gestes. La plupart sont trop peu intelligents pour saisir ou exprimer une idée complexe, mais une bête bien disposée peut te raconter ce qu’elle a vu ou entendu récemment.
+- Les animaux ne deviennent pas tes amis pour autant ; tu peux par contre gagner leurs faveurs avec des offrandes, comme pour un PNJ.`,en:`- You can speak, read and write Sylvan.
+- Animals understand what you say, and you can make sense of their cries and gestures. Most are not smart enough to grasp or express a complex idea, but a well-disposed beast can tell you what it recently saw or heard.
+- Animals don’t become your friends for all that; you can however win their favor with gifts, as with an NPC.`},"spirit totem":{fr:`- Action bonus : un esprit immatériel apparaît à un point que tu vois à 18 m ou moins de toi, avec une aura de 9 m de rayon. Il a l’allure fantomatique de la créature choisie, mais ne compte ni comme une créature ni comme un objet.
+- Son aura dépend de l’esprit que tu invoques : ours, faucon ou licorne.
+- Il reste 1 minute, ou moins si tu deviens neutralisé.
+- Une nouvelle action bonus te permet de le déplacer vers un point que tu vois, à 18 m ou moins de toi.
+- Une utilisation par repos court ou long.
+- À noter : dans la version originale, l’esprit se déplace de 18 m au plus à chaque fois et peut donc finir plus loin de toi.`,en:`- Bonus action: an intangible spirit appears at a point you can see within 60 feet of you, with an aura that has a 30-foot radius. It has the ghostly look of the chosen creature, but counts as neither a creature nor an object.
+- Its aura depends on the spirit you call: bear, hawk or unicorn.
+- It stays for 1 minute, or less if you become incapacitated.
+- Another bonus action lets you move it to a point you can see within 60 feet of you.
+- One use per short or long rest.
+- Note: in the original version, the spirit moves up to 60 feet each time, so it can end up farther from you.`,options:[{nfr:"Esprit de l’ours",nen:"Bear Spirit",niveau:2,fr:`- Quand l’esprit apparaît, chaque créature de ton choix dans l’aura gagne 5 + ton niveau de druide PV temporaires.
+- Dans l’aura, tes alliés et toi avez l’avantage à tous les tests et jets de sauvegarde de Force.`,en:`- When the spirit appears, each creature of your choice in the aura gains temporary hit points equal to 5 + your druid level.
+- In the aura, you and your allies have advantage on all Strength checks and saving throws.`},{nfr:"Esprit du faucon",nen:"Hawk Spirit",niveau:2,fr:`- Réaction, quand une cible située dans l’aura est attaquée : tu donnes l’avantage à ce jet d’attaque.
+- Dans l’aura, tes alliés et toi avez l’avantage aux tests de Sagesse (Perception).`,en:`- Reaction, when a target inside the aura is attacked: you give that attack roll advantage.
+- In the aura, you and your allies have advantage on Wisdom (Perception) checks.`},{nfr:"Esprit de la licorne",nen:"Unicorn Spirit",niveau:2,fr:`- Tes alliés et toi avez l’avantage à tout test de caractéristique fait pour repérer une créature présente dans l’aura.
+- Quand tu dépenses un emplacement pour un sort qui rend des PV à une créature, dans l’aura ou en dehors, chaque créature de ton choix dans l’aura récupère aussi autant de PV que ton niveau de druide.`,en:`- You and your allies have advantage on any ability check made to spot a creature inside the aura.
+- When you spend a spell slot on a spell that heals a creature, inside the aura or not, each creature of your choice in the aura also regains as many hit points as your druid level.`}]},"mighty summoner":{fr:`- Les bêtes et les fées que tes sorts invoquent ou créent gagnent 2 PV de plus par dé de vie.
+- Les dégâts de leurs armes naturelles passent pour magiques face aux immunités et résistances contre les attaques et dégâts non magiques.`,en:`- Beasts and fey that your spells summon or create gain 2 more hit points per Hit Die.
+- The damage of their natural weapons is treated as magical against immunities and resistances to nonmagical attacks and damage.`},"guardian spirit":{fr:"- Une bête ou une fée invoquée ou créée par un de tes sorts, si elle finit son tour dans l’aura de ton Totem spirituel, récupère autant de PV que la moitié de ton niveau de druide.",en:"- A beast or fey summoned or created by one of your spells, if it ends its turn in your Spirit Totem’s aura, regains as many hit points as half your druid level."},"faithful summons":{fr:`- Si tu tombes à 0 PV, ou si tu es neutralisé contre ton gré, tu peux obtenir aussitôt les effets du sort invoquer des animaux, comme avec un emplacement de niveau 9.
+- Quatre bêtes de ton choix, d’indice de dangerosité 2 au plus, apparaissent à 6 m ou moins de toi. Sans ordre de ta part, elles te défendent et s’en prennent à tes ennemis.
+- Le sort dure 1 heure sans concentration ; tu peux y mettre fin avant, sans action.
+- Une utilisation par repos long.`,en:`- If you drop to 0 hit points, or if you are incapacitated against your will, you can instantly get the effects of the conjure animals spell, as with a 9th-level slot.
+- Four beasts of your choice, of challenge rating 2 at most, appear within 20 feet of you. Without orders from you, they defend you and go after your enemies.
+- The spell lasts 1 hour without concentration; you can end it sooner, no action needed.
+- One use per long rest.`}}},lune:{page:66,feats:{"combat wild shape":{fr:`- À ton tour, tu peux utiliser Forme sauvage par une action bonus : tu gardes ainsi ton action.
+- Une fois transformé, tu peux dépenser un emplacement de sort par une action bonus pour regagner 1d8 PV par niveau de cet emplacement.`,en:`- On your turn, you can use Wild Shape with a bonus action, which leaves your action free.
+- While transformed, you can burn a spell slot with a bonus action to heal 1d8 hit points for each level of that slot.`},"circle forms":{fr:`- Tu peux devenir une bête de FP 1 ou moins : ignore le FP maximal de la table des formes sauvages, mais respecte ses autres limites.
+- À partir du niveau 6, le FP maximal est le tiers de ton niveau de druide (divise par 3 et arrondis vers le bas).`,en:`- You can become a beast of CR 1 or less: disregard the maximum CR in the Beast Shapes table, but keep to its other limits.
+- From 6th level on, the highest CR allowed is one third of your druid level (divide by 3 and round down).`},"primal strike":{fr:"- Sous forme sauvage, tes attaques comptent comme magiques : elles passent les résistances et immunités aux attaques et dégâts non magiques.",en:"- While in Wild Shape, your attacks count as magical: they get past resistance and immunity to nonmagical attacks and damage."},"elemental wild shape":{fr:"- En dépensant deux utilisations de Forme sauvage d’un seul coup, tu peux devenir un élémentaire de l’air, de l’eau, du feu ou de la terre.",en:"- By spending two uses of Wild Shape in one go, you can become an air, earth, fire or water elemental."},"thousand forms":{fr:"- Tu lances modifier son apparence à volonté, sans emplacement de sort.",en:"- You cast alter self as often as you like, with no spell slot."}}},reves:{page:21,feats:{"balm of the summer court":{fr:`- Tu as en réserve autant de d6 que de niveaux de druide.
+- Par une action bonus, choisis une créature que tu vois à 36 m de toi au plus et dépense des dés, sans dépasser la moitié de ton niveau de druide : elle récupère le total en PV et gagne 1 PV temporaire par dé dépensé.
+- La réserve se recharge entièrement après un repos long.`,en:`- You have a pool of d6s equal to your druid level.
+- With a bonus action, choose a creature that you see no more than 120 feet away and spend some dice, never more than half your druid level: it gets back the total in hit points, plus 1 temporary hit point per die spent.
+- The pool refills completely after a long rest.`},"hearth of moonlight and shadow":{fr:`- Au début d’un repos court ou long, touche un point : il devient le centre d’une sphère magique invisible de 9 m de rayon. Un abri total l’arrête.
+- Dans la sphère, toi et tes alliés ajoutez 5 à vos tests de Sagesse (Perception) et de Dextérité (Discrétion).
+- La lumière des flammes nues à l’intérieur (torches, feu de camp…) ne se voit pas du dehors.
+- La sphère disparaît quand le repos se termine ou quand tu en sors.`,en:`- As a short or long rest begins, touch a point: it becomes the center of an invisible magic sphere, 30 feet in radius. Total cover stops it.
+- Inside the sphere, you and your allies add 5 to your Wisdom (Perception) and Dexterity (Stealth) checks.
+- Light from open flames inside (torches, a campfire and so on) cannot be seen from outside.
+- The sphere vanishes when the rest is over or when you step out of it.`},"hidden paths":{fr:`- À ton tour, une action bonus te téléporte de 18 m au plus, dans un espace inoccupé que tu vois.
+- Ou bien, par une action, tu touches une créature consentante et tu la téléportes de 9 m au plus, dans un espace inoccupé que tu vois.
+- Nombre d’utilisations : ton modificateur de Sagesse (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- On your turn, a bonus action teleports you 60 feet at most, into a free space that you see.
+- Or, with an action, you touch a willing creature and teleport it 30 feet at most, into a free space that you see.
+- Number of uses: your Wisdom modifier (at least one). They all come back after a long rest.`},"walker in dreams":{fr:`- À la fin d’un repos court, tu peux lancer rêve (tu en es forcément le messager), scrutation ou cercle de téléportation, sans emplacement de sort ni composante matérielle.
+- Ce cercle de téléportation ne mène pas à un cercle permanent : son portail s’ouvre sur le lieu de ton dernier repos long terminé sur le plan où tu es.
+- Si tu n’as jamais fait de repos long sur ce plan, le sort échoue, mais ton utilisation n’est pas perdue.
+- Une seule utilisation par repos long.`,en:`- When you complete a short rest, you can cast dream (you must be the messenger), scrying or teleportation circle, with no spell slot and no material components.
+- That teleportation circle does not lead to a permanent circle: its portal opens where you last completed a long rest on the plane you are on.
+- If you never took a long rest on this plane, the spell fails, but your use is not spent.
+- One use per long rest.`}}},spores:{page:36,feats:{"circle spells":{fr:`- Au niveau 2, tu apprends le tour de magie contact glacial.
+- Les autres sorts sont toujours préparés dès que tu atteins le niveau de druide indiqué, sans compter dans tes sorts préparés. Ce sont tous des sorts de druide pour toi.
+- Niveau 3 : cécité/surdité, doux repos.
+- Niveau 5 : animation des morts, forme gazeuse.
+- Niveau 7 : flétrissement, confusion.
+- Niveau 9 : nuage mortel, contagion.`,en:`- The chill touch cantrip is yours from 2nd level.
+- The other spells stay prepared from the listed druid level onward and take up none of your prepared spells. All of them are druid spells for you.
+- 3rd level: blindness/deafness, gentle repose.
+- 5th level: animate dead, gaseous form.
+- 7th level: blight, confusion.
+- 9th level: cloudkill, contagion.`},"halo of spores":{fr:`- Quand une créature que tu vois arrive à 3 m de toi au plus, ou y commence son tour, ta réaction lâche tes spores sur elle : 1d4 dégâts nécrotiques.
+- Un jet de sauvegarde de Constitution réussi contre le DD de tes sorts annule tout.
+- Les dégâts passent à 1d6 au niveau 6, 1d8 au niveau 10 et 1d10 au niveau 14.`,en:`- When a creature that you see comes to 10 feet from you or closer, or starts its turn there, your reaction lets loose your spores on it: 1d4 necrotic damage.
+- A successful Constitution saving throw against your spell DC cancels it all.
+- From 6th level the damage is 1d6, from 10th 1d8, from 14th 1d10.`},"symbiotic entity":{fr:`- Par une action, dépense une utilisation de Forme sauvage pour éveiller tes spores au lieu de te transformer : tu gagnes 4 PV temporaires par niveau de druide.
+- Tant que l’effet dure, tu lances deux fois le dé de dégâts de ton Halo de spores et tu additionnes les deux résultats.
+- Tes attaques d’arme au corps à corps infligent aussi 1d6 dégâts nécrotiques de plus.
+- Durée : 10 minutes. L’effet s’arrête avant si tu perds tous ces PV temporaires ou si tu réutilises Forme sauvage.`,en:`- With an action, spend one use of Wild Shape to wake your spores without transforming: you gain 4 temporary hit points per druid level.
+- While it lasts, you roll your Halo of Spores damage die twice and add both results together.
+- Your melee weapon attacks also deal 1d6 more necrotic damage.
+- Duration: 10 minutes. It ends sooner if you lose all of those temporary hit points or use Wild Shape again.`},"fungal infestation":{fr:`- Quand une bête ou un humanoïde de taille P ou M meurt à 3 m de toi au plus, ta réaction peut l’animer : il se relève aussitôt avec 1 PV et le profil du zombi (Manuel des monstres).
+- Il joue juste après toi et suit tes ordres mentaux. Sa seule action possible est Attaquer, avec une seule attaque au corps à corps.
+- Au bout d’1 heure, il s’écroule et meurt.
+- Nombre d’utilisations : ton modificateur de Sagesse (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- When a Small or Medium beast or humanoid dies no more than 10 feet from you, your reaction can animate it: it gets up at once with 1 hit point and the zombie profile (Monster Manual).
+- It acts right after you and follows your mental orders. Attack is its only possible action, with a single melee attack.
+- After 1 hour, it falls down dead.
+- Number of uses: your Wisdom modifier (at least one). They all come back after a long rest.`},"spreading spores":{fr:`- Pendant ton Entité symbiotique, une action bonus projette tes spores à 9 m au plus : elles remplissent un cube de 3 m pendant 1 minute.
+- Une créature qui entre dans le cube ou y commence son tour subit les dégâts de ton Halo de spores, une fois par tour au maximum. Un jet de sauvegarde de Constitution réussi contre le DD de tes sorts l’en protège.
+- Tant que le cube existe, tu ne peux pas utiliser la réaction de ton Halo de spores.
+- Le cube disparaît avant la fin si tu réutilises cette capacité, si tu le dissipes par une action bonus ou si ton Entité symbiotique s’arrête.`,en:`- During your Symbiotic Entity, a bonus action throws your spores 30 feet at most: for 1 minute, they fill a 10-foot cube.
+- A creature entering the cube or starting its turn inside suffers the damage of your Halo of Spores, once per turn at most. A successful Constitution saving throw against your spell DC protects it.
+- As long as the cube exists, the reaction of your Halo of Spores is unavailable.
+- Three things end the cube sooner: using this feature again, clearing it with a bonus action, or the end of your Symbiotic Entity.`},"fungal body":{fr:`- Tu ne peux plus être aveuglé, assourdi, effrayé ni empoisonné.
+- Un coup critique contre toi devient un coup normal, sauf si tu es neutralisé.`,en:`- Nothing can make you blinded, deafened, frightened or poisoned any more.
+- A critical hit against you becomes a normal hit, except while you are incapacitated.`}}},stars:{page:38,feats:{"star map":{fr:`- Tu possèdes une carte du ciel, un objet de taille TP qui te sert de focaliseur pour tes sorts de druide.
+- Tant que tu la tiens, tu connais le tour de magie assistance et tu as balisage préparé : c’est un sort de druide pour toi, en plus de tes sorts préparés.
+- Tu peux aussi lancer balisage sans emplacement de sort, autant de fois que ton bonus de maîtrise. Ces utilisations reviennent toutes après un repos long.
+- Carte perdue : une cérémonie d’1 heure, possible pendant un repos court ou long, en crée une autre et détruit l’ancienne.
+- Forme de la carte, choisie ou tirée au d6 : 1, parchemin couvert de constellations ; 2, tablette de pierre percée de petits trous ; 3, peau d’hibours tachetée, gravée de marques en relief ; 4, recueil de cartes à couverture d’ébène ; 5, cristal qui projette des étoiles quand on l’éclaire ; 6, disques de verre montrant les constellations.`,en:`- You own a map of the sky, a Tiny object that works as a focus for your druid spells.
+- As long as you hold it, you know the guidance cantrip and have guiding bolt prepared: it is a druid spell for you, on top of your prepared spells.
+- You can also cast guiding bolt with no spell slot, as many times as your proficiency bonus. These uses all come back after a long rest.
+- If the map is lost, a 1-hour ceremony, possible during a short or long rest, makes a new one and destroys the old one.
+- Shape of the map, chosen or rolled on a d6: 1, parchment covered in constellations; 2, stone tablet pierced with tiny holes; 3, speckled owlbear hide with raised markings; 4, book of maps with an ebony cover; 5, crystal that casts star patterns when lit; 6, glass disks showing the constellations.`},"starry form":{fr:`- Par une action bonus, dépense une utilisation de Forme sauvage pour prendre une forme lumineuse au lieu de celle d’une bête. Tu gardes ton profil.
+- Tu éclaires en lumière vive sur 3 m de rayon, puis en lumière faible sur 3 m de plus.
+- Durée : 10 minutes. La forme s’arrête avant si tu y mets fin (sans action), si tu es neutralisé, si tu meurs ou si tu réutilises cette capacité.
+- À chaque transformation, choisis une constellation (voir les options) : elle te donne ses avantages tant que la forme dure.`,en:`- With a bonus action, spend one use of Wild Shape to become a being of light instead of a beast. Your statistics stay the same.
+- You give off bright light 10 feet around you, then dim light 10 feet further.
+- Duration: 10 minutes. The form stops sooner when you decide so (no action), if you use this feature again, become incapacitated or die.
+- With each transformation, choose a constellation (see the options): you have its benefits as long as the form lasts.`,options:[{nfr:"Archer",nen:"Archer",niveau:2,fr:`- Quand tu prends cette forme, puis par une action bonus à chacun de tes tours suivants, tu peux tirer une flèche de lumière : attaque de sort à distance contre une créature à 18 m de toi au plus.
+- Si elle touche : 1d8 + ton modificateur de Sagesse dégâts radiants.`,en:`- When you take this form, then with a bonus action on each of your later turns, you can shoot an arrow of light: a ranged spell attack against a creature no more than 60 feet away.
+- If it hits: 1d8 + your Wisdom modifier radiant damage.`},{nfr:"Calice",nen:"Chalice",niveau:2,fr:"- Quand tu lances, avec un emplacement de sort, un sort qui rend des PV à une créature, cela rend aussi des PV à toi ou à une autre créature à 9 m de toi au plus : 1d8 + ton modificateur de Sagesse.",en:"- When you spend a spell slot on a spell that heals a creature, this also gives hit points back to you or to another creature no more than 30 feet away: 1d8 + your Wisdom modifier."},{nfr:"Dragon",nen:"Dragon",niveau:2,fr:"- Pour tes tests d’Intelligence et de Sagesse, et pour tes sauvegardes de Constitution destinées à garder ta concentration sur un sort, tu peux compter comme un 10 tout résultat de 9 ou moins sur le d20.",en:"- For your Intelligence and Wisdom checks, and for the Constitution saves that keep your concentration on a spell, any d20 result of 9 or less can count as a 10."}]},"cosmic omen":{fr:`- À la fin d’un repos long, tu peux interroger ta Carte stellaire : lance un dé. Le résultat, pair ou impair, fixe la réaction dont tu disposes jusqu’à la fin de ton prochain repos long.
+- Elle s’utilise quand une créature que tu vois à 9 m de toi au plus s’apprête à faire un jet d’attaque, un jet de sauvegarde ou un test de caractéristique.
+- Pair, Bonheur : lance 1d6 et ajoute-le à son total.
+- Impair, Malheur : lance 1d6 et retire-le de son total.
+- Nombre d’utilisations : ton bonus de maîtrise. Elles reviennent toutes après un repos long.`,en:`- After a long rest, you can question your Star Map: roll a die. The result, even or odd, sets the reaction you have until your next long rest is over.
+- It is used when a creature that you see no more than 30 feet away is on the point of making an ability check, an attack roll or a saving throw.
+- Even, Weal: roll 1d6 and add it to the creature’s total.
+- Odd, Woe: roll 1d6 and take it away from the creature’s total.
+- Number of uses: your proficiency bonus. They all come back after a long rest.`},"twinkling constellations":{fr:`- Les constellations de ta Forme étoilée se renforcent. Archer et Calice : 2d8 au lieu de 1d8.
+- Dragon : tu as aussi une vitesse de vol de 6 m et tu peux faire du surplace.
+- Au début de chacun de tes tours sous cette forme, tu peux changer de constellation.`,en:`- The constellations of your Starry Form grow stronger. Archer and Chalice: 2d8 instead of 1d8.
+- Dragon: you can also fly at a speed of 20 feet and hover.
+- As each of your turns begins in this form, you can switch to another constellation.`},"full of stars":{fr:"- Sous ta Forme étoilée, ton corps devient en partie immatériel : tu résistes aux dégâts contondants, perforants et tranchants.",en:"- In your Starry Form, your body turns partly immaterial: you resist bludgeoning, piercing and slashing damage."}}},wildfire:{page:39,feats:{"circle spells":{fr:`- Dès que tu atteins le niveau de druide indiqué, ces sorts sont toujours préparés et ne comptent pas dans le nombre de sorts que tu prépares. Ce sont des sorts de druide pour toi, même s’ils ne sont pas dans la liste de la classe.
+- Niveau 2 : Mains brûlantes, Soin des blessures.
+- Niveau 3 : Rayon ardent, Sphère de feu.
+- Niveau 5 : Croissance végétale, Revigorer.
+- Niveau 7 : Aura de vie, Bouclier de feu.
+- Niveau 9 : Colonne de flamme, Soin des blessures de groupe.`,en:`- Once you reach the druid level shown, these spells are always prepared and are left out of the number of spells you prepare. They’re druid spells for you, even if the class list lacks them.
+- 2nd level: Burning Hands, Cure Wounds.
+- 3rd level: Flaming Sphere, Scorching Ray.
+- 5th level: Plant Growth, Revivify.
+- 7th level: Aura of Life, Fire Shield.
+- 9th level: Flame Strike, Mass Cure Wounds.`},"summon wildfire spirit":{fr:`- Par une action, dépense une utilisation de Forme sauvage pour invoquer ton esprit du feu sauvage au lieu de te transformer. Il apparaît dans un espace libre que tu vois à 9 m ou moins ; son apparence est à ton choix.
+- À son arrivée, chaque créature à 3 m de lui ou moins, sauf toi, fait un jet de sauvegarde de Dextérité (DD de tes sorts) ou subit 2d6 dégâts de feu.
+- Amical envers toi et tes compagnons, il t’obéit. Il reste 1 heure, ou jusqu’à ce qu’il tombe à 0 PV, que tu l’invoques à nouveau ou que tu meures.
+- En combat, il a ton initiative et joue juste après toi. Sa seule action est Esquiver, sauf si tu dépenses une action bonus pour lui en ordonner une autre (de son profil ou non). Si tu es neutralisé, il choisit librement son action.
+- Esprit du feu sauvage : élémentaire de taille Petite ; CA 13 (armure naturelle) ; PV 5 + 5 × ton niveau de druide ; vitesse 9 m, vol 9 m (stationnaire) ; son bonus de maîtrise est le tien.
+- For 10 (+0), Dex 14 (+2), Con 14 (+2), Int 13 (+1), Sag 15 (+2), Cha 11 (+0).
+- Immunisé aux dégâts de feu et aux états à terre, agrippé, charmé, entravé et effrayé. Vision dans le noir 18 m, Perception passive 12. Il comprend les langues que tu parles.
+- Graine de flamme (action) : attaque d’arme à distance avec ton modificateur d’attaque de sort, portée 18 m, une cible que tu vois ; 1d6 + ton bonus de maîtrise dégâts de feu.
+- Téléportation ardente (action) : l’esprit et les créatures consentantes de ton choix à 1,50 m de lui ou moins se téléportent de 4,50 m au plus, dans des espaces libres que tu vois. Ensuite, chaque créature à 1,50 m ou moins de l’endroit que l’esprit a quitté fait un jet de sauvegarde de Dextérité (DD de tes sorts) ou subit 1d6 + ton bonus de maîtrise dégâts de feu.`,en:`- As an action, spend a Wild Shape use to call your wildfire spirit instead of transforming. It shows up in an empty space you can see up to 30 feet away; its looks are your choice.
+- When it arrives, each creature 10 feet from it or closer, except you, makes a Dexterity saving throw (your spell save DC) or takes 2d6 fire damage.
+- On your side and that of your companions, it does as you say. It stays for 1 hour, or until it drops to 0 hit points, you summon it anew or you die.
+- In combat, it has your initiative and acts right after you. Dodge is its only action, unless you spend a bonus action ordering a different one (from its stat block or not). If you’re incapacitated, it freely picks its action.
+- Wildfire Spirit: Small elemental; AC 13 (natural armor); 5 + 5 × your druid level hit points; speed 30 feet, fly 30 feet (hover); its proficiency bonus is yours.
+- STR 10 (+0), DEX 14 (+2), CON 14 (+2), INT 13 (+1), WIS 15 (+2), CHA 11 (+0).
+- Immune to fire damage and to the charmed, frightened, grappled, prone and restrained conditions. Darkvision 60 feet, passive Perception 12. It understands any language you speak.
+- Flame Seed (action): ranged weapon attack using your spell attack modifier, range 60 feet, one target you can see; 1d6 + your proficiency bonus fire damage.
+- Fiery Teleportation (action): the spirit and the willing creatures you choose no more than 5 feet from it teleport 15 feet at most, into empty spaces in your sight. Next, each creature 5 feet or less from the spot the spirit left makes a Dexterity saving throw (your spell save DC) or takes 1d6 + your proficiency bonus fire damage.`},"enhanced bond":{fr:`- Tant que ton esprit du feu sauvage est invoqué, chaque sort que tu lances et qui inflige des dégâts de feu ou rend des PV te fait lancer 1d8 : ajoute-le à un seul jet de dégâts ou de soins de ce sort.
+- De plus, un sort dont la portée n’est pas « personnelle » peut partir de ton esprit plutôt que de toi.`,en:`- While your wildfire spirit is summoned, each healing spell or fire-damage spell you cast has you roll 1d8: add it to a single damage or healing roll of that spell.
+- Also, a spell whose range isn’t “self” can start from your spirit instead of you.`},"cauterizing flames":{fr:`- Quand une créature de taille Petite ou plus meurt à 9 m ou moins de toi ou de ton esprit du feu sauvage, une flamme spectrale inoffensive brûle dans son espace pendant 1 minute.
+- Si une créature que tu vois entre dans cet espace, tu peux utiliser ta réaction pour éteindre la flamme et, au choix, la soigner ou lui infliger des dégâts de feu : 2d10 + ton modificateur de Sagesse.
+- Utilisations de cette réaction : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- When a creature of Small size or larger dies 30 feet or less from you or your wildfire spirit, a harmless ghostly flame burns in its space for 1 minute.
+- Reaction, if a creature you can see steps into that space: you put out the flame and, as you prefer, heal it or deal fire damage to it: 2d10 + your Wisdom modifier.
+- Uses of this reaction: your proficiency bonus, all restored by a long rest.`},"blazing revival":{fr:`- Quand tu tombes à 0 PV et inconscient alors que ton esprit du feu sauvage est à 36 m de toi ou moins, tu peux le faire tomber à 0 PV : tu récupères alors la moitié de tes PV et te relèves aussitôt.
+- Une utilisation par repos long.`,en:`- When you drop to 0 hit points and fall unconscious while your wildfire spirit is no more than 120 feet away, you can make it drop to 0 hit points: you then get back half your hit points and stand up at once.
+- One use per long rest.`}}}}},s={plus:{metamagic:[{fr:`- 2 points de sorcellerie : quand le jet d’attaque d’un de tes sorts rate, tu relances le d20 et tu gardes obligatoirement le nouveau résultat.
+- Tu peux t’en servir même si une autre option de métamagie a déjà servi pour ce sort.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- 2 sorcery points: after a miss with a spell’s attack roll, roll the d20 again and keep the new result, whatever it is.
+- It can be combined with another Metamagic option already applied to that spell.
+- Optional: take it only in agreement with your DM.`,nfr:"Sort chercheur",nen:"Seeking Spell",niveau:3},{fr:`- 1 point de sorcellerie : quand tu lances un sort qui inflige un type de dégâts de la liste ci-dessous, tu remplaces ce type par un autre de la même liste.
+- Types possibles : acide, feu, foudre, froid, poison, tonnerre.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- 1 sorcery point: if a spell you are casting deals one of the damage types below, swap that type for another one below.
+- Possible types: acid, cold, fire, lightning, poison, thunder.
+- Optional: take it only in agreement with your DM.`,nfr:"Sort transmuté",nen:"Transmuted Spell",niveau:3}]},optional:{src:"Tasha",page:65,feats:{"additional sorcerer spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts de l’ensorceleur, rangés par niveau de sort (et non par niveau de personnage).
+- Tours de magie : Lame retentissante, Lame aux flammes vertes, Ferrage foudroyant, Piqûre mentale, Éruption de lames.
+- Niveau 1 : Graisse, Mixture caustique de Tasha.
+- Niveau 2 : Lame de feu, Sphère de feu, Arme magique, Fouet mental de Tasha.
+- Niveau 3 : Forteresse d’intellect, Caresse du vampire.
+- Niveau 4 : Bouclier de feu.
+- Niveau 5 : Main de Bigby.
+- Niveau 6 : Pétrification, Sphère glacée d’Otiluke, Costume d’Outremonde de Tasha.
+- Niveau 7 : Songe du voile bleu.
+- Niveau 8 : Demi-plan.
+- Niveau 9 : Lame du désastre.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The sorcerer list also includes these spells, sorted by spell level (not character level).
+- Cantrips: Booming Blade, Green-Flame Blade, Lightning Lure, Mind Sliver, Sword Burst.
+- Level 1: Grease, Tasha’s Caustic Brew.
+- Level 2: Flame Blade, Flaming Sphere, Magic Weapon, Tasha’s Mind Whip.
+- Level 3: Intellect Fortress, Vampiric Touch.
+- Level 4: Fire Shield.
+- Level 5: Bigby’s Hand.
+- Level 6: Flesh to Stone, Otiluke’s Freezing Sphere, Tasha’s Otherworldly Guise.
+- Level 7: Dream of the Blue Veil.
+- Level 8: Demiplane.
+- Level 9: Blade of Disaster.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts d’ensorceleur supplémentaires",nen:"Additional Sorcerer Spells",niveau:1},"sorcerous versatility":{fr:`- À chaque niveau d’ensorceleur qui te donne Amélioration de caractéristiques, tu peux faire un des deux échanges suivants.
+- Métamagie : une option choisie pour cette capacité est remplacée par une autre à laquelle tu as accès.
+- Tour de magie : un tour de magie appris grâce à la capacité Sorts d’ensorceleur est remplacé par un autre de la liste de l’ensorceleur.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every sorcerer level that gives you Ability Score Improvement also lets you make one of these two swaps.
+- Metamagic: an option picked for that feature is exchanged for another one you have access to.
+- Cantrip: one you know through the sorcerer Spellcasting feature is exchanged for a different one on the sorcerer list.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence d’ensorceleur",nen:"Sorcerous Versatility",niveau:4},"magical guidance":{fr:`- 1 point de sorcellerie : après un test de caractéristique raté, tu relances le d20.
+- Le nouveau résultat remplace l’ancien, quel qu’il soit ; il peut donc changer l’échec en réussite.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- 1 sorcery point: after failing an ability check, roll the d20 again.
+- The new result replaces the old one, whatever it is, so the failure may become a success.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Guidance magique",nen:"Magical Guidance",niveau:5}}},subclass:{aberrant:{page:66,feats:{"psionic spells":{fr:`- Tu apprends les sorts suivants aux niveaux d’ensorceleur indiqués. Ce sont pour toi des sorts d’ensorceleur, en plus de ton nombre normal de sorts connus.
+- Niveau 1 : Tentacules d’Hadar, Murmures dissonants, Piqûre mentale.
+- Niveau 3 : Apaisement des émotions, Détection des pensées.
+- Niveau 5 : Appétit d’Hadar, Envoi de message.
+- Niveau 7 : Tentacules noirs d’Evard, Convocation d’aberration.
+- Niveau 9 : Lien télépathique de Rary, Télékinésie.
+- Chaque fois que tu montes d’un niveau d’ensorceleur, tu peux échanger un de ces sorts contre un autre du même niveau : divination ou enchantement, pris dans la liste d’ensorceleur, d’occultiste ou de magicien.`,en:`- You learn the following spells at the sorcerer levels given. They are sorcerer spells for you, on top of your normal number of spells known.
+- 1st level: Arms of Hadar, Dissonant Whispers, Mind Sliver.
+- 3rd level: Calm Emotions, Detect Thoughts.
+- 5th level: Hunger of Hadar, Sending.
+- 7th level: Evard’s Black Tentacles, Summon Aberration.
+- 9th level: Rary’s Telepathic Bond, Telekinesis.
+- Each time you go up a sorcerer level, you can trade one of these spells for a different one of equal level: divination or enchantment, taken from the sorcerer, warlock or wizard list.`},"telepathic speech":{fr:`- Par une action bonus, tu ouvres un lien télépathique avec une créature que tu vois à 9 m ou moins.
+- Vous conversez en pensée tant que vous n’êtes pas trop loin l’un de l’autre : 1,5 km au plus par point de ton modificateur de Charisme (minimum 1,5 km).
+- Pour vous comprendre, chacun doit employer mentalement une langue que l’autre connaît.
+- Le lien dure un nombre de minutes égal à ton niveau d’ensorceleur. Il se rompt avant si tu es neutralisé, si tu meurs ou si tu te lies à une autre créature.`,en:`- With a bonus action, you open a telepathic link to a creature you see no more than 30 feet away.
+- The two of you converse in thought as long as you are not too far apart: at most 1 mile per point of your Charisma modifier (minimum 1 mile).
+- For the exchange to make sense, each of you has to use, in thought, a language known to the other.
+- The link lasts as many minutes as your sorcerer level. It breaks sooner if you become incapacitated, if you die or if you link with another creature.`},"psionic sorcery":{fr:`- Un sort de niveau 1 ou plus appris par tes Sorts psioniques peut se lancer avec des points de sorcellerie au lieu d’un emplacement : autant de points que le niveau du sort.
+- Payé en points, il ne demande aucune composante verbale ni somatique, et aucune composante matérielle, sauf celles que le sort consomme.`,en:`- A spell of 1st level or higher learned through Psionic Spells can be paid for with sorcery points instead of a slot: as many points as the level of the spell.
+- Paid for with points, it asks for no words or gestures (verbal and somatic components), and for no material components except those the spell consumes.`},"psychic defenses":{fr:`- Tu as la résistance aux dégâts psychiques.
+- Tu as l’avantage aux jets de sauvegarde pour ne pas être effrayé ou charmé.`,en:`- Psychic damage is halved for you: you have resistance to it.
+- You roll with advantage when a saving throw would keep you from being frightened or charmed.`},"revelation in flesh":{fr:`- Par une action bonus, dépense 1 point de sorcellerie ou plus : la magie change ton corps pendant 10 minutes. Chaque point donne un effet au choix parmi les quatre suivants, jusqu’à la fin de la transformation.
+- Vue : tu vois les créatures invisibles à 18 m ou moins, sauf derrière un abri total. Tes yeux noircissent ou se changent en tentacules sensoriels.
+- Vol : vitesse de vol égale à ta vitesse au sol, avec vol stationnaire. Ta peau luit ou se couvre de mucus.
+- Nage : vitesse de nage égale au double de ta vitesse au sol, et tu respires sous l’eau. Des branchies, des doigts palmés ou des cils apparaissent.
+- Souplesse : ton corps et ton équipement deviennent mous et gluants. Un passage large de 2,5 cm te suffit, sans avoir à te faufiler, et 1,50 m de déplacement te libère d’une entrave non magique ou d’une créature qui t’agrippe.`,en:`- With a bonus action, spend 1 sorcery point or more: magic changes your body for 10 minutes. Each point buys one effect of your choice among the next four, until the transformation is over.
+- Sight: you see invisible creatures no more than 60 feet away, except behind total cover. Your eyes darken or turn into sensory tentacles.
+- Flight: a flying speed that matches your walking speed, with hovering. Your skin glows or is coated in mucus.
+- Swimming: a swimming speed that is double your walking speed, and water no longer stops you from breathing. Gills, webbed fingers or cilia appear.
+- Suppleness: your body and your gear become soft and slick. A gap 1 inch wide is enough for you, with no squeezing, and 5 feet of movement frees you from a nonmagical restraint or from a creature grappling you.`},"warping implosion":{fr:`- Par une action, tu te téléportes dans un espace inoccupé que tu vois, à 36 m ou moins.
+- Juste après, les créatures à 9 m ou moins de ton point de départ font chacune un jet de sauvegarde de Force.
+- Échec : 3d10 dégâts de force, et la créature est tirée en ligne droite vers l’espace que tu as quitté, jusqu’à la place inoccupée la plus proche de lui.
+- Réussite : moitié des dégâts, et la créature ne bouge pas.
+- Une fois par repos long, sauf si tu paies 5 points de sorcellerie pour recommencer.
+- À noter : le livre ne donne pas le DD ; on prend d’habitude celui de tes sorts d’ensorceleur.`,en:`- With an action, you teleport into an unoccupied space in your sight, no more than 120 feet away.
+- Right after that, all creatures 30 feet or less from your starting point make a Strength saving throw.
+- Failure: 3d10 force damage, and the creature is dragged in a straight line to the spot you departed from, stopping in the nearest unoccupied space to it.
+- Success: half the damage, and the creature does not move.
+- Once per long rest, unless you pay 5 sorcery points to do it again.
+- Note: the book gives no DC; the usual choice is your sorcerer spell save DC.`}}},"ame-divine":{page:28,feats:{"divine magic":{fr:`- Quand tu apprends ou remplaces un tour de magie ou un sort d’ensorceleur, tu peux aussi puiser dans la liste du clerc. Les limites habituelles s’appliquent, et le sort devient pour toi un sort d’ensorceleur.
+- Choisis une affinité ; elle t’apprend un sort en plus, hors de ton nombre de sorts connus : bien, Soin des blessures ; mal, Blessure ; loi, Bénédiction ; chaos, Fléau ; neutralité, Protection contre le mal et le bien.
+- Si tu remplaces un jour ce sort offert, le nouveau doit venir de la liste du clerc.`,en:`- When you learn or replace a sorcerer cantrip or spell, you can also draw from the cleric list. The usual limits apply, and the spell becomes a sorcerer spell for you.
+- Pick an affinity; it teaches you one more spell, outside your number of spells known: good, Cure Wounds; evil, Inflict Wounds; law, Bless; chaos, Bane; neutrality, Protection from Evil and Good.
+- If you replace that granted spell one day, the new one must come from the cleric list.`},"favored by the gods":{fr:`- Après un jet d’attaque ou une sauvegarde ratés, tu peux ajouter 2d4 au total, ce qui peut suffire à réussir.
+- Une fois par repos court ou long.`,en:`- After a failed attack roll or save, you can add 2d4 to the total, which may be enough to succeed.
+- Once per short or long rest.`},"empowered healing":{fr:`- Quand toi ou un allié à 1,50 m de toi au plus lancez les dés de soin d’un sort, dépense 1 point de sorcellerie pour en relancer autant que tu veux, une seule fois.
+- Une fois par tour, et jamais si tu es neutralisé.`,en:`- When you or an ally 5 feet from you at most rolls a spell’s healing dice, spend 1 sorcery point to reroll as many as you want, a single time.
+- Once per turn, and never if you are incapacitated.`},"otherworldly wings":{fr:`- Action bonus : des ailes spectrales te donnent une vitesse de vol de 9 m.
+- Elles restent jusqu’à ce que tu les renvoies (action bonus), que tu sois neutralisé ou que tu meures.
+- Apparence selon ton affinité : aigle (bien, loi), chauve-souris (mal, chaos), libellule (neutralité).`,en:`- Bonus action: spectral wings give you a flying speed of 30 feet.
+- They stay until you dismiss them (bonus action), are incapacitated or die.
+- Look depending on your affinity: eagle (good, law), bat (evil, chaos), dragonfly (neutrality).`},"unearthly recovery":{fr:`- Action bonus, s’il te reste moins de la moitié de tes PV : tu regagnes la moitié de ton maximum de PV.
+- Une fois par repos long.`,en:`- Bonus action, if you have less than half your HP left: you regain half your HP maximum.
+- Once per long rest.`}}},clockwork:{page:68,feats:{"clockwork magic":{fr:`- Tu apprends les sorts suivants aux niveaux d’ensorceleur indiqués. Ce sont pour toi des sorts d’ensorceleur, en plus de ton nombre normal de sorts connus.
+- Niveau 1 : Alarme, Protection contre le mal et le bien.
+- Niveau 3 : Aide, Restauration inférieure.
+- Niveau 5 : Dissipation de la magie, Protection contre l’énergie.
+- Niveau 7 : Liberté de mouvement, Convocation d’artificiel.
+- Niveau 9 : Restauration supérieure, Mur de force.
+- Chaque fois que tu montes d’un niveau d’ensorceleur, tu peux échanger un de ces sorts contre un autre du même niveau : abjuration ou transmutation, pris dans la liste d’ensorceleur, d’occultiste ou de magicien.
+- Quand tu lances un sort d’ensorceleur, ton lien avec l’ordre se remarque. Choisis un signe ou lance un d6 :
+- 1 : des rouages fantômes flottent dans ton dos.
+- 2 : des aiguilles d’horloge tournent dans tes yeux.
+- 3 : ta peau prend un éclat de laiton.
+- 4 : des formules et des formes géométriques flottent sur ton corps.
+- 5 : ton focaliseur devient pour un moment un mécanisme de taille Très petite.
+- 6 : toi et les cibles de ta magie entendez un tic-tac d’engrenages ou une sonnerie d’horloge.`,en:`- You learn the following spells at the sorcerer levels given. They are sorcerer spells for you, on top of your normal number of spells known.
+- 1st level: Alarm, Protection from Evil and Good.
+- 3rd level: Aid, Lesser Restoration.
+- 5th level: Dispel Magic, Protection from Energy.
+- 7th level: Freedom of Movement, Summon Construct.
+- 9th level: Greater Restoration, Wall of Force.
+- Each time you go up a sorcerer level, you can trade one of these spells for a different one of equal level: abjuration or transmutation, taken from the sorcerer, warlock or wizard list.
+- When you cast a sorcerer spell, your link with order can be noticed. Pick a sign or roll a d6:
+- 1: ghostly gears float at your back.
+- 2: clock hands turn inside your eyes.
+- 3: your skin takes on a brass shine.
+- 4: formulas and geometric shapes drift over your body.
+- 5: your focus becomes a Tiny clockwork device for a moment.
+- 6: you and the targets of your magic hear gears ticking or a clock chiming.`},"restore balance":{fr:`- Réaction : quand une créature que tu vois à 18 m ou moins va lancer un d20 avec avantage ou désavantage, tu rends ce jet normal : ni l’avantage ni le désavantage ne s’y appliquent.
+- Autant d’utilisations que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- Reaction: when a creature you see no more than 60 feet away is going to roll a d20 with either advantage or disadvantage, you make that roll normal: neither one applies to it.
+- You have as many uses as your proficiency bonus; all of them come back at the end of a long rest.`},"bastion of law":{fr:`- Par une action, dépense de 1 à 5 points de sorcellerie : une protection magique entoure une créature que tu vois à 9 m ou moins, ou toi-même.
+- Elle contient autant de d8 que de points dépensés. Quand la créature protégée subit des dégâts, elle peut dépenser autant de ces dés qu’elle veut, les lancer et soustraire leur total des dégâts.
+- La protection tient jusqu’à la fin de ton prochain repos long, ou jusqu’à ce que tu utilises de nouveau cette capacité.`,en:`- With an action, spend from 1 to 5 sorcery points: a magical ward surrounds a creature you see no more than 30 feet away, or yourself.
+- It holds as many d8s as points spent. When the protected creature takes damage, it may spend as many of these dice as it likes, roll them and subtract their total from the damage.
+- The ward stays until your next long rest is over, or until you use this power again.`},"trance of order":{fr:`- Par une action bonus, tu entres en transe pendant 1 minute.
+- Pendant ce temps, l’avantage ne profite à aucun jet d’attaque contre toi.
+- À tes jets d’attaque, tests de caractéristique et jets de sauvegarde, tu peux compter comme un 10 tout résultat de 9 ou moins au d20.
+- Une fois par repos long, sauf si tu paies 5 points de sorcellerie pour recommencer.`,en:`- With a bonus action, you go into a trance for 1 minute.
+- During that time, no attack roll against you gains anything from advantage.
+- On your attack rolls, ability checks and saving throws, you can count any d20 result of 9 or less as a 10.
+- Once per long rest, unless you pay 5 sorcery points to do it again.`},"clockwork cavalcade":{fr:`- Par une action, tu appelles des esprits de l’ordre dans un cube de 9 m d’arête qui part de toi. Ils ont l’allure de modrons ou d’autres créatures artificielles de ton choix, sont intangibles et invulnérables, et repartent après avoir agi.
+- Soins : ils rendent jusqu’à 100 PV, que tu répartis à ta guise entre les créatures de ton choix dans le cube.
+- Réparation : les objets abîmés qui se trouvent entièrement dans le cube sont aussitôt remis en état.
+- Dissipation : tout sort de niveau 6 ou moins prend fin sur les créatures et les objets de ton choix dans le cube.
+- Une fois par repos long, sauf si tu paies 7 points de sorcellerie pour recommencer.`,en:`- With an action, you call spirits of order into a cube that starts from you, 30 feet on each side. They resemble modrons or other constructs you choose, are intangible and invulnerable, and leave once they have acted.
+- Healing: they give back up to 100 hit points, which you share out as you like between creatures you pick in the cube.
+- Repair: damaged objects that are completely inside the cube are fixed at once.
+- Dispelling: any spell of 6th level or lower stops affecting the creatures and objects you pick in the cube.
+- Once per long rest, unless you pay 7 sorcery points to do it again.`}}},lunar:{feats:{"lunar embodiment":{fr:`- À la fin de chaque repos long, choisis la phase de la lune que tu incarnes : pleine lune, nouvelle lune ou croissant de lune. Une fois par repos long, tu peux lancer sans emplacement le sort de niveau 1 de la phase en cours.
+- Tu apprends aussi les sorts des trois phases aux niveaux d’ensorceleur ci-dessous. Ce sont des sorts d’ensorceleur, hors de ton quota de sorts connus. Ordre : pleine lune, nouvelle lune, croissant de lune.
+- Niveau 1 : bouclier, rayon empoisonné, couleurs dansantes.
+- Niveau 3 : restauration inférieure, cécité/surdité, modifier son apparence.
+- Niveau 5 : dissipation de la magie, caresse du vampire, monture fantôme.
+- Niveau 7 : protection contre la mort, confusion, terrain hallucinatoire.
+- Niveau 9 : lien télépathique de Rary, immobiliser un monstre, tromperie.`,en:`- At the end of each long rest, choose the moon phase you embody: full, new or crescent. Once per long rest, you can cast the current phase’s 1st-level spell without a slot.
+- You also learn the spells of all three phases at the sorcerer levels below. They are sorcerer spells outside your spells known. Order: full moon, new moon, crescent moon.
+- 1st level: shield, ray of sickness, color spray.
+- 3rd level: lesser restoration, blindness/deafness, alter self.
+- 5th level: dispel magic, vampiric touch, phantom steed.
+- 7th level: death ward, confusion, hallucinatory terrain.
+- 9th level: Rary’s telepathic bond, hold monster, mislead.`},"moon fire":{fr:`- Tu apprends le tour de magie flamme sacrée, en plus de tes tours de magie d’ensorceleur connus.
+- Quand tu le lances, tu peux viser deux créatures au lieu d’une, si elles sont à portée et à 1,50 m ou moins l’une de l’autre.`,en:`- You learn the sacred flame cantrip on top of your known sorcerer cantrips.
+- When you cast it, you can aim at two creatures instead of one, if they are in range and no more than 5 feet apart.`},"lunar boons":{fr:`- Quand tu appliques une Métamagie à un sort d’une école liée à ta phase en cours, elle coûte 1 point de sorcellerie de moins (minimum 0).
+- Pleine lune : abjuration et divination. Nouvelle lune : enchantement et nécromancie. Croissant de lune : illusion et transmutation.
+- Autant de fois que ton bonus de maîtrise par repos long.`,en:`- When you apply Metamagic to a spell from a school tied to your current phase, it costs 1 sorcery point less (minimum 0).
+- Full moon: abjuration and divination. New moon: enchantment and necromancy. Crescent moon: illusion and transmutation.
+- Usable as many times as your proficiency bonus per long rest.`},"waxing and waning":{fr:`- Par une action bonus et 1 point de sorcellerie, tu passes à une autre phase de la lune.
+- Tu peux désormais lancer une fois sans emplacement le sort de niveau 1 de chacune des trois phases (bouclier, rayon empoisonné, couleurs dansantes), à condition d’être dans la phase correspondante. Chacun de ces trois sorts gratuits revient après un repos long.`,en:`- A bonus action and 1 sorcery point move you to another moon phase.
+- You can now cast each of the three phases’ 1st-level spells (shield, ray of sickness, color spray) once without a slot, provided you are in the matching phase. Each of these three free castings comes back after a long rest.`},"lunar empowerment":{fr:`- Ta phase en cours te donne un avantage permanent.
+- Pleine lune : par une action bonus, tu émets une lumière vive sur 3 m et une lumière faible sur 3 m de plus, ou tu l’éteins. Dans la lumière vive, toi et les créatures de ton choix avez l’avantage aux tests d’Intelligence (Investigation) et de Sagesse (Perception).
+- Nouvelle lune : avantage aux tests de Dextérité (Discrétion). Tant que tu es entièrement dans l’obscurité, les jets d’attaque contre toi ont un désavantage.
+- Croissant de lune : résistance aux dégâts nécrotiques et radiants.`,en:`- Your current phase gives you a lasting benefit.
+- Full moon: as a bonus action, you give off bright light out to 10 feet and dim light 10 feet further, or put it out. In the bright light, you and creatures you choose have advantage on Intelligence (Investigation) and Wisdom (Perception) checks.
+- New moon: advantage on Dexterity (Stealth) checks. While you stand entirely in darkness, attack rolls against you have disadvantage.
+- Crescent moon: resistance to necrotic and radiant damage.`},"lunar phenomenon":{fr:`- Par une action bonus, déclenche le pouvoir de ta phase en cours. Si tu changes de phase avec Lune croissante et décroissante, tu peux déclencher celui de la nouvelle phase dans la même action bonus.
+- Pleine lune : les créatures de ton choix à 9 m ou moins font un jet de sauvegarde de Constitution contre le DD de tes sorts, ou sont aveuglées jusqu’à la fin de leur prochain tour. Une créature de ton choix dans cette zone récupère 3d8 PV.
+- Nouvelle lune : les créatures de ton choix à 9 m ou moins font un jet de sauvegarde de Dextérité contre le DD de tes sorts ; en cas d’échec, 3d10 dégâts nécrotiques et vitesse réduite à 0 jusqu’à la fin de leur prochain tour. Tu deviens invisible jusqu’à la fin de ton prochain tour, ou jusqu’à ce que tu fasses un jet d’attaque ou lances un sort.
+- Croissant de lune : tu te téléportes à 18 m au plus, dans un espace inoccupé que tu vois. Tu peux emmener une créature consentante que tu vois à 1,50 m ou moins ; elle arrive à 1,50 m ou moins de toi. Vous résistez tous deux à tous les dégâts jusqu’au début de ton prochain tour.
+- Chacun des trois pouvoirs s’utilise une fois par repos long ; 5 points de sorcellerie permettent de s’en resservir.`,en:`- As a bonus action, unleash the power of your current phase. If you change phase with Waxing and Waning, you can unleash the new phase’s power within the same bonus action.
+- Full moon: creatures you choose up to 30 feet away roll a Constitution save against your spell save DC or are blinded up to the end of their next turn. One creature you choose in that area regains 3d8 hit points.
+- New moon: creatures you choose up to 30 feet away roll a Dexterity save against your spell save DC; on a failure, 3d10 necrotic damage and speed 0 up to the end of their next turn. You become invisible up to the end of your next turn, or until you make an attack roll or cast a spell.
+- Crescent moon: you teleport up to 60 feet into an empty space you see. You can take along one willing creature you see no more than 5 feet away; it lands 5 feet or less from you. You both resist all damage up to the start of your next turn.
+- Each of the three powers works once per long rest; 5 sorcery points let you use it again.`}}},"magie-ombres":{page:28,feats:{"eyes of the dark":{fr:`- Tu as la vision dans le noir à 36 m.
+- Au niveau 3, tu apprends le sort Ténèbres, en plus de ton nombre normal de sorts connus.
+- Tu peux alors le lancer avec un emplacement de sort ou pour 2 points de sorcellerie. Dans ce second cas, ta vue perce l’obscurité qu’il crée.`,en:`- You have darkvision out to 120 feet.
+- At 3rd level, you learn the Darkness spell, on top of your normal number of spells known.
+- You can then cast it with a spell slot or for 2 sorcery points. In the latter case, your sight pierces the darkness it creates.`},"strength of the grave":{fr:`- Quand des dégâts te font tomber à 0 PV, tu peux tenter un jet de sauvegarde de Charisme de DD 5 + les dégâts subis. Réussite : tu gardes 1 PV.
+- Impossible si ces dégâts sont radiants ou viennent d’un coup critique.
+- Après une réussite, tu dois finir un repos long pour réutiliser cette capacité.`,en:`- When damage drops you to 0 hit points, you can attempt a Charisma saving throw with a DC of 5 + the damage taken. Success: you keep 1 hit point.
+- Not possible if that damage is radiant or comes from a critical hit.
+- After a success, you need to finish a long rest before using this power again.`},"hound of ill omen":{fr:`- Par une action bonus et 3 points de sorcellerie, tu lâches un chien de mauvais augure sur une cible que tu vois à 36 m ou moins. Il surgit dans un espace inoccupé de ton choix, à 9 m ou moins d’elle.
+- Il a le profil du loup sanguinaire, avec trois changements : taille Moyenne, type créature monstrueuse, et PV temporaires égaux à la moitié de ton niveau d’ensorceleur.
+- Il traverse créatures et objets comme un terrain difficile, mais finir son tour dans un objet lui coûte 5 dégâts de force.
+- Il lance sa propre initiative. Au début de son tour, il sait toujours où est sa cible, qui ne peut pas rester cachée de lui.
+- À son tour, il avance seulement vers elle, par le chemin le plus direct, et son action ne sert qu’à l’attaquer. Ses attaques d’opportunité ne visent qu’elle.
+- Tant qu’il est à 1,50 m ou moins d’elle, la cible a un désavantage aux jets de sauvegarde contre tes sorts.
+- Il disparaît au bout de 5 minutes, ou dès que lui ou sa cible tombe à 0 PV.`,en:`- With a bonus action and 3 sorcery points, you set a hound of ill omen on a target you see no more than 120 feet away. It springs up in an unoccupied space of your choice, 30 feet or less from the target.
+- It has the statistics of a dire wolf, with three changes: Medium size, monstrosity type, and temporary hit points equal to half your sorcerer level.
+- It passes through creatures and objects as difficult terrain, but takes 5 force damage if its turn ends inside an object.
+- It rolls its own initiative. When its turn begins, it always knows where its target is, and the target cannot stay hidden from it.
+- On its turn, it moves only toward the target, by the most direct path, and its action serves only to attack it. Its opportunity attacks can be aimed at nobody else.
+- While it is 5 feet or less from the target, the target has disadvantage on saving throws against your spells.
+- It disappears after 5 minutes, or as soon as either it or its target drops to 0 hit points.`},"shadow walk":{fr:`- Dans une lumière faible ou les ténèbres, tu peux te téléporter de 36 m au plus par une action bonus.
+- L’arrivée est un espace inoccupé que tu vois, lui aussi dans une lumière faible ou les ténèbres.`,en:`- While in dim light or darkness, you can teleport up to 120 feet with a bonus action.
+- You arrive in an unoccupied space you can see, also in dim light or darkness.`},"umbral form":{fr:`- Par une action bonus et 6 points de sorcellerie, tu deviens une ombre pendant 1 minute.
+- Tu as la résistance à tous les dégâts, sauf radiants et de force.
+- Tu traverses créatures et objets comme un terrain difficile, mais tu subis 5 dégâts de force si ton tour s’achève dans un objet.
+- La forme cesse avant si tu es neutralisé, si tu meurs ou si tu la quittes par une action bonus.`,en:`- With a bonus action and 6 sorcery points, you become a shadow for 1 minute.
+- You have resistance to all damage except radiant and force.
+- You pass through creatures and objects as difficult terrain, but you take 5 force damage if your turn ends inside an object.
+- The form stops sooner if you become incapacitated, if you die or if you leave it with a bonus action.`}}},"magie-sauvage":{page:72,feats:{"wild magic surge":{fr:`- Juste après chacun de tes sorts d’ensorceleur, tours de magie exceptés, le MJ peut te demander de lancer un d20. Sur un 1, lance un d100 dans la table Excès de magie sauvage, donnée ci-dessous.
+- Un sort produit par la table échappe à ta métamagie. Il ne demande pas de concentration, même s’il en exige d’habitude, et dure alors toute sa durée normale.
+- 01-02 : relance dans cette table au début de chacun de tes tours pendant 1 minute ; ce même résultat est ignoré s’il ressort.
+- 03-04 : pendant 1 minute, tu vois les créatures invisibles, si elles sont dans ton champ de vision.
+- 05-06 : le MJ choisit un modron et le joue ; il surgit dans un espace libre à 1,50 m ou moins de toi et s’en va après 1 minute.
+- 07-08 : tu lances boule de feu au niveau 3, centrée sur toi.
+- 09-10 : tu lances projectile magique au niveau 5.
+- 11-12 : lance 1d10 ; ta taille change de 2,5 cm par point. Pair, tu rapetisses ; impair, tu grandis.
+- 13-14 : tu lances confusion, centrée sur toi.
+- 15-16 : pendant 1 minute, tu regagnes 5 PV au début de chacun de tes tours.
+- 17-18 : une longue barbe de plumes te pousse ; elle tient jusqu’à ton prochain éternuement, qui disperse les plumes.
+- 19-20 : tu lances graisse, centrée sur toi.
+- 21-22 : pendant 1 minute, le prochain sort à jet de sauvegarde que tu lances impose un désavantage à ce jet.
+- 23-24 : ta peau devient bleu vif ; il faut le sort lever une malédiction pour y mettre fin.
+- 25-26 : un œil s’ouvre sur ton front pendant 1 minute ; tu as l’avantage aux tests de Sagesse (Perception) qui dépendent de la vue.
+- 27-28 : pendant 1 minute, tes sorts qui se lancent par une action se lancent par une action bonus.
+- 29-30 : tu te téléportes à 18 m au plus, dans un espace libre de ton choix que tu vois.
+- 31-32 : le plan astral t’accueille jusqu’à la fin de ton prochain tour. Tu reviens ensuite à ta place ou, si elle est prise, dans l’espace libre le plus proche.
+- 33-34 : le premier sort de dégâts que tu lances en l’espace de 1 minute inflige ses dégâts maximaux.
+- 35-36 : lance un d10 ; ton âge change d’autant d’années. Pair, tu rajeunis (1 an au minimum) ; impair, tu vieillis.
+- 37-38 : 1d6 flumphs joués par le MJ apparaissent dans des espaces libres à 18 m ou moins de toi. Tu les effraies ; ils s’en vont après 1 minute.
+- 39-40 : tu regagnes 2d10 PV.
+- 41-42 : jusqu’au début de ton prochain tour, tu es une plante en pot, neutralisée et vulnérable à tous les dégâts. À 0 PV, le pot casse et tu retrouves ta forme.
+- 43-44 : pendant 1 minute, à chacun de tes tours, tu peux te téléporter de 6 m au plus par une action bonus.
+- 45-46 : tu lances lévitation sur toi-même.
+- 47-48 : une licorne jouée par le MJ surgit à 1,50 m ou moins de toi ; elle s’en va après 1 minute.
+- 49-50 : pendant 1 minute, tu ne peux plus parler ; chaque essai ne produit que des bulles roses.
+- 51-52 : pendant 1 minute, un bouclier spectral t’immunise contre projectile magique et te donne +2 à la CA.
+- 53-54 : l’alcool ne peut plus te rendre ivre pendant 5d6 jours.
+- 55-56 : tu perds tes cheveux ; ils repoussent en moins de 24 heures.
+- 57-58 : pendant 1 minute, tout objet inflammable que tu touches prend feu, sauf si une autre créature le porte ou le transporte.
+- 59-60 : tu récupères ton emplacement dépensé de plus bas niveau.
+- 61-62 : pendant 1 minute, tu ne peux parler qu’en criant.
+- 63-64 : tu lances nappe de brouillard, centrée sur toi.
+- 65-66 : choisis jusqu’à trois créatures à 9 m ou moins de toi ; chacune subit 4d10 dégâts de foudre.
+- 67-68 : tu es effrayé par la créature la plus proche jusqu’à la fin de ton prochain tour.
+- 69-70 : les créatures à 9 m ou moins de toi sont toutes invisibles pendant 1 minute ; chacune réapparaît si elle attaque ou lance un sort.
+- 71-72 : pendant 1 minute, tu as la résistance à tous les dégâts.
+- 73-74 : une créature prise au hasard à 18 m ou moins de toi se retrouve empoisonnée, pour 1d4 heures.
+- 75-76 : pendant 1 minute, tu émets une lumière vive sur 9 m de rayon. Une créature qui finit son tour à 1,50 m ou moins de toi est aveuglée ; l’effet cesse à la fin de son tour suivant.
+- 77-78 : tu lances métamorphose sur toi-même ; si ton jet de sauvegarde échoue, te voilà mouton pour la durée du sort.
+- 79-80 : pendant 1 minute, papillons et pétales illusoires volettent à 3 m ou moins de toi.
+- 81-82 : tu peux prendre tout de suite une action de plus.
+- 83-84 : chaque créature à 9 m ou moins de toi subit 1d10 dégâts nécrotiques ; tu regagnes en PV le total infligé.
+- 85-86 : tu lances image miroir.
+- 87-88 : tu lances vol sur une créature prise au hasard à 18 m ou moins de toi.
+- 89-90 : pendant 1 minute, tu es invisible et les autres créatures ne peuvent pas t’entendre. Attaquer ou lancer un sort met fin à ton invisibilité.
+- 91-92 : si tu meurs d’ici 1 minute, tu reviens aussitôt à la vie, comme avec le sort réincarnation.
+- 93-94 : pendant 1 minute, tu gagnes une catégorie de taille.
+- 95-96 : pendant 1 minute, toi et toutes les créatures à 9 m ou moins de toi êtes vulnérables aux dégâts perforants.
+- 97-98 : pendant 1 minute, une légère musique éthérée t’accompagne.
+- 99-00 : tu récupères tous tes points de sorcellerie dépensés.
+- À noter : l’erratum officiel limite le d20 à une fois par tour au plus. Aux résultats 11-12 et 35-36, la version originale inverse pair et impair : pair, tu grandis ou vieillis ; impair, tu rapetisses ou rajeunis.`,en:`- Right after each of your sorcerer spells, cantrips excepted, the DM can ask you to roll a d20. On a 1, roll a d100 on the Wild Magic Surge table, given below.
+- A spell produced by the table is out of reach of your Metamagic. It needs no concentration, even if it usually does, and then runs for its whole normal duration.
+- 01-02: roll on this table again at the start of each of your turns for 1 minute; this same result is ignored if it comes up again.
+- 03-04: for 1 minute, you can see invisible creatures, provided they are in your line of sight.
+- 05-06: the DM chooses a modron and plays it; it pops up in an unoccupied space within 5 feet of you and leaves after 1 minute.
+- 07-08: you cast fireball at 3rd level, centered on you.
+- 09-10: you cast magic missile at 5th level.
+- 11-12: roll 1d10; your height changes by 1 inch per point. Even, you shrink; odd, you grow.
+- 13-14: you cast confusion, centered on you.
+- 15-16: for 1 minute, you recover 5 hit points at the start of each of your turns.
+- 17-18: you sprout a long beard of feathers; it stays until your next sneeze, which scatters the feathers.
+- 19-20: you cast grease, centered on you.
+- 21-22: for 1 minute, the next spell you cast that calls for a saving throw imposes disadvantage on that save.
+- 23-24: your skin turns bright blue; it takes a remove curse spell to end this.
+- 25-26: an eye opens on your forehead for 1 minute; you have advantage on Wisdom (Perception) checks that depend on sight.
+- 27-28: for 1 minute, your spells that take an action to cast take a bonus action instead.
+- 29-30: you teleport up to 60 feet, into an unoccupied space of your choice that you can see.
+- 31-32: you leave for the Astral Plane until the end of your next turn. You then come back to your spot or, if it is taken, to the nearest unoccupied space.
+- 33-34: the first damaging spell you cast within 1 minute deals its maximum damage.
+- 35-36: roll a d10; your age changes by that many years. Even, you grow younger (1 year old at the least); odd, you grow older.
+- 37-38: 1d6 flumphs played by the DM appear in unoccupied spaces within 60 feet of you. They are frightened of you and leave after 1 minute.
+- 39-40: you recover 2d10 hit points.
+- 41-42: until the start of your next turn, you are a potted plant, incapacitated and vulnerable to all damage. At 0 hit points, the pot breaks and you get your form back.
+- 43-44: for 1 minute, on each of your turns, you can teleport up to 20 feet as a bonus action.
+- 45-46: you cast levitate on yourself.
+- 47-48: a unicorn played by the DM pops up within 5 feet of you; it leaves after 1 minute.
+- 49-50: for 1 minute, you can no longer speak; each attempt only produces pink bubbles.
+- 51-52: for 1 minute, a spectral shield makes you immune to magic missile and gives you +2 to AC.
+- 53-54: alcohol can no longer make you drunk for 5d6 days.
+- 55-56: you lose your hair; it grows back in less than 24 hours.
+- 57-58: for 1 minute, any flammable object you touch catches fire, unless another creature is wearing or carrying it.
+- 59-60: you get back your lowest-level expended spell slot.
+- 61-62: for 1 minute, you can only speak by shouting.
+- 63-64: you cast fog cloud, centered on you.
+- 65-66: choose up to three creatures within 30 feet of you; each takes 4d10 lightning damage.
+- 67-68: you are frightened of the nearest creature until the end of your next turn.
+- 69-70: creatures within 30 feet of you are all invisible for 1 minute; each one reappears if it attacks or casts a spell.
+- 71-72: for 1 minute, you have resistance to all damage.
+- 73-74: a random creature within 60 feet of you is poisoned for 1d4 hours.
+- 75-76: for 1 minute, you shed bright light in a 30-foot radius. A creature that ends its turn within 5 feet of you is blinded; the effect stops at the end of its following turn.
+- 77-78: you cast polymorph on yourself; if your saving throw fails, you are a sheep for the spell’s duration.
+- 79-80: for 1 minute, illusory butterflies and petals flutter within 10 feet of you.
+- 81-82: you can take one more action right away.
+- 83-84: each creature within 30 feet of you takes 1d10 necrotic damage; you recover hit points equal to the total dealt.
+- 85-86: you cast mirror image.
+- 87-88: you cast fly on a random creature within 60 feet of you.
+- 89-90: for 1 minute, you are invisible and other creatures can’t hear you. Attacking or casting a spell ends your invisibility.
+- 91-92: if you die within 1 minute, you come back to life at once, as with the reincarnate spell.
+- 93-94: for 1 minute, you go up one size category.
+- 95-96: for 1 minute, you and all creatures within 30 feet of you are vulnerable to piercing damage.
+- 97-98: for 1 minute, faint ethereal music follows you.
+- 99-00: you get back all your expended sorcery points.
+- Note: the official erratum limits the d20 to once per turn at most. For results 11-12 and 35-36, the original version swaps even and odd: even, you grow taller or older; odd, you shrink or grow younger.`},"tides of chaos":{fr:`- Tu peux te donner l’avantage à un jet de sauvegarde, un test de caractéristique ou un jet d’attaque. Une utilisation par repos long.
+- Tant que tu ne l’as pas récupérée, le MJ peut te faire lancer un d100 dans la table Excès de magie sauvage juste après un de tes sorts d’ensorceleur, tours de magie exceptés. Tu récupères alors Marée du chaos aussitôt après.`,en:`- You can give yourself advantage on one saving throw, ability check or attack roll. One use per long rest.
+- As long as you haven’t got it back, the DM can have you roll a d100 on the Wild Magic Surge table right after one of your sorcerer spells, cantrips excepted. You then get Tides of Chaos back straight away.`},"bend luck":{fr:`- Réaction et 2 points de sorcellerie, quand une autre créature que tu vois fait un jet d’attaque, un test de caractéristique ou un jet de sauvegarde : lance 1d4, puis ajoute-le à son résultat ou retire-le, à ton choix.
+- Tu peux attendre qu’elle ait lancé son dé, mais tu dois agir avant que le jet ne produise ses effets.`,en:`- Reaction and 2 sorcery points, when another creature you can see makes an attack roll, an ability check or a saving throw: roll 1d4, then add it to its result or subtract it, as you choose.
+- You can wait until it has rolled its die, but you must act before the roll takes effect.`},"controlled chaos":{fr:"- Chaque fois que tu dois lancer le dé dans la table Excès de magie sauvage, fais deux lancers et garde celui que tu préfères.",en:"- Whenever you have to roll on the Wild Magic Surge table, make two rolls and keep the one you prefer."},"spell bombardment":{fr:`- Aux dégâts d’un sort, quand un ou plusieurs dés donnent leur valeur maximale, prends un seul de ces dés, relance-le et ajoute ce nouveau résultat au total.
+- Une seule fois par tour.`,en:`- On a spell’s damage roll, when one or more dice show their highest value, take just one of those dice, roll it again and add this new result to the total.
+- Only once per turn.`}}},"sorcellerie-tempetes":{page:29,feats:{"wind speaker":{fr:`- Tu sais parler, lire et écrire le primordial.
+- Tu comprends donc ceux qui parlent un de ses dialectes (aérien, aquatique, igné ou terreux), et ils te comprennent.`,en:`- You can speak, read and write Primordial.
+- You therefore understand those who speak one of its dialects (Auran, Aquan, Ignan or Terran), and they understand you.`},"tempestuous magic":{fr:`- À ton tour, quand tu lances un sort (niveau 1 minimum), une action bonus juste avant ou juste après t’entoure de rafales.
+- Tu voles alors de 3 m au plus, sans provoquer d’attaque d’opportunité.`,en:`- On your turn, when you cast a spell (1st level at least), a bonus action right before or right after it wraps you in gusts of wind.
+- You then fly up to 10 feet without provoking opportunity attacks.`},"heart of the storm":{fr:`- Tu as la résistance aux dégâts de tonnerre et de foudre.
+- Quand tu commences l’incantation d’un sort qui inflige l’un de ces deux types de dégâts (niveau 1 minimum), l’orage éclate autour de toi : les créatures de ton choix que tu vois à 3 m ou moins subissent des dégâts égaux à la moitié de ton niveau d’ensorceleur.
+- Ces dégâts sont de foudre ou de tonnerre ; tu choisis à chaque fois.`,en:`- You have resistance to thunder and lightning damage.
+- When you start casting a spell that deals one of these two damage types (1st level at least), the storm bursts around you: creatures of your choice that you see no more than 10 feet away take damage equal to half your sorcerer level.
+- This damage is lightning or thunder; you choose every time.`},"storm guide":{fr:`- Pluie : par une action, tu l’arrêtes dans une sphère de 6 m de rayon autour de toi. Une action bonus la laisse retomber.
+- Vent : à chaque round, tu peux dépenser une action bonus pour fixer sa direction dans une sphère de 30 m de rayon autour de toi, jusqu’à la fin de ton tour suivant. Sa force ne change pas.`,en:`- Rain: with an action, you stop it inside a sphere 20 feet in radius around you. A bonus action lets it fall again.
+- Wind: each round, you can spend a bonus action to set its direction inside a sphere 100 feet in radius around you, until your next turn ends. Its strength does not change.`},"storm's fury":{fr:`- Réaction : quand une attaque de corps à corps te touche, l’attaquant subit des dégâts de foudre égaux à ton niveau d’ensorceleur.
+- Il fait aussi un jet de sauvegarde de Force (DD de tes sorts d’ensorceleur). S’il échoue, tu le repousses de 6 m au plus, en ligne droite.`,en:`- Reaction: when a melee attack hits you, the attacker takes lightning damage equal to your sorcerer level.
+- It also makes a Strength saving throw (your sorcerer spell save DC). If it fails, you push it up to 20 feet away, in a straight line.`},"wind soul":{fr:`- Tu as l’immunité aux dégâts de tonnerre et de foudre.
+- Tu voles par magie, à une vitesse de 18 m.
+- Par une action, tu peux la baisser à 9 m pendant 1 heure. En échange, des créatures de ton choix à 9 m ou moins de toi, au nombre maximal de 3 + ton modificateur de Charisme, volent par magie à une vitesse de 9 m pendant cette même heure.
+- Ce partage n’est de nouveau possible qu’après un repos court ou long.`,en:`- You have immunity to thunder and lightning damage.
+- You fly by magic, at a speed of 60 feet.
+- With an action, you can lower it to 30 feet for 1 hour. In exchange, up to 3 + your Charisma modifier creatures of your choice, 30 feet or less from you, fly by magic at a speed of 30 feet for that same hour.
+- This sharing is possible again only after a short or long rest.`}}}}},i={plus:{"fighting style":[{fr:`- Tu gagnes la vision aveugle dans un rayon de 3 m.
+- Dans ce rayon, tout ce qui n’est pas derrière un abri total est comme visible pour toi, même si tu es aveuglé ou dans les ténèbres.
+- Tu y vois aussi les créatures invisibles, sauf celles qui ont réussi à se cacher de toi.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- You gain blindsight in a 10-foot radius.
+- In that radius, whatever lacks total cover is as good as visible to you, even while you are blinded or in the dark.
+- Invisible creatures there are visible to you too, except those that have managed to hide from you.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat à l’aveugle",nen:"Blind Fighting",niveau:1},{fr:`- Réaction, quand une créature que tu vois touche avec une attaque une autre cible que toi, à 1,50 m de toi ou moins : tu retires 1d10 + ton bonus de maîtrise aux dégâts que cette cible subit (minimum 0).
+- Tu dois avoir en main un bouclier, une arme courante ou une arme de guerre.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Reaction, when an attack by a creature you see hits someone else no more than 5 feet away from you: subtract 1d10 + your proficiency bonus from the damage that target takes (minimum 0).
+- You need a shield, a simple weapon, or a martial weapon in hand.
+- Optional: take it only in agreement with your DM.`,nfr:"Interception",nen:"Interception",niveau:1},{fr:`- Tu apprends une manœuvre au choix parmi celles du Maître de guerre.
+- Tu gagnes un dé de supériorité, un d6, qui s’ajoute à ceux que tu aurais par ailleurs. Il sert à tes manœuvres et il est dépensé dès que tu l’utilises.
+- Un repos court ou long te rend tes dés de supériorité dépensés.
+- Si une de tes manœuvres impose un jet de sauvegarde, son DD est de 8 + ton modificateur de Force ou de Dextérité (au choix) + ton bonus de maîtrise.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- You learn one Battle Master maneuver of your choice.
+- You get a superiority die, a d6, on top of any you have by other means. It powers your maneuvers and is spent as soon as you use it.
+- Finishing a short or long rest gives back your spent superiority dice.
+- When one of your maneuvers calls for a saving throw, its DC is 8 + your Strength or Dexterity modifier (whichever you prefer) + your proficiency bonus.
+- Optional: take it only in agreement with your DM.`,nfr:"Technique supérieure",nen:"Superior Technique",niveau:1},{fr:`- Une arme qui a la propriété lancer se dégaine dans le même geste que l’attaque que tu fais avec elle.
+- Quand tu touches par une attaque à distance avec une arme lancée, tu as +2 au jet de dégâts.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Drawing a weapon with the thrown property is included in the attack made with it.
+- Hitting at range with a weapon you throw gives you +2 on the damage roll.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat aux armes de lancer",nen:"Thrown Weapon Fighting",niveau:1},{fr:`- Tes coups à mains nues peuvent infliger 1d6 + ton modificateur de Force dégâts contondants.
+- Ce d6 devient un d8 si tu n’as ni arme ni bouclier en main quand tu fais le jet d’attaque.
+- Au début de chacun de tes tours, tu peux infliger 1d4 dégâts contondants à une créature que tu agrippes.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Hits with your unarmed strikes can deal 1d6 + your Strength modifier in bludgeoning damage.
+- That d6 is a d8 instead if your hands hold neither weapon nor shield when you roll the attack.
+- When each of your turns begins, one creature you are grappling can take 1d4 bludgeoning damage from you.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat à mains nues",nen:"Unarmed Fighting",niveau:1}]},optional:{src:"Tasha",page:41,feats:{"martial versatility":{fr:`- À chaque niveau de guerrier qui te donne Amélioration de caractéristiques, tu peux faire un des deux échanges suivants.
+- Style de combat : un style que tu connais est remplacé par un autre style ouvert aux guerriers.
+- Manœuvre : si tu connais des manœuvres du Maître de guerre, tu en remplaces une par une autre.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every fighter level that gives you Ability Score Improvement also lets you make one of these two swaps.
+- Fighting style: one you know is exchanged for a different style open to fighters.
+- Maneuver: if you know Battle Master maneuvers, one of them is exchanged for another.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence martiale",nen:"Martial Versatility",niveau:4}}},subclass:{"archer-arcanique":{page:32,feats:{"arcane archer lore":{fr:`- Tu maîtrises une compétence au choix : Arcanes ou Nature.
+- Tu apprends aussi un tour de magie au choix : druidisme ou prestidigitation.`,en:`- You become proficient in one skill of your choice, Arcana or Nature.
+- You also pick up one cantrip, druidcraft or prestidigitation.`},"arcane shot":{fr:`- Une fois par tour, quand l’action Attaquer te fait tirer une flèche magique avec un arc court ou long, tu peux lui ajouter une de tes options de tir arcanique.
+- Tu te décides quand la flèche touche, sauf pour une option qui se passe de jet d’attaque.
+- Tu as deux utilisations, toutes rendues par un repos court ou long.
+- Tu connais deux options au niveau 3, trois au niveau 7, quatre au niveau 10, cinq au niveau 15 et six au niveau 18.
+- Si une option demande une sauvegarde, son DD est de 8 + ton bonus de maîtrise + ton modificateur d’Intelligence.
+- À noter : l’erratum officiel n’exige plus une flèche magique ; toute flèche tirée avec un arc court ou long convient.`,en:`- Once per turn, when the Attack action has you shoot a magic arrow from a shortbow or longbow, you may add one of your Arcane Shot options to it.
+- You decide when the arrow hits, except for an option that involves no attack roll.
+- You have two uses, all restored by a short or long rest.
+- You know two options at 3rd level, three at 7th, four at 10th, five at 15th and six at 18th.
+- If an option calls for a save, its DC is 8 + proficiency bonus + Intelligence modifier.
+- Note: the official erratum no longer requires a magic arrow; any arrow shot from a shortbow or longbow will do.`,options:[{nfr:"Flèche affaiblissante",nen:"Enfeebling Arrow",niveau:3,fr:`- Nécromancie. La créature touchée subit 2d6 dégâts nécrotiques en plus (4d6 au niveau 18).
+- Elle doit aussi réussir un jet de sauvegarde de Constitution, sinon ses attaques d’arme n’infligent que la moitié de leurs dégâts jusqu’au début de ton tour suivant.`,en:`- Necromancy. The creature hit takes an additional 2d6 necrotic damage (4d6 at 18th level).
+- It must also pass a Constitution save, or its weapon attacks deal only half their damage until your next turn starts.`},{nfr:"Flèche agrippante",nen:"Grasping Arrow",niveau:3,fr:`- Invocation. La créature touchée subit 2d6 dégâts de poison en plus, et des ronces l’entourent : sa vitesse baisse de 3 m.
+- À chaque tour, son premier déplacement de 0,30 m ou plus sans téléportation lui inflige 2d6 dégâts tranchants.
+- Elle, ou une créature capable de l’atteindre, peut arracher les ronces : une action et un test de Force (Athlétisme) réussi contre le DD de ton tir arcanique.
+- Sinon, elles restent 1 minute, ou jusqu’à ce que tu emploies de nouveau cette option.
+- Au niveau 18, les dégâts de poison et les dégâts tranchants passent chacun à 4d6.`,en:`- Conjuration. The creature hit takes an additional 2d6 poison damage, and brambles wrap around it: its speed drops by 10 feet.
+- Each turn, its first move of 1 foot or more that isn’t a teleport costs it 2d6 slashing damage.
+- The target, or a creature able to reach it, can tear the brambles off: an action and a successful Strength (Athletics) check against your Arcane Shot DC.
+- Failing that, they stay for 1 minute, or until you use this option once more.
+- At 18th level, the poison damage and the slashing damage each become 4d6.`},{nfr:"Flèche chercheuse",nen:"Seeking Arrow",niveau:3,fr:`- Divination. Aucun jet d’attaque : désigne une créature que tu as vue dans la dernière minute, et la flèche vole vers elle en contournant les obstacles, sans tenir compte des abris partiels et importants.
+- Si la cible est à portée et qu’il existe un passage assez large pour la flèche, elle fait un jet de sauvegarde de Dextérité. Sinon, la flèche va aussi loin que possible puis disparaît.
+- Échec : dégâts normaux de la flèche, plus 1d6 dégâts de force (2d6 au niveau 18), et tu sais où se trouve la cible.
+- Réussite : moitié de ces dégâts, sans connaître sa position.`,en:`- Divination. No attack roll: name a creature you have seen in the last minute, and the arrow flies to it, bending around obstacles and disregarding half and three-quarters cover.
+- If the target is in range and some path is wide enough for the arrow, it makes a Dexterity save. If not, the arrow goes as far as possible, then vanishes.
+- Failure: the arrow’s normal damage plus 1d6 force damage (2d6 at 18th level), and you know where the target is.
+- Success: half that damage, and its position stays unknown to you.`},{nfr:"Flèche d’ombres",nen:"Shadow Arrow",niveau:3,fr:`- Illusion. La créature touchée subit 2d6 dégâts psychiques en plus (4d6 au niveau 18).
+- Si elle rate un jet de sauvegarde de Sagesse, elle ne voit plus rien au-delà de 1,50 m jusqu’au début de ton tour suivant.`,en:`- Illusion. The creature hit takes an additional 2d6 psychic damage (4d6 at 18th level).
+- If it fails a Wisdom save, its sight stops at 5 feet until your next turn starts.`},{nfr:"Flèche de bannissement",nen:"Banishing Arrow",niveau:3,fr:`- Abjuration. La créature touchée est bannie dans un lieu sans danger de la Féerie si elle rate un jet de sauvegarde de Charisme.
+- Bannie, elle est neutralisée et sa vitesse tombe à 0.
+- Elle revient à la fin de son tour suivant, là où elle était, ou dans l’espace libre le plus proche si la place est prise.
+- À partir du niveau 18, la flèche inflige aussi 2d6 dégâts de force quand elle touche.`,en:`- Abjuration. The creature hit is sent to a harmless place in the Feywild if it fails a Charisma save.
+- While banished, it is incapacitated and its speed is 0.
+- It comes back when its next turn ends, right where it was, or in the closest free space if that spot is taken.
+- From 18th level on, the arrow also deals 2d6 force damage when it hits.`},{nfr:"Flèche envoûtante",nen:"Beguiling Arrow",niveau:3,fr:`- Enchantement. La créature touchée subit 2d6 dégâts psychiques en plus (4d6 au niveau 18), et tu désignes un de tes alliés à 9 m d’elle ou moins.
+- Si elle rate un jet de sauvegarde de Sagesse, elle est charmée par cet allié jusqu’au début de ton tour suivant.
+- Le charme cesse plus tôt si cet allié l’attaque, lui inflige des dégâts ou l’oblige à faire une sauvegarde.`,en:`- Enchantment. The creature hit takes an additional 2d6 psychic damage (4d6 at 18th level), and you name one ally of yours no more than 30 feet from it.
+- If it fails a Wisdom save, that ally has it charmed until your next turn starts.
+- The charm breaks early if this ally attacks it, damages it or makes it roll a save.`},{nfr:"Flèche explosive",nen:"Bursting Arrow",niveau:3,fr:"- Évocation. Juste après que la flèche a touché, la cible et toutes les autres créatures à 3 m d’elle ou moins subissent chacune 2d6 dégâts de force (4d6 au niveau 18).",en:"- Evocation. Right after the arrow hits, 2d6 force damage (4d6 at 18th level) strikes the target and every other creature up to 10 feet from it."},{nfr:"Flèche perforante",nen:"Piercing Arrow",niveau:3,fr:`- Transmutation. Aucun jet d’attaque : la flèche part tout droit sur une ligne de 9 m de long et 0,30 m de large, puis disparaît.
+- Elle passe à travers les objets sans les endommager et ignore les abris.
+- Chaque créature sur la ligne fait un jet de sauvegarde de Dextérité : en cas d’échec, dégâts normaux de la flèche plus 1d6 dégâts perforants (2d6 au niveau 18) ; en cas de réussite, la moitié.`,en:`- Transmutation. No attack roll: the arrow shoots straight ahead along a line 30 feet long and 1 foot wide, then vanishes.
+- It goes through objects without harming them and disregards cover.
+- Every creature on the line makes a Dexterity save: a failure means the arrow’s normal damage plus 1d6 piercing damage (2d6 at 18th level); a success, half of that.`}]},"magic arrow":{fr:`- Quand tu tires une flèche non magique avec un arc court ou long, tu peux la rendre magique : elle passe alors les résistances et immunités aux attaques et dégâts non magiques.
+- Cette magie s’éteint dès que la flèche a touché ou manqué sa cible.`,en:`- When you shoot a nonmagical arrow from a shortbow or longbow, you may turn it magical: it then gets past resistance and immunity to nonmagical attacks and damage.
+- That magic is gone as soon as the arrow has hit or missed.`},"curving shot":{fr:"- Si une attaque faite avec une flèche magique rate, tu peux, par une action bonus, refaire le jet d’attaque contre une autre cible située à 18 m ou moins de la première.",en:"- If an attack made with a magic arrow misses, a bonus action lets you roll the attack again against another target, up to 60 feet from the first one."},"ever ready shot":{fr:"- Si tu n’as plus aucune utilisation de Tir arcanique au moment de lancer l’initiative, tu en récupères une.",en:"- If you are out of Arcane Shot uses when you roll initiative, one of them comes back."},"improved shots":{fr:`- Toutes tes options de tir arcanique deviennent plus puissantes.
+- Flèches affaiblissante, agrippante, d’ombres, envoûtante et explosive : 4d6 au lieu de 2d6 (pour la flèche agrippante, le poison comme les ronces).
+- Flèches chercheuse et perforante : 2d6 dégâts supplémentaires au lieu de 1d6.
+- Flèche de bannissement : elle inflige désormais 2d6 dégâts de force en touchant.`,en:`- All of your Arcane Shot options grow stronger.
+- Beguiling, Bursting, Enfeebling, Grasping and Shadow Arrow: 4d6 instead of 2d6 (for Grasping Arrow, both the poison and the brambles).
+- Piercing and Seeking Arrow: 2d6 additional damage instead of 1d6.
+- Banishing Arrow: it now deals 2d6 force damage on a hit.`}}},chevalier:{page:34,feats:{"bonus proficiency":{fr:`- Tu maîtrises une compétence au choix : Dressage, Histoire, Persuasion, Perspicacité ou Représentation.
+- Ou bien, à la place de cette compétence, apprends une langue de ton choix.`,en:`- You become proficient in one skill of your choice: Animal Handling, History, Insight, Performance or Persuasion.
+- Or, instead of that skill, learn any one language.`},"born to the saddle":{fr:`- Tu as l’avantage aux sauvegardes qui t’évitent de tomber de ta monture.
+- Si tu tombes quand même, de 3 m au plus, tu peux te recevoir debout tant que tu n’es pas neutralisé.
+- Te mettre en selle ou en descendre te prend 1,50 m de déplacement, et non la moitié de ta vitesse.`,en:`- You have advantage on saves that keep you from falling off your mount.
+- If you fall anyway, by 10 feet at most, you can end up standing as long as you aren’t incapacitated.
+- Getting into or out of the saddle takes 5 feet of movement, not half your speed.`},"unwavering mark":{fr:`- Quand ton arme de corps à corps touche une créature, tu peux marquer celle-ci jusqu’à la fin de ton tour suivant. La marque disparaît plus tôt si tu es neutralisé, si tu meurs ou si quelqu’un d’autre marque cette créature.
+- À 1,50 m de toi ou moins, la créature marquée a un désavantage pour attaquer quelqu’un d’autre que toi.
+- Si elle inflige des dégâts à un autre que toi, tu peux, par une action bonus à ton tour suivant, lui porter une attaque spéciale au corps à corps, avec une arme.
+- Cette attaque a l’avantage et ajoute la moitié de ton niveau de guerrier aux dégâts de l’arme.
+- Attaques spéciales par repos long : ton modificateur de Force (au moins une), même si tu marques plusieurs créatures.`,en:`- When your melee weapon hits a creature, you may mark it until your next turn is over. The mark fades early if you become incapacitated, if you die, or if someone else marks that creature.
+- No more than 5 feet from you, the marked creature has disadvantage when attacking anybody else.
+- If it damages someone other than you, a bonus action on your next turn lets you make a special attack against it with a melee weapon.
+- This attack has advantage, and half your fighter level is added to the weapon’s damage.
+- Special attacks per long rest: your Strength modifier (at least one), however many creatures you mark.`},"warding maneuver":{fr:`- Quand une attaque te touche, ou touche une créature que tu vois à 1,50 m ou moins, ta réaction ajoute 1d8 à la CA de la cible contre cette attaque.
+- Il te faut pour cela un bouclier ou une arme de corps à corps en main.
+- Si l’attaque touche malgré tout, la cible résiste à ses dégâts.
+- Utilisations par repos long : ton modificateur de Constitution (au moins une).`,en:`- When an attack hits you, or a creature you see no more than 5 feet away, your reaction adds 1d8 to the target’s AC against that attack.
+- You need a melee weapon or a shield in hand.
+- If the attack hits in spite of this, the target resists its damage.
+- Uses per long rest: your Constitution modifier (at least one).`},"hold the line":{fr:`- Une créature à ton allonge provoque ton attaque d’opportunité dès qu’elle bouge de 1,50 m ou plus, même sans quitter cette allonge.
+- Si tu la touches ainsi, sa vitesse tombe à 0 jusqu’à la fin du tour en cours.`,en:`- A creature within your reach provokes your opportunity attack as soon as it moves 5 feet or more, even without leaving that reach.
+- If you hit it this way, its speed falls to 0 for the rest of the current turn.`},"ferocious charger":{fr:`- Avance d’au moins 3 m en ligne droite, puis attaque aussitôt : une créature touchée tente une sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur de Force.
+- En cas d’échec, elle tombe à terre.
+- Une seule fois à chacun de tes tours, à pied comme en selle.`,en:`- If you advance 10 feet or more in a straight line just before attacking a creature, and you hit, it rolls a Strength save, DC 8 + proficiency bonus + Strength modifier.
+- A failure leaves it prone.
+- Only one time on each of your turns, on foot or in the saddle.`},"vigilant defender":{fr:`- En combat, tu as une réaction spéciale à chaque tour d’une autre créature, jamais pendant le tien.
+- Elle sert uniquement à porter une attaque d’opportunité.
+- Tu ne peux pas l’employer dans un tour où tu prends ta réaction normale.`,en:`- In combat, you get one special reaction on every creature’s turn, though never on yours.
+- It is only good for an opportunity attack.
+- It isn’t available on a turn in which you take your normal reaction.`}}},"chevalier-occulte":{page:77,feats:{spellcasting:{fr:`- Tu lances des sorts de magicien avec l’Intelligence. DD de sauvegarde = 8 + bonus de maîtrise + modificateur d’Intelligence ; bonus d’attaque des sorts = bonus de maîtrise + modificateur d’Intelligence.
+- Tours de magie : deux au choix dans la liste du magicien, puis un troisième au niveau 10.
+- Sorts connus : trois sorts de niveau 1 au départ, dont deux d’abjuration ou d’évocation. Tous les suivants sont de ces deux écoles, sauf ceux appris aux niveaux 8, 14 et 20, d’école libre. Chacun doit être d’un niveau dont tu as des emplacements.
+- À chaque niveau de guerrier, tu peux échanger un sort de magicien connu contre un autre de la même liste, d’un niveau dont tu as des emplacements, en abjuration ou en évocation. L’école reste libre si tu remplaces un sort d’école libre, celui du niveau 3, 8, 14 ou 20.
+- Lancer un sort dépense un emplacement de son niveau ou d’un niveau supérieur. Un repos long te rend tous tes emplacements.
+- Progression par niveau de guerrier :
+- Niveau 3 : 2 tours de magie, 3 sorts connus ; emplacements : 2 de niveau 1.
+- Niveaux 4, 5 et 6 : 2 tours de magie, 4 sorts connus ; emplacements : 3 de niveau 1.
+- Niveau 7 : 2 tours de magie, 5 sorts connus ; emplacements : 4 de niveau 1, 2 de niveau 2.
+- Niveaux 8 et 9 : 2 tours de magie, 6 sorts connus ; emplacements : 4 de niveau 1, 2 de niveau 2.
+- Niveau 10 : 3 tours de magie, 7 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2.
+- Niveaux 11 et 12 : 3 tours de magie, 8 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2.
+- Niveau 13 : 3 tours de magie, 9 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2, 2 de niveau 3.
+- Niveaux 14 et 15 : 3 tours de magie, 10 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2, 2 de niveau 3.
+- Niveaux 16, 17 et 18 : 3 tours de magie, 11 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2, 3 de niveau 3.
+- Niveau 19 : 3 tours de magie, 12 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2, 3 de niveau 3, 1 de niveau 4.
+- Niveau 20 : 3 tours de magie, 13 sorts connus ; emplacements : 4 de niveau 1, 3 de niveau 2, 3 de niveau 3, 1 de niveau 4.`,en:`- You cast wizard spells using Intelligence. Spell save DC = 8 + proficiency bonus + Intelligence modifier; spell attack bonus = proficiency bonus + Intelligence modifier.
+- Cantrips: two of your choice from the wizard list, then a third one at 10th level.
+- Spells known: three 1st-level spells to begin with, two of them abjuration or evocation. All later ones belong to these two schools, except those learned at 8th, 14th and 20th level, which can be of any school. Each must be of a level for which you have slots.
+- At each fighter level, you can swap a wizard spell you know for another from the same list, of a level for which you have slots, in abjuration or evocation. The school stays free if you replace an any-school spell, the one from 3rd, 8th, 14th or 20th level.
+- Casting a spell uses up a slot of its level or higher. A long rest gives you back all your slots.
+- Progression by fighter level:
+- Level 3: 2 cantrips, 3 spells known; slots: 2 of 1st level.
+- Levels 4, 5 and 6: 2 cantrips, 4 spells known; slots: 3 of 1st level.
+- Level 7: 2 cantrips, 5 spells known; slots: 4 of 1st level, 2 of 2nd level.
+- Levels 8 and 9: 2 cantrips, 6 spells known; slots: 4 of 1st level, 2 of 2nd level.
+- Level 10: 3 cantrips, 7 spells known; slots: 4 of 1st level, 3 of 2nd level.
+- Levels 11 and 12: 3 cantrips, 8 spells known; slots: 4 of 1st level, 3 of 2nd level.
+- Level 13: 3 cantrips, 9 spells known; slots: 4 of 1st level, 3 of 2nd level, 2 of 3rd level.
+- Levels 14 and 15: 3 cantrips, 10 spells known; slots: 4 of 1st level, 3 of 2nd level, 2 of 3rd level.
+- Levels 16, 17 and 18: 3 cantrips, 11 spells known; slots: 4 of 1st level, 3 of 2nd level, 3 of 3rd level.
+- Level 19: 3 cantrips, 12 spells known; slots: 4 of 1st level, 3 of 2nd level, 3 of 3rd level, 1 of 4th level.
+- Level 20: 3 cantrips, 13 spells known; slots: 4 of 1st level, 3 of 2nd level, 3 of 3rd level, 1 of 4th level.`},"weapon bond":{fr:`- Un rituel d’une heure, possible pendant un repos court, te lie à une arme. Elle doit rester à ta portée du début à la fin, et tu la touches pour conclure.
+- On ne peut pas te désarmer d’une arme liée, sauf si tu es neutralisé.
+- À ton tour, par une action bonus, tu peux la rappeler : elle se téléporte aussitôt dans ta main, à condition de se trouver sur ton plan d’existence.
+- Tu peux avoir deux armes liées, rappelées une seule à la fois. Pour en lier une troisième, il faut d’abord rompre un des deux liens.`,en:`- A one-hour ritual, which can be done during a short rest, bonds you to a weapon. It has to stay within your reach from beginning to end, and you touch it to finish.
+- You can’t be disarmed of a bonded weapon, unless you are incapacitated.
+- On your turn, as a bonus action, you can call it back: it teleports straight into your hand, as long as it is on the same plane as you.
+- You can have two bonded weapons, called back only one at a time. To bond with a third, you must first break one of the two bonds.`},"war magic":{fr:"- Si ton action sert à lancer un tour de magie, tu peux faire une attaque d’arme par une action bonus.",en:"- If you spend your action casting a cantrip, you can make one weapon attack as a bonus action."},"eldritch strike":{fr:"- Quand ton attaque d’arme touche une créature, elle devient plus sensible à ta magie : elle a un désavantage au prochain jet de sauvegarde qu’elle fait contre un de tes sorts, si tu le lances avant la fin de ton tour suivant.",en:"- When your weapon attack hits a creature, it becomes more open to your magic: it has disadvantage on the next saving throw it makes against one of your spells, if you cast it before your following turn ends."},"arcane charge":{fr:"- Quand tu utilises Fougue (ou Sursaut d’activité), tu peux te téléporter à 9 m au plus, dans un espace libre que tu vois. Tu choisis de le faire avant l’action supplémentaire ou après elle.",en:"- When you use Action Surge, you can teleport up to 30 feet, into an unoccupied space you can see. You choose to do it before the additional action or after it."},"improved war magic":{fr:"- L’attaque d’arme par une action bonus devient possible quand ton action sert à lancer n’importe quel sort, et plus seulement un tour de magie.",en:"- The weapon attack as a bonus action becomes possible when you spend your action casting any spell, no longer just a cantrip."}}},"maitre-guerre":{page:78,feats:{"student of war":{fr:"- Tu maîtrises un type d’outils d’artisan, que tu choisis.",en:"- You gain proficiency with one type of artisan’s tools, which you choose."},"combat superiority":{fr:`- Tu connais trois manœuvres au choix dans la liste. Les niveaux 7, 10 et 15 t’en apportent chacun deux autres, avec la possibilité d’échanger une ancienne.
+- Elles se paient en dés de supériorité : quatre d8 au départ, un cinquième au niveau 7, un sixième au niveau 15. Un dé utilisé est dépensé.
+- Tu retrouves tous tes dés à la fin d’un repos court ou long.
+- Une même attaque ne peut recevoir qu’une manœuvre.
+- DD des sauvegardes contre tes manœuvres : 8 + ton bonus de maîtrise + ton modificateur de Force ou de Dextérité, au choix.
+- À noter : le livre français ne cite que le repos long pour retrouver les dés ; la version originale dit repos court ou long.`,en:`- You know three maneuvers picked from the list. 7th, 10th and 15th level each bring you two others, with the option of trading in an old one.
+- They are paid for with superiority dice: four d8s to begin with, a fifth at 7th level, a sixth at 15th level. A die is gone once used.
+- You get all your dice back at the end of a short or long rest.
+- A single attack can carry only one maneuver.
+- Save DC against your maneuvers: 8 + your proficiency bonus + your Strength or Dexterity modifier, whichever you choose.
+- Note: the French book only names the long rest for getting the dice back; the original version says a short or long rest.`,options:[{nfr:"Attaque menaçante",nen:"Menacing Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts et la cible fait un jet de sauvegarde de Sagesse.
+- Échec : elle est effrayée par toi jusqu’à la fin de ton tour suivant.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage, and the target makes a Wisdom saving throw.
+- Failure: it is frightened of you until your next turn ends.`},{nfr:"Attaque précise",nen:"Precision Attack",niveau:3,fr:`- Quand tu attaques une créature avec une arme, dépense un dé et ajoute-le au jet d’attaque.
+- Tu peux te décider avant ou après le jet, mais pas une fois que tu sais s’il touche.
+- À noter : la version originale fixe la limite un peu plus tard : avant que les effets de l’attaque s’appliquent.`,en:`- When you attack a creature with a weapon, spend a die and add it to the attack roll.
+- You can decide before or after the roll, but not once you know whether it hits.
+- Note: the original version sets the limit slightly later: before the effects of the attack are applied.`},{nfr:"Attaquer et manœuvrer",nen:"Maneuvering Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts, et tu désignes un allié qui peut te voir ou t’entendre.
+- Cet allié peut utiliser sa réaction pour parcourir jusqu’à la moitié de sa vitesse, sans attaque d’opportunité de la part de ta cible.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage, and you name a friendly creature able to see or hear you.
+- That ally can use its reaction to cover up to half its speed, with no opportunity attack from your target.`},{nfr:"Attaquer et repousser",nen:"Pushing Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts.
+- Si la cible est de taille Grande ou plus petite, elle fait un jet de sauvegarde de Force. Échec : tu l’éloignes de toi, jusqu’à 4,50 m.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage.
+- If the target is Large or smaller, it makes a Strength saving throw. Failure: you drive it away from you, up to 15 feet.`},{nfr:"Croche-pied",nen:"Trip Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts.
+- Si la cible est de taille Grande ou plus petite, elle fait un jet de sauvegarde de Force. Échec : elle tombe à terre.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage.
+- If the target is Large or smaller, it makes a Strength saving throw. Failure: it falls prone.`},{nfr:"Désarmement",nen:"Disarming Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts et la cible fait un jet de sauvegarde de Force.
+- Échec : un objet qu’elle tient, choisi par toi, tombe à ses pieds.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage, and the target makes a Strength saving throw.
+- Failure: one object it is holding, chosen by you, drops at its feet.`},{nfr:"Détourner l’attention",nen:"Distracting Strike",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts.
+- Le prochain jet d’attaque contre cette cible, fait par quelqu’un d’autre que toi, a l’avantage s’il a lieu avant le début de ton tour suivant.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage.
+- The next attack roll against that target made by someone other than you has advantage if it comes before your next turn starts.`},{nfr:"Feinte",nen:"Feinting Attack",niveau:3,fr:`- À ton tour, par une action bonus, dépense un dé et choisis une créature à 1,50 m ou moins de toi : ton prochain jet d’attaque contre elle a l’avantage.
+- Si cette attaque touche, le dé s’ajoute aux dégâts.
+- À noter : l’erratum officiel précise que cet avantage est perdu si tu ne t’en sers pas pendant ce tour.`,en:`- On your turn, with a bonus action, spend a die and choose a creature 5 feet or less from you: your next attack roll against it has advantage.
+- If that attack hits, the die is added to the damage.
+- Note: the official erratum states that this advantage is lost if you do not use it during that turn.`},{nfr:"Fente",nen:"Lunging Attack",niveau:3,fr:`- Quand tu fais une attaque d’arme de corps à corps à ton tour, dépense un dé : l’allonge de cette attaque augmente de 1,50 m.
+- Si elle touche, le dé s’ajoute aux dégâts.
+- À noter : c’est la règle de la version originale ; le livre français parle d’une attaque qui a déjà touché, puis ajoute « si l’attaque touche ».`,en:`- When you make a melee weapon attack on your turn, spend a die: the reach of that attack grows by 5 feet.
+- If it hits, the die is added to the damage.
+- Note: this is the rule of the original version; the French book speaks of an attack that has already hit, then adds “if the attack hits”.`},{nfr:"Frappe du commandant",nen:"Commander’s Strike",niveau:3,fr:`- Pendant ton action Attaquer, abandonne une de tes attaques, utilise ton action bonus et dépense un dé : tu désignes un allié qui peut te voir ou t’entendre.
+- Il peut aussitôt, par sa réaction, faire une attaque d’arme, et le dé s’ajoute à ses dégâts.`,en:`- During your Attack action, give up one of your attacks, use your bonus action and spend a die: you name a friendly creature able to see or hear you.
+- It can at once, with its reaction, make one weapon attack, and the die is added to its damage.`},{nfr:"Grande amplitude d’attaque",nen:"Sweeping Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé et choisis une deuxième créature, à 1,50 m ou moins de la première et à portée de ton allonge.
+- Si le même jet d’attaque suffit pour la toucher aussi, elle subit le résultat du dé en dégâts, du même type que l’attaque.
+- À noter : la version originale exige une attaque d’arme de corps à corps.`,en:`- When your weapon attack hits a creature, spend a die and choose another creature, 5 feet or less from the original one and within your reach.
+- If the same attack roll is enough to hit it too, it takes the result of the die as damage, of the same type as the attack.
+- Note: the original version requires a melee weapon attack.`},{nfr:"Jeu de jambes défensif",nen:"Evasive Footwork",niveau:3,fr:"- Pendant ton déplacement, dépense un dé : son résultat s’ajoute à ta CA tant que tu n’as pas fini de bouger.",en:"- While you are moving, spend a die: its result is added to your AC for as long as you have not finished moving."},{nfr:"Mobilisation",nen:"Rally",niveau:3,fr:`- À ton tour, par une action bonus, dépense un dé et désigne un allié qui peut te voir ou t’entendre.
+- Il gagne des PV temporaires : le résultat du dé + ton modificateur de Charisme.`,en:`- On your turn, with a bonus action, spend a die and name a friendly creature able to see or hear you.
+- It gains temporary hit points: the result of the die + your Charisma modifier.`},{nfr:"Parade",nen:"Parry",niveau:3,fr:"- Réaction : quand l’attaque de corps à corps d’une autre créature te blesse, dépense un dé. Tu retires de ces dégâts le résultat du dé + ton modificateur de Dextérité.",en:"- Reaction: when another creature hurts you with a melee attack, spend a die. You take off that damage the result of the die + your Dexterity modifier."},{nfr:"Provocation",nen:"Goading Attack",niveau:3,fr:`- Quand ton attaque d’arme touche une créature, dépense un dé : il s’ajoute aux dégâts et la cible fait un jet de sauvegarde de Sagesse.
+- Échec : jusqu’à la fin de ton tour suivant, elle a un désavantage pour attaquer quelqu’un d’autre que toi.`,en:`- When your weapon attack hits a creature, spend a die: it is added to the damage, and the target makes a Wisdom saving throw.
+- Failure: until your next turn ends, it has disadvantage when attacking anyone but you.`},{nfr:"Riposte",nen:"Riposte",niveau:3,fr:`- Réaction : quand une créature te rate au corps à corps, dépense un dé pour faire une attaque d’arme contre elle. Si tu touches, le dé s’ajoute aux dégâts.
+- À noter : la version originale exige que ta riposte soit une attaque d’arme de corps à corps.`,en:`- Reaction: when a creature misses you with a melee attack, spend a die to make a weapon attack against it. If you hit, the die is added to the damage.
+- Note: the original version requires your riposte to be a melee weapon attack.`},{fr:`- Vient de Tasha.
+- Tu dépenses un dé de supériorité et tu l’ajoutes à un test de Dextérité (Discrétion) ou à un jet d’initiative.
+- Impossible si tu es neutralisé.`,en:`- From Tasha.
+- Spend one superiority die to add it to an initiative roll or to a Dexterity (Stealth) check.
+- Not possible while you are incapacitated.`,nfr:"Embuscade",nen:"Ambush",niveau:3},{fr:`- Vient de Tasha.
+- À ton tour, à 1,50 m ou moins d’une créature consentante et non neutralisée, tu dépenses un dé de supériorité pour échanger ta place avec la sienne.
+- Tu dois utiliser au moins 1,50 m de ton déplacement ; ce mouvement ne provoque pas d’attaque d’opportunité.
+- Lance le dé : le résultat s’ajoute à ta CA ou à celle de l’autre créature, au choix, jusqu’au début de ton tour suivant.`,en:`- From Tasha.
+- On your turn, next to a creature (5 feet or less) that agrees and is not incapacitated, spend one superiority die to trade places with it.
+- You must use 5 feet or more of your movement; this move triggers no opportunity attacks.
+- Roll the die: the result is added to your AC or to the other creature’s, whichever you prefer, until your next turn begins.`,nfr:"Leurre et échange",nen:"Bait and Switch",niveau:3},{fr:`- Vient de Tasha.
+- Réaction, quand une créature que tu vois entre dans l’allonge de l’arme de corps à corps que tu manies : tu dépenses un dé de supériorité et tu l’attaques une fois avec cette arme.
+- Si tu touches, le dé s’ajoute au jet de dégâts de l’arme.`,en:`- From Tasha.
+- Reaction, when a creature you see enters the reach of the melee weapon in your hands: spend one superiority die and attack it once with that weapon.
+- On a hit, the die is added to the weapon’s damage.`,nfr:"Bien campé",nen:"Brace",niveau:3},{fr:`- Vient de Tasha.
+- Tu dépenses un dé de supériorité et tu l’ajoutes à un test de Charisme (Intimidation, Persuasion ou Représentation).`,en:`- From Tasha.
+- Spend one superiority die to add it to a Charisma check using Intimidation, Performance, or Persuasion.`,nfr:"Présence imposante",nen:"Commanding Presence",niveau:3},{fr:`- Vient de Tasha.
+- À ton tour, juste après avoir touché une créature par une attaque de corps à corps, tu peux dépenser un dé de supériorité et tenter de l’agripper par une action bonus.
+- Le dé s’ajoute à ton test de Force (Athlétisme).`,en:`- From Tasha.
+- On your turn, right after landing a melee attack, you may spend one superiority die and use a bonus action to attempt a grapple on that same creature.
+- The die is added to your Strength (Athletics) check.`,nfr:"Frappe agrippante",nen:"Grappling Strike",niveau:3},{fr:`- Vient de Tasha.
+- Action bonus : tu dépenses un dé de supériorité pour attaquer à distance avec une arme qui a la propriété lancer. Tu peux la dégainer dans le même geste.
+- Si tu touches, le dé s’ajoute au jet de dégâts de l’arme.`,en:`- From Tasha.
+- Bonus action: spend one superiority die to attack at range with a weapon having the thrown property. Drawing it is included.
+- On a hit, the die is added to the weapon’s damage.`,nfr:"Lancer rapide",nen:"Quick Toss",niveau:3},{fr:`- Vient de Tasha.
+- Tu dépenses un dé de supériorité et tu l’ajoutes à un test d’Intelligence (Histoire ou Investigation) ou de Sagesse (Perspicacité).`,en:`- From Tasha.
+- Spend one superiority die to add it to an Intelligence check using History or Investigation, or to a Wisdom (Insight) check.`,nfr:"Évaluation tactique",nen:"Tactical Assessment",niveau:3}]},"know your enemy":{fr:`- Hors combat, observe une créature ou interagis avec elle pendant au moins 1 minute : le MJ te révèle deux informations de ton choix.
+- Pour chacune, il dit si la créature est supérieure, égale ou inférieure à toi.
+- Choix possibles : valeur de Force, de Dextérité ou de Constitution, CA, PV actuels, total des niveaux de classe (si elle en a), niveaux de guerrier (si elle en a).`,en:`- Outside combat, watch a creature or interact with it for 1 minute or more: the DM reveals two facts of your choice.
+- For each one, the DM says whether the creature is superior, equal or inferior to you.
+- Possible choices: Strength, Dexterity or Constitution score, AC, current hit points, total class levels (if any), fighter class levels (if any).`},"improved combat superiority":{fr:`- Tes dés de supériorité passent du d8 au d10.
+- Au niveau 18, ce sont des d12.`,en:`- Your superiority dice go from d8s to d10s.
+- At 18th level, they are d12s.`},relentless:{fr:"- Si tu n’as plus un seul dé de supériorité au moment du jet d’initiative, tu en regagnes un.",en:"- If you have no superiority dice left when initiative is rolled, you get one back."}}},"psi-warrior":{page:42,feats:{"psionic power":{fr:`- Tu as des dés d’énergie psionique : deux fois ton bonus de maîtrise. Ce sont des d6, puis des d8 au niveau 5, des d10 au niveau 11 et des d12 au niveau 17.
+- Ils alimentent les pouvoirs ci-dessous, dont certains dépensent le dé utilisé. Sans dé restant, un pouvoir qui en demande un est inutilisable.
+- Un repos long te rend tous les dés dépensés. Une action bonus peut aussi t’en rendre un, une fois par repos court ou long.`,en:`- You have Psionic Energy dice: twice your proficiency bonus. They are d6s, then d8s at 5th level, d10s at 11th level and d12s at 17th level.
+- They fuel the powers below, some of which spend the die they use. With no dice left, a power that requires one is unusable.
+- A long rest gives back all spent dice. A bonus action can also give you one back, once per short or long rest.`,options:[{nfr:"Champ protecteur",nen:"Protective Field",niveau:3,fr:"- Réaction, quand toi ou une créature que tu vois à 9 m ou moins de toi subit des dégâts : dépense un dé d’énergie psionique et lance-le. Les dégâts baissent du résultat + ton modificateur d’Intelligence (au moins 1).",en:"- Reaction, when damage is dealt to you or to a creature you see at most 30 feet away: spend and roll one Psionic Energy die. The damage drops by the result + your Intelligence modifier (at least 1)."},{nfr:"Frappe psionique",nen:"Psionic Strike",niveau:3,fr:"- Une fois à chacun de tes tours, juste après avoir touché et blessé avec une arme une cible à 9 m ou moins de toi, tu peux dépenser un dé d’énergie psionique et le lancer. La cible subit en plus des dégâts de force égaux au résultat + ton modificateur d’Intelligence.",en:"- Once on each of your turns, right after your weapon attack hits and wounds a target at most 30 feet away, you can spend and roll one Psionic Energy die. The target takes extra force damage equal to the result + your Intelligence modifier."},{nfr:"Mouvement télékinétique",nen:"Telekinetic Movement",niveau:3,fr:`- Action : choisis un objet non fixé de taille Grande au plus, ou une créature consentante autre que toi, que tu vois à 9 m ou moins de toi. Tu le déplaces de 9 m au plus, jusqu’à un espace libre que tu vois, à l’horizontale, à la verticale ou les deux.
+- Un objet de taille Très petite peut aussi venir dans ta main ou en partir.
+- Une fois par repos court ou long ; dépense un dé d’énergie psionique pour le refaire avant.`,en:`- Action: choose an unattached object of Large size at most, or a willing creature that isn’t you, that you see within 30 feet of you. You move it at most 30 feet, to an unoccupied space in your sight, horizontally, vertically or both.
+- A Tiny object can also come to your hand or leave it.
+- Once per short or long rest; spend a Psionic Energy die to do it again sooner.`}]},"telekinetic adept":{fr:"- Ta télékinésie gagne deux usages : Bond psionique et Poussée télékinétique.",en:"- Your telekinesis gains two uses: Psi-Powered Leap and Telekinetic Thrust.",options:[{nfr:"Bond psionique",nen:"Psi-Powered Leap",niveau:7,fr:`- Action bonus : jusqu’à la fin du tour en cours, tu voles à une vitesse égale au double de ta vitesse de marche.
+- Une fois par repos court ou long ; dépense un dé d’énergie psionique pour le refaire avant.`,en:`- Bonus action: until this turn ends, you have a flying speed of double your walking speed.
+- Once per short or long rest; spend a Psionic Energy die to do it again sooner.`},{nfr:"Poussée télékinétique",nen:"Telekinetic Thrust",niveau:7,fr:`- Quand ta Frappe psionique blesse une cible, tu peux lui imposer un jet de sauvegarde de Force, DD 8 + ton bonus de maîtrise + ton modificateur d’Intelligence.
+- En cas d’échec, tu peux la mettre à terre ou la déplacer de 3 m au plus, à l’horizontale, dans la direction de ton choix.`,en:`- When your Psionic Strike wounds a target, you can force a Strength saving throw on it, DC 8 + your Intelligence modifier + your proficiency bonus.
+- On a failure, you can knock it prone or shift it at most 10 feet horizontally, in the direction you choose.`}]},"guarded mind":{fr:`- Tu as la résistance aux dégâts psychiques.
+- Au début de ton tour, si tu es charmé ou effrayé, tu peux dépenser un dé d’énergie psionique pour faire cesser tous les effets qui te mettent dans ces états.`,en:`- You have resistance to psychic damage.
+- At the start of your turn, if you are charmed or frightened, you can spend a Psionic Energy die to stop all the effects that put you in those conditions.`},"bulwark of force":{fr:`- Action bonus : choisis des créatures que tu vois à 9 m ou moins de toi, toi compris si tu veux, au plus autant que ton modificateur d’Intelligence (minimum 1).
+- Chacune bénéficie d’un abri partiel pendant 1 minute ; l’effet cesse avant si tu es neutralisé.
+- Une fois par repos long ; dépense un dé d’énergie psionique pour le refaire avant.`,en:`- Bonus action: pick creatures that you see within 30 feet of you, yourself included if you wish, at most as many as your Intelligence modifier (minimum 1).
+- Each has half cover for 1 minute; the effect stops sooner if you are incapacitated.
+- Once per long rest; spend a Psionic Energy die to do it again sooner.`},"telekinetic master":{fr:`- Tu peux lancer télékinésie sans aucune composante, avec l’Intelligence comme caractéristique d’incantation.
+- Tant que tu te concentres sur ce sort, tu peux faire une attaque d’arme par une action bonus à chacun de tes tours, y compris celui où tu le lances.
+- Une fois par repos long ; dépense un dé d’énergie psionique pour le relancer avant.`,en:`- You can cast telekinesis without any components, with Intelligence as your spellcasting ability.
+- As long as you concentrate on this spell, you can make one weapon attack as a bonus action on each of your turns, the one when you cast it included.
+- Once per long rest; a new casting before then costs a Psionic Energy die.`}}},"purple-dragon":{feats:{"rallying cry":{fr:`- Quand tu utilises Second souffle, choisis jusqu’à trois alliés à 18 m ou moins qui te voient ou t’entendent : chacun récupère autant de PV que ton niveau de guerrier.
+- Dans les Royaumes oubliés, cet archétype est réservé aux chevaliers du Cormyr ; le MJ peut lever cette restriction.`,en:`- When you use Second Wind, pick up to three allies no more than 60 feet away who can see or hear you: each regains as many hit points as your fighter level.
+- In the Forgotten Realms this archetype belongs to the knights of Cormyr; the DM can lift that restriction.`},"royal envoy":{fr:`- Tu maîtrises la compétence Persuasion. Si tu l’avais déjà, choisis à la place Dressage, Intimidation, Perspicacité ou Représentation.
+- Dans les deux cas, ton bonus de maîtrise est doublé pour tous tes tests de Persuasion.`,en:`- You gain proficiency in Persuasion. If you already had it, choose Animal Handling, Insight, Intimidation or Performance instead.
+- In both cases, your proficiency bonus is doubled on all your Persuasion checks.`},"inspiring surge":{fr:`- Quand tu utilises Sursaut d’activité, choisis un allié à 18 m ou moins qui te voit ou t’entend : il peut faire une attaque d’arme, au corps à corps ou à distance, par sa réaction.
+- Niveau 18 : tu choisis deux alliés à 18 m ou moins au lieu d’un.`,en:`- When you use Action Surge, pick one ally no more than 60 feet away who can see or hear you: they can make one weapon attack, melee or ranged, with their reaction.
+- 18th level: you pick two allies up to 60 feet away instead of one.`},bulwark:{fr:`- Quand tu utilises Indomptable pour relancer un jet de sauvegarde d’Intelligence, de Sagesse ou de Charisme, et que tu n’es pas neutralisé, choisis un allié à 18 m ou moins qui a raté lui aussi son jet contre le même effet.
+- S’il te voit ou t’entend, il relance son jet de sauvegarde et doit garder le nouveau résultat.`,en:`- When you use Indomitable to reroll an Intelligence, Wisdom or Charisma saving throw, and you aren’t incapacitated, pick one ally no more than 60 feet away who also failed their save against the same effect.
+- If they can see or hear you, they reroll that save and must keep the new result.`}}},"rune-knight":{page:44,feats:{"bonus proficiencies":{fr:`- Tu maîtrises les outils de forgeron.
+- Tu apprends le géant : tu sais le parler, le lire et l’écrire.`,en:`- You are proficient with smith’s tools.
+- You learn the Giant language: you can speak it, read it and write it.`},"rune carver":{fr:`- Tu connais 2 runes de ton choix (voir les options), puis 3 au niveau 7, 4 au niveau 10 et 5 au niveau 15. Certaines demandent un niveau de guerrier minimum.
+- À chaque niveau de guerrier gagné, tu peux échanger une rune connue contre une autre.
+- À la fin d’un repos long, touche autant d’objets que tu connais de runes et grave sur chacun une rune différente. Une rune reste jusqu’à la fin de ton prochain repos long ; un objet ne porte qu’une de tes runes à la fois.
+- Objets possibles : arme, armure, bouclier, bijou, ou toute autre chose qui se porte ou se tient en main.
+- Chaque rune a un effet permanent tant que tu portes ou transportes l’objet, et un effet à invoquer, une fois par repos court ou long.
+- DD de sauvegarde de tes runes : 8 + ton bonus de maîtrise + ton modificateur de Constitution.`,en:`- You know 2 runes of your choosing (see the options), then 3 at 7th level, 4 at 10th level and 5 at 15th level. Some call for a minimum fighter level.
+- With each fighter level gained, you can trade a known rune for another.
+- After a long rest, touch as many objects as you know runes and carve a different rune on each. A rune stays until your next long rest is over; an object holds only one of your runes at once.
+- Possible objects: weapon, armor, shield, jewelry, or anything else that can be worn or held in hand.
+- Every rune has a constant effect while you wear or carry the object, and an effect to invoke, once per short or long rest.
+- Save DC of your runes: 8 + your Constitution modifier + your proficiency bonus.`,options:[{nfr:"Rune des nuages",nen:"Cloud Rune",niveau:3,fr:`- Permanent : avantage aux tests de Dextérité (Escamotage) et de Charisme (Supercherie).
+- Invocation, par une réaction, quand toi ou une créature que tu vois à 9 m de toi au plus êtes touchés par un jet d’attaque : choisis une autre créature à 9 m de toi au plus, sauf l’attaquant. Elle devient la cible, avec le même jet, quelle que soit la portée de l’attaque.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Constant: advantage on Dexterity (Sleight of Hand) and Charisma (Deception) checks.
+- Invoked, with a reaction, when an attack roll hits you or a creature that you see no more than 30 feet away: pick another creature up to 30 feet from you, except the attacker. It becomes the target, with the same roll, whatever the range of the attack.
+- After invoking this rune, you need a short or long rest before invoking it again.`},{nfr:"Rune du feu",nen:"Fire Rune",niveau:3,fr:`- Permanent : ton bonus de maîtrise est doublé pour les tests de caractéristique où tu utilises un outil que tu maîtrises.
+- Invocation, quand tu touches une créature avec une arme : des chaînes de feu lui infligent 2d6 dégâts de feu de plus. Elle doit réussir un jet de sauvegarde de Force, sinon elle est entravée pendant 1 minute.
+- Ainsi entravée, elle subit 2d6 dégâts de feu au début de chacun de ses tours. Elle refait la sauvegarde à la fin de chacun de ses tours ; une réussite fait disparaître les chaînes.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Constant: your proficiency bonus is doubled for ability checks made with a tool you are proficient in.
+- Invoked, when your weapon hits a creature: chains of fire deal it 2d6 more fire damage. It has to pass a Strength saving throw, otherwise it is restrained for 1 minute.
+- Restrained this way, it suffers 2d6 fire damage as each of its turns begins. It rolls the save again as each of its turns ends; a success makes the chains vanish.
+- After invoking this rune, you need a short or long rest before invoking it again.`},{nfr:"Rune du givre",nen:"Frost Rune",niveau:3,fr:`- Permanent : avantage aux tests de Sagesse (Dressage) et de Charisme (Intimidation).
+- Invocation, par une action bonus : pendant 10 minutes, +2 à tous tes tests de caractéristique et jets de sauvegarde de Force ou de Constitution.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Constant: advantage on Wisdom (Animal Handling) and Charisma (Intimidation) checks.
+- Invoked, with a bonus action: for 10 minutes, +2 to all your Strength or Constitution ability checks and saves.
+- After invoking this rune, you need a short or long rest before invoking it again.`},{nfr:"Rune de la pierre",nen:"Stone Rune",niveau:3,fr:`- Permanent : avantage aux tests de Sagesse (Perspicacité) et vision dans le noir sur 36 m.
+- Invocation, par une réaction, quand une créature que tu vois termine son tour à 9 m de toi au plus : elle doit réussir un jet de sauvegarde de Sagesse, sinon tu la charmes pendant 1 minute.
+- Ainsi charmée, elle est neutralisée, comme dans un rêve, et sa vitesse tombe à 0. Elle refait la sauvegarde à la fin de chacun de ses tours ; une réussite met fin à l’effet.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Constant: advantage on Wisdom (Insight) checks and darkvision up to 120 feet.
+- Invoked, with a reaction, when a creature that you see finishes its turn no more than 30 feet away: it has to pass a Wisdom saving throw, otherwise you charm it for 1 minute.
+- Charmed this way, it is incapacitated, as if dreaming, and its speed drops to 0. It rolls the save again as each of its turns ends; a success stops the effect.
+- After invoking this rune, you need a short or long rest before invoking it again.`},{nfr:"Rune des collines",nen:"Hill Rune",niveau:7,fr:`- Demande le niveau 7 de guerrier.
+- Permanent : avantage aux jets de sauvegarde contre l’état empoisonné et résistance aux dégâts de poison.
+- Invocation, par une action bonus : résistance aux dégâts contondants, perforants et tranchants pendant 1 minute.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Requires 7th fighter level.
+- Constant: advantage on saves against the poisoned condition, and resistance to poison damage.
+- Invoked, with a bonus action: for 1 minute, you resist bludgeoning, piercing and slashing damage.
+- After invoking this rune, you need a short or long rest before invoking it again.`},{nfr:"Rune des tempêtes",nen:"Storm Rune",niveau:7,fr:`- Demande le niveau 7 de guerrier.
+- Permanent : avantage aux tests d’Intelligence (Arcanes) ; tu ne peux pas être surpris, sauf si tu es neutralisé.
+- Invocation, par une action bonus : tu entres en transe prophétique pendant 1 minute, ou jusqu’à ce que tu sois neutralisé.
+- Pendant la transe, quand toi ou une autre créature que tu vois à 18 m de toi au plus faites un jet d’attaque, un jet de sauvegarde ou un test de caractéristique, ta réaction peut donner l’avantage ou le désavantage à ce jet.
+- Une fois la rune invoquée, il te faut un repos court ou long pour l’invoquer de nouveau.`,en:`- Requires 7th fighter level.
+- Constant: advantage on Intelligence (Arcana) checks; you cannot be surprised, except while incapacitated.
+- Invoked, with a bonus action: you fall into a prophetic trance for 1 minute, or until something incapacitates you.
+- During the trance, when you or another creature that you see no more than 60 feet away makes an ability check, an attack roll or a saving throw, your reaction can give that roll advantage or disadvantage.
+- After invoking this rune, you need a short or long rest before invoking it again.`}]},"giant's might":{fr:`- Par une action bonus, tu prends la puissance d’un géant pendant 1 minute.
+- Si tu es plus petit que la taille G, tu passes à la taille G avec tout ce que tu portes. S’il n’y a pas assez de place, ta taille ne change pas.
+- Tu as l’avantage aux tests et aux jets de sauvegarde de Force.
+- Une fois à chacun de tes tours, une attaque réussie avec une arme ou à mains nues peut infliger 1d6 dégâts de plus.
+- Nombre d’utilisations : ton bonus de maîtrise. Elles reviennent toutes après un repos long.`,en:`- With a bonus action, you take on a giant’s power for 1 minute.
+- If your size is below Large, you grow to Large along with everything you wear. Without enough room, your size stays the same.
+- Your Strength checks and saves have advantage.
+- Once during each of your turns, a weapon or unarmed attack that hits can deal 1d6 more damage.
+- Number of uses: your proficiency bonus. They all come back after a long rest.`},"runic shield":{fr:`- Quand un jet d’attaque touche une autre créature que toi, que tu vois à 18 m de toi au plus, ta réaction oblige l’attaquant à relancer le d20. C’est le nouveau résultat qui compte.
+- Nombre d’utilisations : ton bonus de maîtrise. Elles reviennent toutes après un repos long.`,en:`- When an attack roll hits a creature besides you, which you see no more than 60 feet away, your reaction makes the attacker roll the d20 again. Only the new result counts.
+- Number of uses: your proficiency bonus. They all come back after a long rest.`},"great stature":{fr:`- Tu grandis pour de bon : lance 3d4 en gagnant cette capacité ; ta taille augmente de 2,5 cm par point obtenu.
+- Les dégâts supplémentaires de Puissance du géant passent à 1d8.`,en:`- You grow for good: roll 3d4 on gaining this feature; you become 1 inch taller per point rolled.
+- The additional damage of Giant’s Might becomes 1d8.`},"master of runes":{fr:"- Tu peux invoquer deux fois, au lieu d’une, chacune des runes que tu connais. Toutes ces utilisations reviennent après un repos court ou long.",en:"- Each rune you know can now be invoked two times, not just one. A short or long rest gives back all of these uses."},"runic juggernaut":{fr:`- Les dégâts supplémentaires de Puissance du géant passent à 1d10.
+- Quand tu utilises Puissance du géant, tu peux aller jusqu’à la taille TG ; à cette taille, ton allonge augmente de 1,50 m.`,en:`- The additional damage of Giant’s Might becomes 1d10.
+- When you use Giant’s Might, you can grow as far as Huge; at that size, your reach is 5 feet longer.`}}},samourai:{page:35,feats:{"bonus proficiency":{fr:"- Au choix : la maîtrise d’une compétence (Persuasion, Histoire, Représentation ou Perspicacité), ou une langue que tu choisis.",en:"- Your choice: proficiency in one skill (Persuasion, History, Performance or Insight), or one language you pick."},"fighting spirit":{fr:`- À ton tour, par une action bonus, tu gagnes 5 PV temporaires et, jusqu’à la fin de ce tour, l’avantage à tes jets d’attaque d’arme.
+- Le gain passe à 10 PV temporaires au niveau 10, puis à 15 au niveau 15.
+- Trois utilisations, toutes récupérées après un repos long.`,en:`- On your turn, as a bonus action, you gain 5 temporary hit points and, until the end of this turn, advantage on your weapon attack rolls.
+- You gain 10 temporary hit points instead at 10th level, then 15 at 15th level.
+- Three uses, all recovered after a long rest.`},"elegant courtier":{fr:`- Tu ajoutes ton modificateur de Sagesse à tes tests de Charisme (Persuasion).
+- Tu gagnes la maîtrise des jets de sauvegarde de Sagesse. Si tu l’avais déjà, prends à la place celle des jets de sauvegarde de Charisme ou d’Intelligence, à ton choix.`,en:`- You add your Wisdom modifier to your Charisma (Persuasion) checks.
+- You gain proficiency in Wisdom saving throws. If you already had it, take proficiency in Charisma or Intelligence saving throws instead, as you choose.`},"tireless spirit":{fr:"- Quand tu lances l’initiative alors que toutes tes utilisations de Combativité sont dépensées, tu en récupères une.",en:"- When you roll initiative while all your Fighting Spirit uses are spent, you get one back."},"rapid strike":{fr:`- Pendant l’action Attaquer, à ton tour, tu peux renoncer à l’avantage que tu as sur une attaque : la même action te donne une attaque d’arme de plus contre la même cible.
+- Une seule fois par tour.`,en:`- During the Attack action, on your turn, you can give up the advantage you have on an attack: the same action grants you one more weapon attack against the same target.
+- Only once per turn.`},"strength before death":{fr:`- Si des dégâts te mettent à 0 PV sans te tuer sur le coup, tu peux, par ta réaction, rester conscient et jouer aussitôt un tour supplémentaire. Il interrompt le tour en cours.
+- Pendant ce tour, tu es à 0 PV : tout dégât subi compte comme un échec à un jet de sauvegarde contre la mort, selon les règles habituelles, et trois échecs peuvent te tuer.
+- À la fin de ce tour, tu perds connaissance si tu es encore à 0 PV.
+- Une utilisation par repos long.`,en:`- If damage puts you at 0 hit points without killing you outright, you can use your reaction to stay conscious and immediately play an extra turn. It interrupts the current turn.
+- During that turn, you are at 0 hit points: any damage you take counts as a failed death saving throw, under the usual rules, and three failures can kill you.
+- At the end of that turn, you fall unconscious if you are still at 0 hit points.
+- One use per long rest.`}}}}},r={optional:{src:"Tasha",page:75,feats:{"additional wizard spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du magicien, rangés par niveau de sort (et non par niveau de personnage).
+- Tours de magie : Lame retentissante (évoc.), Lame aux flammes vertes (évoc.), Ferrage foudroyant (évoc.), Piqûre mentale (ench.), Éruption de lames (invoc.).
+- Niveau 1 : Mixture caustique de Tasha (évoc.).
+- Niveau 2 : Augure (divin., rituel), Amélioration de caractéristique (trans.), Fouet mental de Tasha (ench.).
+- Niveau 3 : Forteresse d’intellect (abjur.), Communication avec les morts (nécro.), Voile spirituel (nécro.), Convocation de fée (invoc.), Convocation de rejeton d’ombre (invoc.), Convocation de mort-vivant (nécro.).
+- Niveau 4 : Divination (divin., rituel), Convocation d’aberration (invoc.), Convocation d’artificiel (invoc.), Convocation d’élémentaire (invoc.).
+- Niveau 6 : Convocation de fiélon (invoc.), Costume d’Outremonde de Tasha (trans.).
+- Niveau 7 : Songe du voile bleu (invoc.).
+- Niveau 9 : Lame du désastre (invoc.).
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The wizard list also includes these spells, sorted by spell level (not character level).
+- Cantrips: Booming Blade (evoc.), Green-Flame Blade (evoc.), Lightning Lure (evoc.), Mind Sliver (ench.), Sword Burst (conj.).
+- Level 1: Tasha’s Caustic Brew (evoc.).
+- Level 2: Augury (divin., ritual), Enhance Ability (trans.), Tasha’s Mind Whip (ench.).
+- Level 3: Intellect Fortress (abjur.), Speak with Dead (necro.), Spirit Shroud (necro.), Summon Fey (conj.), Summon Shadowspawn (conj.), Summon Undead (necro.).
+- Level 4: Divination (divin., ritual), Summon Aberration (conj.), Summon Construct (conj.), Summon Elemental (conj.).
+- Level 6: Summon Fiend (conj.), Tasha’s Otherworldly Guise (trans.).
+- Level 7: Dream of the Blue Veil (conj.).
+- Level 9: Blade of Disaster (conj.).
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de magicien supplémentaires",nen:"Additional Wizard Spells",niveau:1},"cantrip formulas":{fr:`- Ton grimoire contient désormais des formules de tours de magie.
+- À la fin de chaque repos long, si tu les consultes, tu peux échanger un tour de magie de magicien que tu connais contre un autre de la liste du magicien.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Your spellbook now holds formulas for cantrips.
+- Each time a long rest ends, reading them lets you trade a wizard cantrip you know for a different one on the wizard list.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Formules de tours de magie",nen:"Cantrip Formulas",niveau:3}}},subclass:{abjuration:{page:83,feats:{"abjurer savant":{fr:"- Copier un sort d’abjuration dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying an abjuration spell into your spellbook costs you half the gold and time."},"arcane ward":{fr:`- Lancer un sort d’abjuration (niveau 1 minimum) te permet de créer sur toi une protection qui dure jusqu’à la fin de ton prochain repos long. Une création par repos long.
+- PV de la protection : 2 × ton niveau de magicien + ton modificateur d’Intelligence.
+- Elle encaisse les dégâts à ta place ; ce qui dépasse ses PV te revient.
+- À 0 PV, elle ne protège plus mais existe toujours. Chacun de tes sorts d’abjuration (niveau 1 minimum) lui rend 2 PV par niveau du sort.`,en:`- When you cast an abjuration spell of level 1 or higher, you can create a ward on yourself that lasts until you finish a long rest. One creation per long rest.
+- Ward HP: 2 × your wizard level + your Intelligence modifier.
+- It absorbs damage in your place; whatever exceeds its HP goes to you.
+- At 0 HP it no longer protects but still exists. Each abjuration spell of level 1 or higher you cast gives it back 2 HP per level of the spell.`},"projected ward":{fr:`- Réaction, quand une créature visible à 9 m au plus subit des dégâts : ta Protection magique les encaisse.
+- Si elle tombe à 0 PV, le reste des dégâts va à cette créature.`,en:`- Reaction, when a visible creature 30 feet away at most takes damage: your Arcane Ward absorbs it.
+- If the ward drops to 0 HP, the rest of the damage goes to that creature.`},"improved abjuration":{fr:"- Quand un sort d’abjuration te demande un test de caractéristique à l’incantation (Contresort, Dissipation de la magie…), ton bonus de maîtrise s’y ajoute.",en:"- When an abjuration spell asks you for an ability check during casting (Counterspell, Dispel Magic…), your proficiency bonus is added to it."},"spell resistance":{fr:"- Contre les sorts : avantage à toutes tes sauvegardes et résistance à leurs dégâts.",en:"- Against spells: advantage on all your saves and resistance to their damage."}}},bladesinging:{page:76,feats:{"training in war and song":{fr:`- Tu maîtrises les armures légères et un type d’arme de corps à corps à une main, que tu choisis.
+- Tu maîtrises aussi la compétence Représentation, si ce n’est pas déjà fait.`,en:`- Light armor joins your proficiencies, along with a single kind of one-handed melee weapon, which you choose.
+- So does the Performance skill, unless you had it before.`},bladesong:{fr:`- Par une action bonus, tu lances le Chant de la lame pour 1 minute. Il faut n’avoir ni bouclier, ni armure intermédiaire ou lourde.
+- Pendant le chant, ton modificateur d’Intelligence (minimum +1) s’ajoute à ta CA et à tes jets de sauvegarde de Constitution pour garder ta concentration.
+- Ta vitesse au sol augmente de 3 m et tu as l’avantage aux tests de Dextérité (Acrobaties).
+- Le chant s’arrête si tu es neutralisé, si tu prends un bouclier ou une armure intermédiaire ou lourde, ou si tu attaques avec une arme tenue à deux mains. Tu peux aussi l’arrêter quand tu veux, sans action.
+- Autant d’utilisations que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- With a bonus action, you begin the Bladesong for 1 minute. You must have no shield and no medium or heavy armor.
+- During the song, your Intelligence modifier (minimum +1) is added to your AC and to your Constitution saving throws to keep your concentration.
+- You walk 10 feet faster and have advantage on Dexterity (Acrobatics) checks.
+- The song stops if you become incapacitated, if you take up a shield or put on medium or heavy armor, or if you attack with a weapon held in two hands. You can also stop it whenever you like, without an action.
+- You have as many uses as your proficiency bonus; all of them come back at the end of a long rest.`},"extra attack":{fr:`- Quand tu fais l’action Attaquer à ton tour, tu portes deux attaques au lieu d’une.
+- Tu peux remplacer l’une des deux par un de tes tours de magie.`,en:`- Taking the Attack action on your turn lets you make two attacks instead of one.
+- You can swap either of the two for a cantrip you know.`},"song of defense":{fr:"- Réaction, pendant ton Chant de la lame : quand tu subis des dégâts, dépense un emplacement de sort pour les réduire de 5 par niveau de cet emplacement.",en:"- Reaction, during your Bladesong: when you are hurt, spend a spell slot to lower the damage by 5 per level of that slot."},"song of victory":{fr:"- Pendant ton Chant de la lame, ton modificateur d’Intelligence (minimum +1) s’ajoute aux dégâts de tes attaques d’arme de corps à corps.",en:"- During your Bladesong, your melee weapon attacks deal extra damage equal to your Intelligence modifier (minimum +1)."}}},divination:{page:84,feats:{"diviner savant":{fr:"- Copier un sort de divination dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying a divination spell into your spellbook costs you half the usual gold and time."},portent:{fr:`- Après chaque repos long, lance deux d20 et garde les résultats : ce sont tes jets prophétiques.
+- Tu peux substituer l’un d’eux au d20 d’un jet d’attaque, d’un jet de sauvegarde ou d’un test de caractéristique, fait par toi ou par une créature que tu vois.
+- Annonce-le avant que le dé soit lancé ; une seule substitution par tour.
+- Chaque résultat sert une fois. Ceux qui restent sont perdus au repos long suivant.`,en:`- After each long rest, roll two d20s and keep the results: these are your foretelling rolls.
+- You may swap one of them for the d20 of an attack, a saving throw or an ability check, whether it is yours or that of a creature you see.
+- Announce it before the die is cast; only one swap per turn.
+- Each result works once. Any left over are lost at the next long rest.`},"expert divination":{fr:`- Lancer un sort de divination (niveau 2 au moins) avec un emplacement de sort te rend un emplacement déjà dépensé.
+- L’emplacement rendu est d’un niveau plus bas que le sort lancé, et de niveau 5 au maximum.`,en:`- Casting a divination spell (2nd level at least) with a spell slot gives you back one slot you had already spent.
+- The slot you get back is of a lower level than the spell you cast, and never above 5th level.`},"the third eye":{fr:`- Par une action, prends un des avantages ci-dessous.
+- Il dure jusqu’à ton prochain repos court ou long, ou jusqu’à ce que tu sois neutralisé.
+- Une fois par repos court ou long.`,en:`- As an action, take one of the benefits below.
+- It lasts until your next short or long rest, or until you are incapacitated.
+- Once per short or long rest.`,options:[{nfr:"Compréhension supérieure",nen:"Greater Comprehension",niveau:10,fr:"- Tu lis toutes les langues.",en:"- Every written language is readable to you."},{nfr:"Vision dans le noir",nen:"Darkvision",niveau:10,fr:"- Tu vois dans le noir jusqu’à 18 m.",en:"- You have darkvision up to 60 feet."},{nfr:"Vision éthérée",nen:"Ethereal Sight",niveau:10,fr:"- Ton regard porte dans le plan Éthéré jusqu’à 18 m.",en:"- Your sight reaches into the Ethereal Plane, up to 60 feet."},{nfr:"Voir l’invisible",nen:"See Invisibility",niveau:10,fr:"- Les créatures et objets invisibles te sont visibles jusqu’à 3 m, s’ils sont dans ta ligne de vue.",en:"- Invisible creatures and objects are visible to you up to 10 feet away, if they are in your line of sight."}]},"greater portent":{fr:"- Pour Présage, tu lances désormais trois d20 et non deux.",en:"- For Portent, you now roll three d20s, not two."}}},enchantement:{page:84,feats:{"enchantment savant":{fr:"- Copier un sort d’enchantement dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying an enchantment spell into your spellbook costs you half as much gold and time."},"hypnotic gaze":{fr:`- Par une action, tu vises une créature que tu vois à 1,50 m ou moins. Si elle peut te voir ou t’entendre, elle fait un jet de sauvegarde de Sagesse (DD de tes sorts de magicien).
+- Échec : elle est charmée jusqu’à la fin de ton tour suivant. Hébétée, elle est neutralisée et sa vitesse est de 0.
+- À chacun de tes tours suivants, une nouvelle action prolonge l’effet jusqu’à la fin du tour d’après.
+- L’effet cesse si tu t’écartes à plus de 1,50 m d’elle, si elle ne peut plus ni te voir ni t’entendre, ou si elle est blessée.
+- Quand l’effet se termine, ou si elle réussit sa première sauvegarde, tu dois finir un repos long avant de la viser de nouveau.`,en:`- With an action, you target a creature you see no more than 5 feet away. If it can see or hear you, it makes a Wisdom saving throw (your wizard spell save DC).
+- Failure: it is charmed until your next turn ends. Dazed, it is incapacitated and its speed is 0.
+- On each of your following turns, another action extends the effect until the end of the turn after.
+- The effect stops if you step more than 5 feet away from it, if it can no longer see or hear you, or if it takes damage.
+- When the effect is over, or if it succeeds on its first save, you must finish a long rest before targeting it again.`},"instinctive charm":{fr:`- Réaction : quand une créature que tu vois à 9 m ou moins fait un jet d’attaque contre toi, tu peux détourner le coup si une autre créature est à portée de cette attaque. Décide-toi avant de savoir si le coup porte.
+- L’attaquant fait un jet de sauvegarde de Sagesse (DD de tes sorts de magicien).
+- Échec : il doit attaquer la créature la plus près de lui, sans compter toi ni lui-même. S’il y en a plusieurs à égale distance, il choisit.
+- Réussite : tu dois finir un repos long avant de réutiliser cette capacité contre lui.
+- Aucun effet sur une créature qui ne peut pas être charmée.`,en:`- Reaction: when a creature you see no more than 30 feet away makes an attack roll against you, you can turn the blow aside if another creature is within range of that attack. Decide before you know whether the blow lands.
+- The attacker makes a Wisdom saving throw (your wizard spell save DC).
+- Failure: it must attack the creature nearest to it, not counting you or itself. If several are equally near, it chooses.
+- Success: you must finish a long rest before using this power against it again.
+- No effect on a creature that cannot be charmed.`},"split enchantment":{fr:"- Quand ton sort d’enchantement (niveau 1 minimum) ne vise qu’une créature, tu peux en viser une deuxième avec le même sort.",en:"- When your enchantment spell (1st level at least) targets only one creature, you can target another one with the same spell."},"alter memories":{fr:`- Quand ton sort d’enchantement charme une créature ou plus, tu peux en choisir une qui ignorera qu’elle est charmée.
+- Une seule fois, avant la fin du sort, tu peux aussi dépenser ton action pour effacer une partie de ses souvenirs : elle fait un jet de sauvegarde d’Intelligence (DD de tes sorts de magicien).
+- Échec : elle oublie une partie des heures passées sous ton charme : 1 + ton modificateur de Charisme (minimum 1 heure). Tu peux lui en ôter moins, et jamais plus que la durée du sort.`,en:`- When your enchantment spell charms one creature or more, you can pick one that will not realize it is charmed.
+- Only once, before the spell is over, you can also spend your action to erase part of its memories: it makes an Intelligence saving throw (your wizard spell save DC).
+- Failure: it forgets some of the hours spent under your charm: 1 + your Charisma modifier (minimum 1 hour). You can take away less, and never more than the duration of the spell.`}}},illusion:{page:85,feats:{"illusion savant":{fr:"- Recopier un sort d’illusion dans ton grimoire te coûte moitié moins de temps et d’or.",en:"- Copying an illusion spell into your spellbook costs you half as much time and gold."},"improved minor illusion":{fr:`- Tu apprends illusion mineure. Si tu connais déjà ce tour de magie, prends-en un autre de ton choix dans la liste du magicien. Dans les deux cas, il ne compte pas dans ton nombre de tours de magie connus.
+- Une seule incantation d’illusion mineure peut te donner à la fois un son et une image.`,en:`- You learn minor illusion. If you already know this cantrip, take another one of your choice from the wizard list. Either way, it is not counted in your number of cantrips known.
+- A single casting of minor illusion can give you both a sound and an image.`},"malleable illusions":{fr:"- Quand tu lances un sort d’illusion qui dure au moins 1 minute, tu peux ensuite, par une action, modifier l’illusion dans les limites fixées par le sort. Tu dois la voir.",en:"- When you cast an illusion spell that lasts at least 1 minute, you can later use an action to alter the illusion within the limits set by the spell. You must be able to see it."},"illusory self":{fr:`- Réaction, quand une créature fait un jet d’attaque contre toi : un double illusoire s’interpose. L’attaque échoue d’office, puis le double disparaît.
+- Une utilisation par repos court ou long.`,en:`- Reaction, when a creature makes an attack roll against you: an illusory double steps in between. The attack fails outright, then the double vanishes.
+- One use per short or long rest.`},"illusory reality":{fr:`- Quand tu lances un sort d’illusion (pas un tour de magie), tu peux rendre réel un objet de cette illusion, à condition qu’il soit inanimé et non magique. Cela te prend une action bonus à ton tour, pendant que le sort est actif.
+- L’objet est réel pendant 1 minute : tes alliés peuvent par exemple traverser un pont illusoire.
+- Il ne peut ni infliger de dégâts, ni blesser directement quelqu’un.`,en:`- When you cast an illusion spell (not a cantrip), you can turn one object of that illusion real, provided it is inanimate and nonmagical. This takes a bonus action on your turn, while the spell is active.
+- The object is real for 1 minute: your allies can for example walk across an illusory bridge.
+- It can neither deal damage nor directly injure anyone.`}}},invocation:{page:86,feats:{"conjuration savant":{fr:"- Copier un sort d’invocation dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying a conjuration spell into your spellbook costs you half the gold and time."},"minor conjuration":{fr:`- Action : un objet inanimé apparaît dans ta main, ou au sol dans un espace libre et visible à 3 m au plus.
+- Limites : 90 cm de côté, 5 kg, et la forme d’un objet non magique que tu as déjà vu.
+- Sa nature magique saute aux yeux : il diffuse une lumière faible sur 1,50 m.
+- Il disparaît après 1 heure, s’il subit des dégâts, ou si tu en crées un autre.
+- À noter : l’erratum officiel ajoute que l’objet disparaît aussi s’il inflige des dégâts.`,en:`- Action: an inanimate object appears in your hand, or on the ground in a free, visible space 10 feet away at most.
+- Limits: 3 feet per side, 10 pounds, and the form of a nonmagical object you have already seen.
+- Its magical nature is plain to see: it gives off dim light for 5 feet.
+- It vanishes after 1 hour, if it takes damage, or if you make another one.
+- Note: the official erratum adds that the object also vanishes if it deals damage.`},"benign transposition":{fr:`- Action : tu te téléportes à 9 m au plus, vers un espace libre que tu vois.
+- Variante : tu échanges ta place avec une créature consentante de taille Petite ou Moyenne, à la même portée.
+- Se recharge après un repos long, ou dès ton prochain sort d’invocation (niveau 1 minimum).`,en:`- Action: you teleport 30 feet at most, to a free space you see.
+- Variant: you swap places with a willing Small or Medium creature, at the same range.
+- Recharges after a long rest, or as soon as you cast a conjuration spell of level 1 or higher.`},"focused conjuration":{fr:"- Les dégâts ne peuvent plus briser ta concentration sur un sort d’invocation.",en:"- Damage can no longer break your concentration on a conjuration spell."},"durable summons":{fr:"- Les créatures que tes sorts d’invocation appellent ou créent reçoivent 30 PV temporaires.",en:"- Creatures that your conjuration spells summon or create receive 30 temporary HP."}}},"magie-guerre":{page:37,feats:{"arcane deflection":{fr:`- Réaction, quand une attaque te touche ou qu’un de tes jets de sauvegarde échoue : tu ajoutes 2 à ta CA contre cette attaque, ou 4 au jet de sauvegarde raté.
+- En échange, jusqu’à la fin de ton prochain tour, les tours de magie sont les seuls sorts que tu peux lancer.`,en:`- Reaction, when an attack hits you or one of your saving throws fails: you add 2 to your AC against that attack, or 4 to the failed saving throw.
+- In exchange, until the end of your next turn, cantrips are the only spells you can cast.`},"tactical wit":{fr:"- Tu ajoutes ton modificateur d’Intelligence à tes jets d’initiative.",en:"- You add your Intelligence modifier to your initiative rolls."},"power surge":{fr:`- Tu stockes des surtensions, au plus autant que ton modificateur d’Intelligence (minimum 1). Après chaque repos long, ta réserve revient à 1.
+- Tu en gagnes une quand tu mets fin à un sort avec dissipation de la magie ou contresort, et une à la fin d’un repos court si ta réserve est vide.
+- Une fois par tour, quand un de tes sorts de magicien blesse une créature ou un objet, tu peux dépenser une surtension : la cible subit en plus la moitié de ton niveau de magicien en dégâts de force.`,en:`- You store power surges, at most as many as your Intelligence modifier (minimum 1). After each long rest, your reserve goes back to 1.
+- You gain one when you end a spell with dispel magic or counterspell, and one at the end of a short rest if your reserve is empty.
+- Once per turn, when one of your wizard spells hurts a creature or an object, you can spend a power surge: the target takes extra force damage equal to half your wizard level.`},"durable magic":{fr:"- Pendant que tu te concentres sur un sort, tu as +2 à la CA et à tous tes jets de sauvegarde.",en:"- While you are concentrating on a spell, you have +2 to AC and to all your saving throws."},"deflecting shroud":{fr:"- Quand tu utilises Déviation arcanique, un arc d’énergie peut jaillir de toi vers trois créatures au plus, que tu choisis et que tu vois à 18 m ou moins de toi. Chacune subit la moitié de ton niveau de magicien en dégâts de force.",en:"- When you use Arcane Deflection, an arc of energy can leap from you to at most three creatures that you choose and can see within 60 feet of you. Each takes force damage equal to half your wizard level."}}},necromancie:{page:86,feats:{"necromancy savant":{fr:"- Copier un sort de nécromancie dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying a necromancy spell into your spellbook costs you half as much gold and time."},"grim harvest":{fr:`- Une fois par tour, si ton sort (niveau 1 minimum) tue au moins une créature, tu regagnes des PV : le double du niveau du sort, ou le triple pour un sort de nécromancie.
+- Tuer un mort-vivant ou une créature artificielle ne te rend rien.`,en:`- Once per turn, if your spell (1st level at least) kills one creature or more, you get hit points back: double the level of the spell, or triple for a necromancy spell.
+- Killing an undead or a construct gives you nothing.`},"undead thralls":{fr:`- Animation des morts entre dans ton grimoire, si tu ne l’as pas déjà.
+- Chaque fois que tu lances ce sort, tu peux viser un corps ou un tas d’ossements supplémentaire, et obtenir ainsi un squelette ou un zombi de plus.
+- Tout mort-vivant créé par un de tes sorts de nécromancie a un maximum de PV augmenté de ton niveau de magicien, et ajoute ton bonus de maîtrise aux dégâts de ses attaques d’arme.`,en:`- Animate Dead goes into your spellbook, if you do not have it already.
+- Each time you cast that spell, you can target one additional corpse or pile of bones, and so obtain one more skeleton or zombie.
+- Any undead created by one of your necromancy spells has its hit point maximum raised by your wizard level, and adds your proficiency bonus to the damage of its weapon attacks.`},"inured to undeath":{fr:`- Tu as la résistance aux dégâts nécrotiques.
+- Rien ne peut réduire ton maximum de PV.`,en:`- You have resistance to necrotic damage.
+- Nothing can reduce your hit point maximum.`},"command undead":{fr:`- Par une action, tu vises un mort-vivant que tu vois à 18 m ou moins, même créé par un autre magicien. Il fait un jet de sauvegarde de Charisme (DD de tes sorts de magicien).
+- Échec : il devient ton ami et suit tes ordres jusqu’à ce que tu utilises de nouveau cette capacité.
+- Réussite : cette capacité ne marchera plus jamais sur lui.
+- Avec 8 ou plus en Intelligence, il a l’avantage à cette sauvegarde.
+- Avec 12 ou plus, s’il a échoué, il peut refaire la sauvegarde à la fin de chaque heure et se libère dès qu’il réussit.`,en:`- With an action, you target an undead you see no more than 60 feet away, even one created by another wizard. It makes a Charisma saving throw (your wizard spell save DC).
+- Failure: it becomes your friend and follows your orders until you use this power again.
+- Success: this power will never work on it again.
+- With an Intelligence of 8 or more, it has advantage on this save.
+- With 12 or more, after a failure, it can repeat the save at the end of every hour and breaks free as soon as it succeeds.`}}},scribes:{page:77,feats:{"wizardly quill":{fr:`- Par une action bonus, tu fais apparaître une plume magique de taille TP dans ta main libre.
+- Elle écrit sans encre, dans la couleur que tu veux.
+- Avec elle, copier un sort dans ton grimoire ne prend que 2 minutes par niveau du sort.
+- Passer la plume au-dessus d’un texte qu’elle a écrit, à 1,50 m de toi au plus, l’efface : cela prend une action bonus.
+- Elle disparaît si tu en crées une autre ou si tu meurs.`,en:`- A bonus action puts a Tiny magic quill in your free hand.
+- It writes with no ink at all, in whatever color you like.
+- Copying a spell into your spellbook with it takes only 2 minutes for each level of the spell.
+- Passing the quill above text it wrote, no more than 5 feet from you, wipes that text away: this takes a bonus action.
+- It vanishes when you make another or when you die.`},"awakened spellbook":{fr:`- Tant que tu tiens ton grimoire, il te sert de focaliseur pour tes sorts de magicien et te donne les deux avantages suivants.
+- Quand tu lances un sort de magicien avec un emplacement, tu peux changer son type de dégâts, pour cette fois, contre celui d’un autre sort du grimoire ; cet autre sort doit être du niveau de l’emplacement dépensé.
+- Un sort de magicien lancé en rituel peut garder son temps d’incantation normal, sans les 10 minutes en plus : une fois par repos long.
+- Pour changer de livre, trace des signes magiques avec ta Plume magique, pendant un repos court, dans un livre vierge ou dans un grimoire magique auquel tu es lié.
+- À la fin de ce repos, la conscience et tous tes sorts passent dans le nouveau grimoire ; l’ancien, s’il existe encore, perd les siens.`,en:`- With your spellbook in hand, it is a focus for your wizard spells and brings you the next two benefits.
+- A wizard spell you cast with a slot can swap its damage type, this one time, for that of another spell in the book; that other spell must match the level of the slot spent.
+- A wizard spell cast as a ritual may keep its usual casting time, without the 10 additional minutes: once per long rest.
+- To change books, spend a short rest drawing magic signs with your Wizardly Quill in an empty book, or in a magic spellbook you are attuned to.
+- When that rest ends, the consciousness and all your spells move to the new spellbook; the old one, if there still is one, loses its spells.`},"manifest mind":{fr:`- Par une action bonus, si le grimoire est sur toi, son esprit apparaît dans un espace inoccupé de ton choix à 18 m ou moins : un objet spectral flottant de taille TP, intangible, qui n’occupe pas l’espace et répand une lumière faible sur 3 m.
+- Choisis son aspect : livre fantôme, flot d’écriture ou savant d’autrefois.
+- Il voit et entend, a la vision dans le noir sur 18 m et peut te transmettre ses perceptions par télépathie, sans action.
+- À ton tour, tu peux lancer un sort de magicien depuis l’endroit où il est, avec ses sens. Utilisations par repos long : ton bonus de maîtrise.
+- Une action bonus le déplace de 9 m au plus vers un espace inoccupé que l’un de vous deux voit ; il traverse les créatures, pas les objets.
+- Il disparaît à plus de 90 m de toi, sous l’effet de dissipation de la magie, si le Grimoire éveillé est détruit, si tu meurs ou si tu le renvoies (action bonus).
+- Tu peux l’appeler une fois par repos long ; l’appeler encore coûte un emplacement de sort, quel que soit son niveau.`,en:`- With a bonus action, if the spellbook is on you, its mind appears in an empty space you choose, up to 60 feet away: a floating Tiny spectral object, impossible to touch, which leaves its space free and gives off dim light out to 10 feet.
+- Pick its look: a phantom book, a stream of writing or a scholar of old.
+- It sees and hears, has darkvision out to 60 feet and can pass its perceptions to you by telepathy, with no action.
+- On your turn, you may cast a wizard spell from where it stands, through its senses. Uses per long rest: your proficiency bonus.
+- A bonus action moves it 30 feet at most, to an empty space that either of you sees; it goes through creatures, not through objects.
+- It is gone if it gets over 300 feet from you, if dispel magic is cast on it, if your Awakened Spellbook is destroyed, on your death, or if you send it away (bonus action).
+- You can call it once per long rest; calling it again costs one spell slot, whatever its level.`},"master scrivener":{fr:`- À la fin de chaque repos long, ta Plume magique peut reporter un sort de ton Grimoire éveillé sur une feuille vierge, papier ou parchemin, et en faire un parchemin magique ; le grimoire doit être à 1,50 m de toi au plus.
+- Le sort est de niveau 1 ou 2 et se lance en une action. Sur le parchemin, il compte pour un niveau de plus.
+- Toi seul sais le lire, et lancer le sort te prend une action. Il s’efface une fois lancé, ou à la fin de ton repos long suivant.
+- Un parchemin de sort ordinaire (Guide du maître) te coûte moitié moins d’or et de temps si tu l’écris avec ta Plume magique.`,en:`- At the end of every long rest, your Wizardly Quill can put a spell from your Awakened Spellbook on an empty sheet, paper or parchment, and turn it into a magic scroll; the spellbook has to be no more than 5 feet from you.
+- The spell is of 1st or 2nd level and takes 1 action to cast. On the scroll, it is treated as one level higher.
+- Only you can read it, and casting the spell takes your action. It fades once cast, or when your following long rest ends.
+- A regular spell scroll (Dungeon Master’s Guide) costs you half the gold and half the time if you write it with your Wizardly Quill.`},"one with the word":{fr:`- Avec le grimoire sur toi, tu as l’avantage à tous tes tests d’Intelligence (Arcanes).
+- Si tu subis des dégâts alors que l’esprit du grimoire est manifesté, ta réaction peut le renvoyer pour annuler tous ces dégâts : une fois par repos long.
+- Lance alors 3d6 : le grimoire perd des sorts de ton choix dont les niveaux additionnés atteignent au moins le total. Pour un total de 9 : un sort de niveau 9, trois de niveau 3, ou un autre mélange.
+- Si le grimoire ne contient pas assez de sorts pour payer, tu tombes à 0 PV.
+- Les sorts perdus te sont impossibles à lancer, même depuis un parchemin ou un autre grimoire, jusqu’à ce que tu aies fini 1d6 repos longs ; ils reviennent ensuite dans le livre.`,en:`- With the spellbook on you, every Intelligence (Arcana) check you make has advantage.
+- If damage reaches you while the spellbook’s mind is manifested, your reaction can send it away to cancel the whole of that damage: once per long rest.
+- Then roll 3d6: the spellbook loses spells you pick, whose levels add up to the total or more. For a total of 9: one spell of 9th level, three of 3rd level, or another mix.
+- If the spellbook hasn’t got enough spells to pay with, you fall to 0 hit points.
+- You can’t cast the lost spells, not even from a scroll or a different spellbook, until you have completed 1d6 long rests; after that, they come back to the book.`}}},transmutation:{page:87,feats:{"transmuter savant":{fr:"- Copier un sort de transmutation dans ton grimoire te coûte moitié moins d’or et de temps.",en:"- Copying a transmutation spell into your spellbook costs you half the usual gold and time."},"minor alchemy":{fr:`- Tu peux changer la matière d’un objet non magique fait d’une seule de ces matières : argent, bois, cuivre, fer ou pierre (sauf pierre précieuse). Elle devient une autre matière de la liste.
+- Compte 10 minutes de travail pour 30 décimètres cubes.
+- L’objet retrouve sa matière d’origine après 1 heure, ou dès que tu perds ta concentration, qui fonctionne comme pour un sort.`,en:`- You can change what a nonmagical object is made of, if it is made of only one of these: copper, iron, silver, stone (gemstones excluded) or wood. It becomes another material on the list.
+- Allow 10 minutes of work per 1 cubic foot.
+- The object goes back to its original material after 1 hour, or as soon as you lose your concentration, which works as it does for a spell.`},"transmuter's stone":{fr:`- En 8 heures, tu fabriques une pierre qui donne un avantage à la créature qui la porte, toi ou une autre. Tu choisis l’avantage en la créant :
+- vision dans le noir sur 18 m ;
+- ou +3 m de vitesse, tant que le porteur n’est pas encombré ;
+- ou maîtrise des jets de sauvegarde de Constitution ;
+- ou résistance à un type de dégâts que tu désignes : acide, feu, foudre, froid ou tonnerre.
+- Chaque fois que tu lances un sort de transmutation (niveau 1 au moins) avec la pierre sur toi, tu peux changer son avantage.
+- Créer une nouvelle pierre rend la précédente inerte.`,en:`- Over 8 hours, you make a stone that gives a benefit to the creature carrying it, be it you or somebody else. You pick the benefit as you create it:
+- darkvision out to 60 feet;
+- or +10 feet of speed, provided the bearer isn’t encumbered;
+- or proficiency in Constitution saves;
+- or resistance to one damage type you name: acid, cold, fire, lightning or thunder.
+- Every time you cast a transmutation spell (1st level at least) with the stone on you, you may switch its benefit.
+- Creating a new stone makes the earlier one inert.`},shapechanger:{fr:`- Métamorphose s’ajoute à ton grimoire si elle n’y est pas déjà.
+- Tu peux la lancer sans emplacement de sort, uniquement sur toi, pour devenir une bête de FP 1 ou moins : une fois par repos court ou long.
+- La lancer normalement, avec un emplacement, reste toujours possible.`,en:`- Polymorph joins your spellbook if it isn’t there already.
+- You can cast it without a slot, on yourself only, to become a beast of CR 1 or less: once per short or long rest.
+- Casting it the normal way, with a slot, is always possible too.`},"master transmuter":{fr:`- Par une action, tu vides d’un coup la magie de ta pierre du transmuteur pour produire un des effets ci-dessous.
+- La pierre est détruite ; il te faut un repos long avant d’en créer une autre.`,en:`- As an action, you drain all the magic of your transmuter’s stone at once to produce one of the effects below.
+- The stone is destroyed; you need a long rest before making another.`,options:[{nfr:"Panacée",nen:"Panacea",niveau:14,fr:"- Une créature que tu touches avec la pierre est débarrassée de toutes ses malédictions, maladies et poisons, et retrouve tous ses PV.",en:"- A creature you touch with the stone is rid of every curse, disease and poison on it, and is healed to full hit points."},{nfr:"Restaurer jeunesse",nen:"Restore Youth",niveau:14,fr:`- Une créature consentante que tu touches avec la pierre paraît 3d10 ans de moins, sans descendre sous 13 ans.
+- Sa durée de vie n’augmente pas.`,en:`- A willing creature you touch with the stone looks 3d10 years younger, though never younger than 13.
+- It doesn’t live any longer for it.`},{nfr:"Restaurer la vie",nen:"Restore Life",niveau:14,fr:"- Tu lances relever les morts sur une créature touchée avec la pierre, sans emplacement de sort, même si ce sort n’est pas dans ton grimoire.",en:"- You cast raise dead on a creature touched with the stone, without a slot, even if the spell isn’t in your spellbook."},{nfr:"Transformation majeure",nen:"Major Transformation",niveau:14,fr:`- Un objet non magique tenant dans un cube de 1,50 m devient un autre objet non magique, de taille et de masse proches et de valeur égale ou moindre.
+- Tu dois le manipuler pendant 10 minutes.`,en:`- A nonmagical object that fits in a 5-foot cube becomes a different nonmagical object, close to it in size and mass and worth the same or less.
+- You have to handle it for 10 minutes.`}]}}}}},u={optional:{src:"Tasha",page:48,feats:{"dedicated weapon":{fr:`- À la fin d’un repos court ou long, tu peux toucher une arme et y concentrer ton ki : elle devient pour toi une arme de moine.
+- L’effet dure jusqu’à ce que tu utilises de nouveau cette capacité.
+- Il faut une arme courante ou de guerre, que tu maîtrises, et qui n’a ni la propriété lourde ni la propriété spéciale.
+- Elle s’ajoute à tes armes de moine habituelles : armes courantes de corps à corps et épées courtes.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- On completing a short or long rest, you may touch a weapon and pour your ki into it: it becomes a monk weapon for you.
+- The effect lasts until the next time you use this feature.
+- It takes a simple or martial weapon you are proficient with, having neither the heavy nor the special property.
+- It joins your usual monk weapons: simple melee weapons and shortswords.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Arme dédiée",nen:"Dedicated Weapon",niveau:2},"ki fueled attack":{fr:`- Si tu dépenses au moins 1 point de ki dans l’action que tu fais à ton tour, tu peux attaquer une fois par une action bonus avant la fin de ce tour.
+- Cette attaque se fait à mains nues ou avec une arme de moine.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- When the action you take on your turn uses at least 1 ki point, a bonus action lets you attack once before that turn is over.
+- Make that attack unarmed or with a monk weapon.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Attaque nourrie par le ki",nen:"Ki-Fueled Attack",niveau:3},"quickened healing":{fr:`- Action et 2 points de ki : tu lances un dé d’arts martiaux.
+- Tu récupères un nombre de PV égal au résultat + ton bonus de maîtrise.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Action and 2 ki points: roll one Martial Arts die.
+- You recover hit points equal to the result + your proficiency bonus.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Guérison accélérée",nen:"Quickened Healing",niveau:4},"focused aim":{fr:`- Après un jet d’attaque raté, tu peux dépenser de 1 à 3 points de ki.
+- Chaque point dépensé ajoute 2 au jet, ce qui peut faire toucher l’attaque.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- After an attack roll misses, you may pay 1 to 3 ki points.
+- Each point paid adds 2 to the roll, which can make the attack hit.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Visée concentrée",nen:"Focused Aim",niveau:5}}},subclass:{"ame-solaire":{page:40,feats:{"radiant sun bolt":{fr:`- Avec l’action Attaquer, tu peux projeter un trait de lumière : attaque à distance que tu maîtrises, portée 9 m, avec ton modificateur de Dextérité à l’attaque et aux dégâts.
+- Dégâts radiants : 1d4, puis ton dé d’arts martiaux quand il augmente (1d6 au niveau 5 de moine, 1d8 au niveau 11, 1d10 au niveau 17).
+- Si tu as tiré ce trait pendant ton action Attaquer à ton tour, 1 point de ki et une action bonus te donnent deux traits de plus.
+- Une fois que tu as Attaque supplémentaire, chacune des attaques de ton action Attaquer peut être un de ces traits.
+- À noter : la version originale précise que c’est une attaque de sort à distance.`,en:`- With the Attack action, you can throw a bolt of light: a ranged attack you are proficient with, range 30 feet, using your Dexterity modifier for attack and damage.
+- Radiant damage: 1d4, then your Martial Arts die as it grows (1d6 at 5th monk level, 1d8 at 11th level, 1d10 at 17th level).
+- If you threw this bolt during your Attack action on your turn, 1 ki point and a bonus action give you two more bolts.
+- Once you have Extra Attack, every attack of your Attack action can be one of these bolts.
+- Note: the original version states that it is a ranged spell attack.`},"searing arc strike":{fr:`- Juste après ton action Attaquer à ton tour, tu peux payer 2 points de ki pour lancer Mains brûlantes par une action bonus.
+- Chaque point de ki ajouté monte le sort d’un niveau.
+- Au total (les 2 points de base compris), tu ne peux pas y mettre plus de points de ki que la moitié de ton niveau de moine.`,en:`- Right after your Attack action on your turn, you can pay 2 ki points to cast Burning Hands as a bonus action.
+- Each ki point added raises the spell by one level.
+- In total (the 2 basic points included), you cannot put more ki points into it than half your monk level.`},"searing sunburst":{fr:`- Par une action, tu lances un orbe de lumière vers un point que tu choisis, à 45 m ou moins. Il y éclate en une sphère de 6 m de rayon.
+- Les créatures prises dedans font un jet de sauvegarde de Constitution (DD de ton ki) : 2d6 dégâts radiants en cas d’échec, rien en cas de réussite.
+- Une créature protégée par un abri total opaque est épargnée, sans sauvegarde.
+- Tu peux ajouter de 1 à 3 points de ki : chacun donne 2d6 dégâts supplémentaires.`,en:`- With an action, you throw an orb of light at a point you choose, no more than 150 feet away. It bursts there in a sphere 20 feet in radius.
+- Creatures caught inside make a Constitution saving throw (your ki save DC): 2d6 radiant damage on a failure, nothing on a success.
+- A creature shielded by opaque total cover is spared, with no save.
+- You can add 1 to 3 ki points: each one gives 2d6 additional damage.`},"sun shield":{fr:`- Tu rayonnes : lumière vive à 9 m autour de toi, puis lumière faible sur 9 m de plus. Une action bonus suffit pour l’éteindre ou la rallumer.
+- Réaction : quand une attaque de corps à corps te touche alors que tu brilles, l’attaquant subit 5 + ton modificateur de Sagesse dégâts radiants.`,en:`- You glow: bright light 30 feet around you, then dim light for 30 feet more. A bonus action is enough to put it out or light it again.
+- Reaction: when a melee attack hits you while you are glowing, the attacker takes 5 + your Wisdom modifier radiant damage.`}}},"ascendant-dragon":{page:13,feats:{"draconic disciple":{fr:`- Présence draconique : si tu rates un test de Charisme (Intimidation) ou de Charisme (Persuasion), ta réaction te permet de le relancer. Quand cette relance transforme l’échec en réussite, il te faut un repos long avant de t’en resservir.
+- Frappe draconique : quand ta frappe à mains nues inflige des dégâts, tu peux en faire des dégâts d’acide, de feu, de foudre, de froid ou de poison.
+- Langue des dragons : tu parles, lis et écris le draconique, ou une autre langue de ton choix.`,en:`- Draconic Presence: when a Charisma (Intimidation) or Charisma (Persuasion) check of yours fails, your reaction lets you roll it again. If the new roll makes it a success, you need a long rest before using this again.
+- Draconic Strike: damage from your unarmed strikes can become acid, cold, fire, lightning or poison damage, as you like.
+- Tongue of Dragons: Draconic, or another language you pick, joins those you speak, read and write.`},"breath of the dragon":{fr:`- Quand tu choisis l’action Attaquer à ton tour, un souffle peut remplacer une de tes attaques : cône de 6 m, ou ligne de 9 m de long et 1,50 m de large, à ton choix.
+- Choisis acide, feu, foudre, froid ou poison. Chaque créature de la zone fait un jet de sauvegarde de Dextérité contre le DD de ton ki : deux dés d’arts martiaux de dégâts en cas d’échec, la moitié en cas de réussite.
+- Au niveau 11, les dégâts passent à trois dés d’arts martiaux.
+- Utilisations par repos long : ton bonus de maîtrise. Quand tu n’en as plus, 2 points de ki permettent de souffler encore.`,en:`- During the Attack action on your turn, a breath can stand in for one of your attacks: a 20-foot cone, or a line 30 feet long and 5 feet wide, as you prefer.
+- Pick acid, cold, fire, lightning or poison. Every creature in the area makes a Dexterity save against your ki DC: a failure costs it two Martial Arts dice of damage, a success half that.
+- From 11th level on, the damage is three Martial Arts dice.
+- Uses per long rest: your proficiency bonus. Once they are gone, 2 ki points buy another breath.`},"wings unfurled":{fr:`- Quand tu utilises Porté par le vent, des ailes de dragon spectrales peuvent te pousser dans le dos jusqu’à la fin de ton tour.
+- Grâce à elles, tu voles à une vitesse égale à ta vitesse de marche.
+- Utilisations par repos long : ton bonus de maîtrise.`,en:`- With Step of the Wind, you may sprout ghostly dragon wings that last for the rest of your turn.
+- They let you fly as fast as you walk.
+- Uses per long rest: your proficiency bonus.`},"aspect of the wyrm":{fr:`- Par une action bonus, tu t’entoures pendant 1 minute d’une aura de 3 m, avec un des deux effets ci-dessous.
+- Une fois par repos long ; ensuite, 3 points de ki permettent de recréer l’aura.`,en:`- A bonus action surrounds you with a 10-foot aura for 1 minute, carrying one of the two effects below.
+- Once per long rest; beyond that, 3 ki points bring the aura back.`,options:[{nfr:"Présence terrifiante",nen:"Frightful Presence",niveau:11,fr:`- En créant l’aura, puis par une action bonus à tes tours suivants, désigne une créature dans l’aura : elle doit réussir un jet de sauvegarde de Sagesse contre le DD de ton ki, sinon tu l’effraies pendant 1 minute.
+- Elle refait ce jet à la fin de chacun de ses tours et se libère en cas de réussite.`,en:`- On creating the aura, then with a bonus action on your later turns, name a creature inside it: unless it passes a Wisdom save against your ki DC, it is frightened of you for 1 minute.
+- It rolls the save again as each of its turns ends, and a success frees it.`},{nfr:"Résistance",nen:"Resistance",niveau:11,fr:"- En créant l’aura, choisis acide, feu, foudre, froid ou poison : toi et tes alliés présents dans l’aura résistez à ces dégâts.",en:"- As you create the aura, pick acid, cold, fire, lightning or poison: inside the aura, you and your allies resist that damage."}]},"ascendant aspect":{fr:`- Souffle amplifié : pour 1 point de ki, ton Souffle du dragon devient un cône de 18 m ou une ligne de 27 m de long et 1,50 m de large, à ton choix. Il inflige quatre dés d’arts martiaux en cas d’échec, la moitié en cas de réussite.
+- Vision aveugle sur 3 m : même aveuglé ou dans l’obscurité, tu perçois tout ce qu’un abri total ne cache pas, y compris une créature invisible, sauf si elle a réussi à se cacher de toi.
+- Fureur explosive : quand tu actives Aspect du ver, vise autant de créatures que tu veux parmi celles que tu vois dans l’aura. Chacune doit réussir un jet de sauvegarde de Dextérité contre le DD de ton ki ou subir 3d10 dégâts d’acide, de feu, de foudre, de froid ou de poison, à ton choix.`,en:`- Augment Breath: for 1 ki point, your Breath of the Dragon turns into a 60-foot cone or a line 90 feet long and 5 feet wide, as you prefer. It deals four Martial Arts dice on a failure and half that on a success.
+- Blindsight out to 10 feet: even blinded or in the dark, you perceive all that total cover doesn’t hide, invisible creatures included, except one that has managed to hide from you.
+- Explosive Fury: on activating Aspect of the Wyrm, target as many creatures as you want among those you see in the aura. Each one that fails a Dexterity save against your ki DC takes 3d10 damage: acid, cold, fire, lightning or poison, at your choice.`}}},astral:{page:50,feats:{"arms of the astral self":{fr:`- Par une action bonus et 1 point de ki, tu fais apparaître tes bras astraux pendant 10 minutes, près de tes épaules ou autour de tes bras, avec l’allure de ton choix. Ils disparaissent si tu es neutralisé ou si tu meurs.
+- À leur arrivée, les créatures de ton choix que tu vois à 3 m ou moins font un jet de sauvegarde de Dextérité (DD de ton ki) : deux dés d’arts martiaux en dégâts de force en cas d’échec, rien en cas de réussite.
+- Tant qu’ils sont là, ta Sagesse peut remplacer ta Force pour les tests et les jets de sauvegarde de Force.
+- Ils peuvent porter tes attaques à mains nues : dégâts de force, et ta Sagesse peut y remplacer la Force ou la Dextérité, à l’attaque comme aux dégâts.
+- À ton tour, l’allonge de ces attaques augmente de 1,50 m.`,en:`- With a bonus action and 1 ki point, you make your astral arms appear for 10 minutes, near your shoulders or around your arms, looking as you wish. They fade if you become incapacitated or die.
+- When they arrive, creatures you pick among those you see no more than 10 feet away make a Dexterity saving throw (your ki save DC): two Martial Arts dice of force damage on a failure, nothing on a success.
+- As long as they are there, your Wisdom can replace your Strength for Strength checks and saves.
+- They can deliver your unarmed strikes: force damage, and your Wisdom can replace Strength or Dexterity there, for attack and damage alike.
+- On your turn, the reach of these strikes grows by 5 feet.`},"visage of the astral self":{fr:`- Par une action bonus et 1 point de ki, tu couvres ton visage d’un masque astral pendant 10 minutes, avec l’allure de ton choix. Il disparaît si tu es neutralisé ou si tu meurs.
+- L’action bonus qui appelle tes bras astraux peut aussi appeler ce visage ; son point de ki reste à payer.
+- Vue : tu vois normalement dans les ténèbres, magiques ou non, jusqu’à 36 m.
+- Esprit : avantage aux tests de Sagesse (Perspicacité) et de Charisme (Intimidation).
+- Voix : quand tu parles, tu peux n’être entendu que d’une créature de ton choix que tu vois à 18 m ou moins, ou au contraire te faire entendre de toutes les créatures à 180 m ou moins.`,en:`- With a bonus action and 1 ki point, you cover your face with an astral mask for 10 minutes, looking as you wish. It fades if you become incapacitated or die.
+- The bonus action that calls your astral arms can also call this visage; its ki point must still be paid.
+- Sight: darkness, magical or not, does not hinder your vision up to 120 feet.
+- Spirit: advantage on Charisma (Intimidation) and Wisdom (Insight) checks.
+- Voice: when speaking, you can be heard by just one creature you pick and see no more than 60 feet away, or on the contrary be heard by every creature up to 600 feet away.`},"body of the astral self":{fr:`- Quand tes bras et ton visage astraux sont présents tous les deux, tu peux faire apparaître aussi le corps astral, sans action. Il t’enveloppe comme une armure, avec l’allure de ton choix.
+- Réaction : quand tu subis des dégâts d’acide, de feu, de force, de foudre, de froid ou de tonnerre, tu les réduis de 1d10 + ton modificateur de Sagesse (réduction minimale de 1).
+- Une fois à chacun de tes tours, quand tes bras astraux touchent une cible, tu peux ajouter un dé d’arts martiaux aux dégâts.`,en:`- When your astral arms and visage are both present, you can make the astral body appear as well, without an action. It wraps you like armor, looking as you wish.
+- Reaction: when acid, cold, fire, force, lightning or thunder damage hurts you, you lower it by 1d10 + your Wisdom modifier (by 1 at least).
+- One hit by your astral arms on each of your turns can deal one more Martial Arts die of damage.`},"awakened astral self":{fr:`- Par une action bonus et 5 points de ki, tu appelles d’un coup les bras, le visage et le corps astraux, et tu les éveilles pendant 10 minutes. L’éveil cesse avant si tu es neutralisé ou si tu meurs.
+- Pendant l’éveil, ta CA augmente de 2.
+- Quand Attaque supplémentaire te donne deux attaques, tu peux en faire trois, à condition de les porter toutes avec tes bras astraux.`,en:`- With a bonus action and 5 ki points, you call the astral arms, visage and body all at once, and awaken them for 10 minutes. The awakening stops sooner if you become incapacitated or die.
+- While awakened, your AC goes up by 2.
+- When Extra Attack gives you two attacks, you can make three, provided your astral arms deliver all of them.`}}},kensei:{page:41,feats:{"path of the kensei":{fr:"- Tu gagnes quatre avantages : Armes de kensei, Parade agile, Tir de kensei et Voie du pinceau.",en:"- You gain four benefits: Kensei Weapons, Agile Parry, Kensei’s Shot and Way of the Brush.",options:[{nfr:"Armes de kensei",nen:"Kensei Weapons",niveau:3,fr:`- Choisis deux types d’armes : un de corps à corps et un à distance. Il faut des armes courantes ou de guerre, sans propriété lourde ni spéciale ; l’arc long est tout de même permis.
+- Tu gagnes leur maîtrise si tu ne l’as pas, et les armes de ces types sont pour toi des armes de moine.
+- Aux niveaux 6, 11 et 17, tu ajoutes un type, à distance ou de corps à corps, selon les mêmes critères : 3, puis 4, puis 5 types en tout.
+- Beaucoup de capacités de cette voie exigent une arme de kensei.`,en:`- Choose two weapon types: one melee and one ranged. They must be simple or martial weapons without the heavy or special property; the longbow is allowed all the same.
+- You gain proficiency with them if you lack it, and weapons of these types are monk weapons for you.
+- At 6th, 11th and 17th level, you add one type, melee or ranged, by the same criteria: 3, then 4, then 5 types in all.
+- Many features of this tradition require a kensei weapon.`},{nfr:"Parade agile",nen:"Agile Parry",niveau:3,fr:`- Si tu portes un coup à mains nues pendant l’action Attaquer, à ton tour, en tenant une arme de kensei de corps à corps, tu peux t’en servir pour parer : +2 à la CA jusqu’au début de ton tour suivant.
+- Tu perds ce bonus si tu ne tiens plus l’arme ou si tu es neutralisé.`,en:`- If you make an unarmed strike during the Attack action, on your turn, while holding a melee kensei weapon, you can parry with it: +2 to AC until your following turn starts.
+- You lose this bonus if you no longer hold the weapon or if you are incapacitated.`},{nfr:"Tir de kensei",nen:"Kensei’s Shot",niveau:3,fr:"- Action bonus à ton tour : jusqu’à la fin de ce tour, tes attaques à distance avec une arme de kensei infligent 1d4 dégâts de plus à chaque cible touchée, du même type que ceux de l’arme.",en:"- Bonus action on your turn: until the end of this turn, your ranged attacks with a kensei weapon deal 1d4 more damage to each target hit, of the same type as the weapon’s."},{nfr:"Voie du pinceau",nen:"Way of the Brush",niveau:3,fr:"- Tu maîtrises le matériel de peintre ou celui de calligraphe, à ton choix.",en:"- You gain proficiency with painter’s supplies or calligrapher’s supplies, as you choose."}]},"one with the blade":{fr:"- Ton ki imprègne tes armes de kensei et te donne deux avantages : Armes de kensei magiques et Frappe habile.",en:"- Your ki flows into your kensei weapons and gives you two benefits: Magic Kensei Weapons and Deft Strike.",options:[{nfr:"Armes de kensei magiques",nen:"Magic Kensei Weapons",niveau:6,fr:"- Tes attaques avec une arme de kensei passent pour magiques face aux immunités et résistances contre les attaques et dégâts non magiques.",en:"- Your attacks with a kensei weapon are treated as magical against immunities and resistances to nonmagical attacks and damage."},{nfr:"Frappe habile",nen:"Deft Strike",niveau:6,fr:`- Quand ton arme de kensei touche une cible, tu peux dépenser 1 point de ki pour ajouter aux dégâts de l’arme un lancer de ton dé d’arts martiaux.
+- Une seule fois à chacun de tes tours.`,en:`- When your kensei weapon hits a target, you can spend 1 ki point to add a roll of your Martial Arts die to the weapon’s damage.
+- Only once on each of your turns.`}]},"sharpen the blade":{fr:`- Action bonus : touche une de tes armes de kensei et dépense de 1 à 3 points de ki. Tu gagnes à tes jets d’attaque et de dégâts avec elle un bonus égal aux points dépensés.
+- Durée : 1 minute, ou moins si tu réutilises cette capacité.
+- Une arme magique qui donne déjà un bonus à ces deux jets n’y gagne rien.`,en:`- Bonus action: touch one of your kensei weapons and spend 1 to 3 ki points. You gain a bonus to your attack and damage rolls with it equal to the points spent.
+- Duration: 1 minute, or less if you use this feature again.
+- A magic weapon that already gives a bonus to both those rolls gains nothing.`},"unerring accuracy":{fr:"- Une fois à chacun de tes tours, quand tu rates un jet d’attaque avec une arme de moine, tu peux relancer ce jet.",en:"- Once on each of your turns, when you miss an attack roll with a monk weapon, you can make that roll again."}}},"long-death":{feats:{"touch of death":{fr:"- Quand tu fais tomber à 0 PV une créature à 1,50 m ou moins de toi, tu gagnes des PV temporaires égaux à ton modificateur de Sagesse + ton niveau de moine (au moins 1).",en:"- When you drop a creature no more than 5 feet from you to 0 hit points, you gain temporary hit points equal to your Wisdom modifier + your monk level (at least 1)."},"hour of reaping":{fr:`- Par une action, tu dévoiles l’horreur de la mort : chaque créature à 9 m ou moins qui te voit fait un jet de sauvegarde de Sagesse contre le DD de ton ki, ou est effrayée par toi jusqu’à la fin de ton prochain tour.
+- Aucun coût en ki, et aucune limite d’utilisation. Tes alliés sont concernés s’ils te voient.`,en:`- As an action, you lay bare the horror of death: each creature up to 30 feet away that can see you rolls a Wisdom save against your ki save DC, or is frightened of you up to the end of your next turn.
+- It costs no ki and has no usage limit. Allies who can see you are affected too.`},"mastery of death":{fr:"- Quand tu tombes à 0 PV, tu peux dépenser 1 point de ki pour rester à 1 PV. Cela ne demande aucune action.",en:"- When you fall to 0 hit points, you can spend 1 ki point to stay at 1 hit point. No action is needed."},"touch of the long death":{fr:`- Par une action, touche une créature à 1,50 m ou moins et dépense de 1 à 10 points de ki.
+- Elle fait un jet de sauvegarde de Constitution contre le DD de ton ki : 2d10 dégâts nécrotiques par point dépensé, moitié en cas de réussite.`,en:`- As an action, touch a creature no more than 5 feet away and spend 1 to 10 ki points.
+- It rolls a Constitution save against your ki save DC: 2d10 necrotic damage per point spent, halved on a success.`}}},"maitre-ivre":{page:42,feats:{"bonus proficiencies":{fr:"- Tu gagnes la maîtrise de la compétence Représentation et celle du matériel de brasseur, si tu ne les as pas déjà.",en:"- You gain proficiency in the Performance skill and with brewer’s supplies, if you lack them."},"drunken technique":{fr:"- Chaque Déluge de coups te donne aussi les effets de l’action Se désengager et 3 m de vitesse de marche en plus jusqu’à la fin du tour.",en:"- Each Flurry of Blows also gives you the effects of the Disengage action and 10 feet of extra walking speed until the turn ends."},"tipsy sway":{fr:`- Bondir sur ses pieds : quand tu es à terre, te relever ne coûte que 1,50 m de déplacement, et non la moitié de ta vitesse.
+- Redirection d’attaque : quand l’attaque de corps à corps d’une créature te rate, tu peux utiliser ta réaction et 1 point de ki pour que cette attaque touche une autre créature. Tu la choisis parmi celles que tu vois à 1,50 m de toi ou moins, sauf l’attaquant.`,en:`- Leap to Your Feet: when you’re prone, getting up costs just 5 feet of movement, not half your speed.
+- Redirect Attack: when a creature’s melee attack roll misses you, you can use your reaction and 1 ki point to have that attack hit someone else. Choose among the creatures you see 5 feet from you or closer, attacker excluded.`},"drunkard's luck":{fr:"- Un désavantage te gêne sur un jet d’attaque, une sauvegarde ou un test de caractéristique ? Dépense 2 points de ki et il disparaît pour ce jet.",en:"- Is disadvantage hampering your attack roll, save or ability check? Spend 2 ki points and it goes away for that roll."},"intoxicated frenzy":{fr:`- Ton Déluge de coups peut comporter jusqu’à trois attaques de plus, soit 5 au maximum.
+- Condition : pendant ce tour, chacune des attaques du Déluge vise une créature différente.`,en:`- Your Flurry of Blows can include up to three more attacks, for a maximum of 5.
+- Condition: during that turn, every attack of the Flurry is aimed at a different creature.`}}},mercy:{page:49,feats:{"implements of mercy":{fr:`- Tu maîtrises les compétences Médecine et Perspicacité, ainsi que le matériel d’herboriste.
+- Tu reçois un masque particulier, que tu portes souvent quand tu emploies les capacités de cette voie. Décide de son apparence, ou lance 1d6 : 1 corbeau, 2 blanc et sans traits, 3 visage en pleurs, 4 visage rieur, 5 crâne, 6 papillon.`,en:`- You become proficient in Insight and Medicine, as well as with the herbalism kit.
+- You receive a distinctive mask, usually worn when you call on the powers of this tradition. Decide how it looks, or roll 1d6: 1 raven, 2 featureless white, 3 weeping face, 4 grinning face, 5 skull, 6 butterfly.`},"hand of healing":{fr:`- Par une action et 1 point de ki, touche une créature pour lui rendre un dé d’arts martiaux + ton modificateur de Sagesse en PV.
+- Avec Déluge de coups, ce soin peut prendre la place d’une des frappes à mains nues, sans coûter de ki.`,en:`- For an action and 1 ki point, your touch heals a creature by one Martial Arts die + your Wisdom modifier.
+- During Flurry of Blows, this healing can take the place of one unarmed strike, at no ki cost.`},"hand of harm":{fr:`- Quand ta frappe à mains nues touche une créature, dépense 1 point de ki pour lui infliger en plus un dé d’arts martiaux + ton modificateur de Sagesse en dégâts nécrotiques.
+- Une seule fois par tour.`,en:`- On a hit with your unarmed strike, 1 ki point adds one Martial Arts die + your Wisdom modifier in necrotic damage.
+- No more than once per turn.`},"physician's touch":{fr:`- Main guérisseuse met aussi fin, sur la créature soignée, à une maladie ou à un de ces états : assourdi, aveuglé, empoisonné, étourdi ou paralysé.
+- Main destructrice peut aussi empoisonner la créature jusqu’à la fin de ton tour suivant.`,en:`- Hand of Healing can also rid the creature of a disease, or of one condition among these: blinded, deafened, paralyzed, poisoned or stunned.
+- Hand of Harm can also leave the creature poisoned until your next turn is over.`},"flurry of healing and harm":{fr:`- Avec Déluge de coups, chacune des frappes à mains nues peut devenir une Main guérisseuse, sans ki pour ces soins.
+- Une frappe de Déluge de coups peut aussi porter Main destructrice sans dépenser le point de ki, toujours une seule fois par tour.`,en:`- During Flurry of Blows, any or all of the unarmed strikes can become a Hand of Healing, and that healing costs no ki.
+- A strike from Flurry of Blows can also carry Hand of Harm for free, still no more than once per turn.`},"hand of ultimate mercy":{fr:`- Par une action et 5 points de ki, touche le cadavre d’une créature morte depuis 24 heures au plus : elle revient à la vie avec 4d10 + ton modificateur de Sagesse en PV.
+- Si elle était assourdie, aveuglée, empoisonnée, étourdie ou paralysée à sa mort, elle ne l’est plus.
+- Une fois par repos long.`,en:`- For an action and 5 ki points, touch the body of a creature dead for no more than 24 hours: it comes back to life with 4d10 + your Wisdom modifier in hit points.
+- If it was blinded, deafened, paralyzed, poisoned or stunned when it died, it no longer is.
+- Once per long rest.`}}},ombre:{page:92,feats:{"shadow arts":{fr:`- Par une action et 2 points de ki, tu lances un sort au choix, sans composante matérielle : Ténèbres, Vision dans le noir, Passage sans trace ou Silence.
+- Illusion mineure rejoint aussi tes tours de magie, si tu ne l’as pas déjà.`,en:`- With an action and 2 ki points, you cast one spell of your choice, with no material components: Darkness, Darkvision, Pass without Trace or Silence.
+- Minor Illusion also joins your cantrips, if you do not have it already.`},"shadow step":{fr:`- Dans une lumière faible ou les ténèbres, tu peux te téléporter de 18 m au plus par une action bonus.
+- L’arrivée est un espace inoccupé que tu vois, lui aussi dans une lumière faible ou les ténèbres.
+- Ta première attaque de corps à corps après ce saut a l’avantage, si tu la fais avant la fin du tour.`,en:`- While in dim light or darkness, you can teleport up to 60 feet with a bonus action.
+- You arrive in an unoccupied space you can see, also in dim light or darkness.
+- Your first melee attack after this jump has advantage, if you make it before the turn ends.`},"cloak of shadows":{fr:`- Dans une lumière faible ou les ténèbres, tu peux te rendre invisible par une action.
+- Tu redeviens visible dès que tu lances un sort, que tu attaques ou que tu es dans une lumière vive.`,en:`- While in dim light or darkness, you can turn invisible with an action.
+- You become visible again as soon as you cast a spell, attack or are in bright light.`},opportunist:{fr:"- Réaction : quand l’attaque de quelqu’un d’autre touche une créature à 1,50 m ou moins de toi, tu peux aussitôt porter une attaque au corps à corps contre cette même créature.",en:"- Reaction: when someone else’s attack hits a creature 5 feet or less from you, you can at once make one melee attack against that same creature."}}},"quatre-elements":{page:92,feats:{"disciple of the elements":{fr:`- Tu apprends Harmonisation élémentaire et une deuxième discipline élémentaire de ton choix, puis une de plus aux niveaux 6, 11 et 17. Chaque fois que tu en apprends une, tu peux aussi en échanger une ancienne contre une autre.
+- Se servir d’une discipline coûte le ki indiqué. Celles qui ont un niveau de moine minimum ne s’apprennent qu’à partir de ce niveau.
+- Disciplines qui lancent un sort : temps d’incantation et règles du sort habituels, mais aucune composante matérielle à fournir.
+- Dès le niveau 5 de moine, si le sort a un effet renforcé à un niveau supérieur, chaque point de ki ajouté au coût de base monte son niveau de 1. Exemple : Mains brûlantes coûte 2 points au niveau 1, et 3 points au niveau 2.
+- Ki maximal par sort, coût de base compris : 3 points aux niveaux 5 à 8, 4 aux niveaux 9 à 12, 5 aux niveaux 13 à 16, 6 aux niveaux 17 à 20.`,en:`- You learn Elemental Attunement and a second elemental discipline of your choice, then one more at 6th, 11th and 17th level. Each time you learn one, you can also trade an old one for another.
+- Using a discipline costs the ki shown. Those with a minimum monk level can only be learned from that level on.
+- Disciplines that cast a spell: usual casting time and spell rules, but no material components to provide.
+- From 5th level as a monk, if the spell has a stronger effect at a higher level, each ki point added to the base cost raises its level by 1. Example: Burning Hands costs 2 points at 1st level, and 3 points at 2nd level.
+- Maximum ki per spell, base cost included: 3 points at levels 5 to 8, 4 at levels 9 to 12, 5 at levels 13 to 16, 6 at levels 17 to 20.`,options:[{nfr:"Harmonisation élémentaire",nen:"Elemental Attunement",niveau:3,fr:`- Tout disciple des éléments la connaît. Par une action, tu manipules un court instant les éléments proches pour produire un de ces effets, sans dépenser de ki.
+- Un effet sensoriel instantané et sans danger, propre à l’un des quatre éléments (air, eau, feu, terre) : étincelles, coup de vent, fine bruine, roulement de pierres…
+- Un petit feu de camp, une bougie ou une torche s’allume ou s’éteint aussitôt.
+- Jusqu’à 500 g de matière non vivante refroidit ou se réchauffe pendant 1 heure.
+- De la terre, du feu, de l’eau ou de la brume, dans un cube de 30 cm de côté au plus, prend une forme simple de ton choix pendant 1 minute.
+- À noter : l’erratum officiel limite la portée à 9 m autour de toi.`,en:`- Every disciple of the elements knows it. As an action, you briefly handle the elements close by to produce one of these effects, with no ki spent.
+- An instant, safe sensory effect that suits one of the four elements (air, earth, fire, water): sparks, a puff of wind, a fine drizzle, rolling stones…
+- A candle, torch or small campfire lights up or goes out at once.
+- Up to 1 pound of nonliving matter cools down or warms up for 1 hour.
+- Some earth, fire, water or mist, in a cube 1 foot on a side at most, takes a simple shape you choose for 1 minute.
+- Note: the official erratum limits the range to 30 feet around you.`},{nfr:"Ample frappe incandescente",nen:"Sweeping Cinder Strike",niveau:3,fr:"- Tu lances le sort Mains brûlantes. Coût : 2 points de ki.",en:"- You cast the Burning Hands spell. Cost: 2 ki points."},{nfr:"Crochets du serpent de feu",nen:"Fangs of the Fire Snake",niveau:3,fr:`- À ton tour, en prenant l’action Attaquer, dépense 1 point de ki : des langues de feu prolongent tes poings et tes pieds. Tes attaques à mains nues gagnent 3 m d’allonge pour cette action et le reste du tour.
+- Quand elles touchent, leurs dégâts sont de feu au lieu d’être contondants, et tu peux dépenser 1 point de ki de plus pour ajouter 1d10 dégâts de feu.`,en:`- On your turn, when taking the Attack action, spend 1 ki point: tongues of flame extend your fists and feet. Your unarmed strikes gain 10 feet of reach for that action and the rest of the turn.
+- When they hit, their damage is fire and not bludgeoning, and you can spend 1 more ki point to add 1d10 fire damage.`},{nfr:"Façonnage de la rivière",nen:"Shape the Flowing River",niveau:3,fr:`- Par une action et pour 1 point de ki, choisis une zone d’eau ou de glace de 9 m de côté au plus, à 36 m de toi ou moins.
+- Tu peux y geler l’eau, y faire fondre la glace, et sculpter la glace à ta guise : la monter ou la baisser, creuser ou combler une tranchée, dresser ou raser un mur, élever un pilier…
+- Aucun changement ne dépasse la moitié du plus grand côté de la zone : pour un carré de 9 m, 4,50 m en hauteur comme en profondeur.
+- Tu ne peux pas t’en servir pour enfermer ou blesser une créature qui se trouve dans la zone.`,en:`- As an action and for 1 ki point, pick an area of water or ice at most 30 feet on a side, up to 120 feet from you.
+- There you can freeze the water, melt the ice, and sculpt the ice as you like: raise or lower it, dig or fill a trench, put up or tear down a wall, build a pillar…
+- No change goes past half of the area’s longest side: for a 30-foot square, 15 feet in height as in depth.
+- You can’t use it to lock in or injure a creature that is in the area.`},{nfr:"Fouet aqueux",nen:"Water Whip",niveau:3,fr:`- Par une action bonus et pour 2 points de ki, un fouet d’eau vise une créature que tu vois à 9 m de toi ou moins : jet de sauvegarde de Dextérité.
+- Échec : 3d10 dégâts contondants, +1d10 par point de ki ajouté aux 2 premiers, et tu peux soit la mettre à terre, soit la tirer vers toi de 7,50 m au plus.
+- Réussite : la moitié des dégâts, sans chute ni traction.
+- À noter : l’erratum officiel remplace l’action bonus par une action.`,en:`- As a bonus action and for 2 ki points, a whip of water targets a creature you can see 30 feet from you or closer: Dexterity saving throw.
+- Failure: 3d10 bludgeoning damage, +1d10 per ki point added to the first 2, and you can either knock it prone or pull it up to 25 feet toward you.
+- Success: half the damage, with no fall and no pull.
+- Note: the official erratum replaces the bonus action with an action.`},{nfr:"Poing de l’air comprimé",nen:"Fist of Unbroken Air",niveau:3,fr:`- Par une action et pour 2 points de ki, une rafale compacte vise une créature à 9 m de toi ou moins : jet de sauvegarde de Force.
+- Échec : 3d10 dégâts contondants, +1d10 par point de ki ajouté aux 2 premiers, et tu peux la repousser de 6 m au plus et la mettre à terre.
+- Réussite : la moitié des dégâts, sans recul ni chute.`,en:`- As an action and for 2 ki points, a dense burst of air targets a creature 30 feet from you or closer: Strength saving throw.
+- Failure: 3d10 bludgeoning damage, +1d10 per ki point added to the first 2, and you can push it back up to 20 feet and knock it prone.
+- Success: half the damage, with no push and no fall.`},{nfr:"Poing des quatre tonnerres",nen:"Fist of Four Thunders",niveau:3,fr:"- Tu lances le sort Vague tonnante. Coût : 2 points de ki.",en:"- You cast the Thunderwave spell. Cost: 2 ki points."},{nfr:"Ruée des esprits du vent",nen:"Rush of the Gale Spirits",niveau:3,fr:"- Tu lances le sort Bourrasque. Coût : 2 points de ki.",en:"- You cast the Gust of Wind spell. Cost: 2 ki points."},{nfr:"Gong du sommet",nen:"Gong of the Summit",niveau:6,fr:`- Tu lances le sort Briser. Coût : 3 points de ki.
+- Niveau de moine minimum : 6.`,en:`- You cast the Shatter spell. Cost: 3 ki points.
+- Minimum monk level: 6.`},{nfr:"Poigne du vent du nord",nen:"Clench of the North Wind",niveau:6,fr:`- Tu lances le sort Immobiliser un humanoïde. Coût : 3 points de ki.
+- Niveau de moine minimum : 6.`,en:`- You cast the Hold Person spell. Cost: 3 ki points.
+- Minimum monk level: 6.`},{nfr:"Chevaucher le vent",nen:"Ride the Wind",niveau:11,fr:`- Tu lances le sort Vol, uniquement sur toi. Coût : 4 points de ki.
+- Niveau de moine minimum : 11.`,en:`- You cast the Fly spell, on yourself only. Cost: 4 ki points.
+- Minimum monk level: 11.`},{nfr:"Flammes du phénix",nen:"Flames of the Phoenix",niveau:11,fr:`- Tu lances le sort Boule de feu. Coût : 4 points de ki.
+- Niveau de moine minimum : 11.`,en:`- You cast the Fireball spell. Cost: 4 ki points.
+- Minimum monk level: 11.`},{nfr:"Forme brumeuse",nen:"Mist Stance",niveau:11,fr:`- Tu lances le sort Forme gazeuse, uniquement sur toi. Coût : 4 points de ki.
+- Niveau de moine minimum : 11.`,en:`- You cast the Gaseous Form spell, on yourself only. Cost: 4 ki points.
+- Minimum monk level: 11.`},{nfr:"Défense de la montagne éternelle",nen:"Eternal Mountain Defense",niveau:17,fr:`- Tu lances le sort Peau de pierre, uniquement sur toi. Coût : 5 points de ki.
+- Niveau de moine minimum : 17.`,en:`- You cast the Stoneskin spell, on yourself only. Cost: 5 ki points.
+- Minimum monk level: 17.`},{nfr:"Rivière de la flamme affamée",nen:"River of Hungry Flame",niveau:17,fr:`- Tu lances le sort Mur de feu. Coût : 5 points de ki.
+- Niveau de moine minimum : 17.`,en:`- You cast the Wall of Fire spell. Cost: 5 ki points.
+- Minimum monk level: 17.`},{nfr:"Souffle de l’hiver",nen:"Breath of Winter",niveau:17,fr:`- Tu lances le sort Cône de froid. Coût : 6 points de ki.
+- Niveau de moine minimum : 17.`,en:`- You cast the Cone of Cold spell. Cost: 6 ki points.
+- Minimum monk level: 17.`},{nfr:"Vague de terre grondante",nen:"Wave of Rolling Earth",niveau:17,fr:`- Tu lances le sort Mur de pierre. Coût : 6 points de ki.
+- Niveau de moine minimum : 17.`,en:`- You cast the Wall of Stone spell. Cost: 6 ki points.
+- Minimum monk level: 17.`}]},"additional elemental discipline":{fr:`- Aux niveaux 6, 11 et 17, tu apprends une discipline élémentaire de plus, à prendre parmi celles dont tu as le niveau requis. Tu peux en même temps en échanger une que tu connais contre une autre.
+- Nouveaux choix au niveau 6 : Gong du sommet, Poigne du vent du nord.
+- Nouveaux choix au niveau 11 : Chevaucher le vent, Flammes du phénix, Forme brumeuse.
+- Nouveaux choix au niveau 17 : Défense de la montagne éternelle, Rivière de la flamme affamée, Souffle de l’hiver, Vague de terre grondante.`,en:`- At 6th, 11th and 17th level, you learn one more elemental discipline, taken from those whose required level you meet. At the same time, you can trade one you know for another.
+- New choices at 6th level: Gong of the Summit, Clench of the North Wind.
+- New choices at 11th level: Ride the Wind, Flames of the Phoenix, Mist Stance.
+- New choices at 17th level: Eternal Mountain Defense, River of Hungry Flame, Breath of Winter, Wave of Rolling Earth.`}}}}},l={plus:{"fighting style":[{fr:`- Tu apprends deux tours de magie au choix dans la liste du clerc. Pour toi, ce sont des sorts de paladin, et leur caractéristique d’incantation est le Charisme.
+- À chaque niveau de paladin gagné, tu peux changer l’un des deux contre un autre tour de magie de la liste du clerc.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Pick two cantrips on the cleric list: you learn them. For you they are paladin spells, cast with Charisma.
+- Each paladin level gained lets you trade one of the two for a different cleric cantrip.
+- Optional: take it only in agreement with your DM.`,nfr:"Guerrier béni",nen:"Blessed Warrior",niveau:2},{fr:`- Tu gagnes la vision aveugle dans un rayon de 3 m.
+- Dans ce rayon, tout ce qui n’est pas derrière un abri total est comme visible pour toi, même si tu es aveuglé ou dans les ténèbres.
+- Tu y vois aussi les créatures invisibles, sauf celles qui ont réussi à se cacher de toi.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- You gain blindsight in a 10-foot radius.
+- In that radius, whatever lacks total cover is as good as visible to you, even while you are blinded or in the dark.
+- Invisible creatures there are visible to you too, except those that have managed to hide from you.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat à l’aveugle",nen:"Blind Fighting",niveau:2},{fr:`- Réaction, quand une créature que tu vois touche avec une attaque une autre cible que toi, à 1,50 m de toi ou moins : tu retires 1d10 + ton bonus de maîtrise aux dégâts que cette cible subit (minimum 0).
+- Tu dois avoir en main un bouclier, une arme courante ou une arme de guerre.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Reaction, when an attack by a creature you see hits someone else no more than 5 feet away from you: subtract 1d10 + your proficiency bonus from the damage that target takes (minimum 0).
+- You need a shield, a simple weapon, or a martial weapon in hand.
+- Optional: take it only in agreement with your DM.`,nfr:"Interception",nen:"Interception",niveau:2}]},optional:{src:"Tasha",page:52,feats:{"additional paladin spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du paladin, rangés par niveau de sort (et non par niveau de personnage).
+- Niveau 2 : Doux repos, Prière de soins, Lien de protection.
+- Niveau 3 : Voile spirituel.
+- Niveau 5 : Convocation de céleste.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The paladin list also includes these spells, sorted by spell level (not character level).
+- Level 2: Gentle Repose, Prayer of Healing, Warding Bond.
+- Level 3: Spirit Shroud.
+- Level 5: Summon Celestial.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de paladin supplémentaires",nen:"Additional Paladin Spells",niveau:2},"harness divine power":{fr:`- Action bonus : tu dépenses une utilisation de Canalisation d’énergie divine pour récupérer un emplacement de sort dépensé. Tu dois toucher ton symbole sacré et dire une prière.
+- Niveau maximal de cet emplacement : la moitié de ton bonus de maîtrise, arrondie au supérieur.
+- Utilisations entre deux repos longs : 1 dès le niveau 3, 2 dès le niveau 7, 3 dès le niveau 15 (niveaux de paladin).
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Bonus action: spend one Channel Divinity use to get back a spell slot you have spent. You have to touch your holy symbol and say a prayer.
+- Maximum level of that slot: half your proficiency bonus, rounded up.
+- Uses between long rests: 1 from 3rd level, 2 from 7th level, 3 from 15th level (paladin levels).
+- Optional feature: take it only in agreement with your DM.`,nfr:"Exploitation du pouvoir divin",nen:"Harness Divine Power",niveau:3},"martial versatility":{fr:`- À chaque niveau de paladin qui te donne Amélioration de caractéristiques, tu peux échanger un style de combat que tu connais contre un autre style ouvert aux paladins.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every paladin level that gives you Ability Score Improvement also lets you trade one fighting style you know for a different style open to paladins.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence martiale",nen:"Martial Versatility",niveau:4}}},subclass:{anciens:{page:98,feats:{"aura of warding":{fr:`- Les sorts t’infligent moitié moins de dégâts (résistance), à toi et aux créatures amicales à 3 m de toi ou moins.
+- Portée de l’aura : 9 m au niveau 18.`,en:`- Spells deal half damage (resistance) to you and to friendly creatures no more than 10 feet from you.
+- Range of the aura: 30 feet at level 18.`},"undying sentinel":{fr:`- Si tu tombes à 0 PV sans être tué sur le coup, tu peux rester à 1 PV à la place. Une utilisation par repos long.
+- L’âge ne t’inflige plus aucun handicap et la magie ne peut pas te faire vieillir.`,en:`- If you fall to 0 hit points and aren’t killed outright, you can stay at 1 hit point instead. One use per long rest.
+- Age no longer handicaps you, and magic can’t make you grow older.`},"elder champion":{fr:`- Par une action, tu te transformes pendant 1 minute en force ancienne de la nature, avec l’allure que tu veux (peau d’écorce ou verte, cheveux de feuilles ou de mousse, bois de cerf, crinière…).
+- Tu regagnes 10 PV au début de chacun de tes tours.
+- Tes sorts de paladin qui se lancent normalement en 1 action peuvent l’être par une action bonus.
+- Les ennemis à 3 m de toi ou moins ont un désavantage à leurs jets de sauvegarde contre tes sorts de paladin et tes options de Canalisation d’énergie divine.
+- Une utilisation par repos long.`,en:`- As an action, you turn for 1 minute into an ancient force of nature, looking however you want (bark or green skin, hair of leaves or moss, antlers, a mane…).
+- You get back 10 hit points at the start of each of your turns.
+- Your paladin spells that normally take 1 action can be cast as a bonus action.
+- Enemies 10 feet from you or closer have disadvantage on their saves against your paladin spells and Channel Divinity options.
+- One use per long rest.`},"oath spells":{fr:`- Dès que tu as le niveau de paladin indiqué, ces sorts sont préparés en permanence, en plus de ceux que tu prépares. Pour toi, ce sont des sorts de paladin.
+- Niveau 3 : Communication avec les animaux, Frappe piégeuse.
+- Niveau 5 : Pas brumeux, Rayon de lune.
+- Niveau 9 : Croissance végétale, Protection contre l’énergie.
+- Niveau 13 : Peau de pierre, Tempête de grêle.
+- Niveau 17 : Communion avec la nature, Passage par les arbres.`,en:`- From the paladin level shown, these spells are permanently prepared, on top of the ones you prepare. They count as paladin spells for you.
+- Level 3: Ensnaring Strike, Speak with Animals.
+- Level 5: Misty Step, Moonbeam.
+- Level 9: Plant Growth, Protection from Energy.
+- Level 13: Ice Storm, Stoneskin.
+- Level 17: Commune with Nature, Tree Stride.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:"- Ton serment te donne deux façons d’utiliser ta Canalisation d’énergie divine (voir les options). Une utilisation par repos court ou long. DD des sauvegardes : celui de tes sorts de paladin.",en:"- Your oath gives you two ways to use your Channel Divinity (see the options). One use per short or long rest. Save DC: that of your paladin spells.",nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Colère de la nature",nen:"Nature’s Wrath",niveau:3,fr:`- Action : des lianes spectrales jaillissent du sol vers une créature que tu vois à 3 m de toi ou moins. Elle fait une sauvegarde de Force ou de Dextérité, à son choix.
+- Échec : elle est entravée. Chaque fois qu’un de ses tours se termine, elle retente la sauvegarde ; une réussite la libère et fait disparaître les lianes.`,en:`- Action: ghostly vines burst from the ground toward a creature you see 10 feet from you or closer. It makes a Strength or Dexterity save, whichever it prefers.
+- Failure: it is restrained. It tries the save again when each of its turns ends; once it succeeds, it is free and the vines fade away.`},{nfr:"Renvoi de l’athée",nen:"Turn the Faithless",niveau:3,fr:`- Action, symbole sacré brandi : chaque fée et chaque fiélon à 9 m de toi ou moins, s’il t’entend, fait une sauvegarde de Sagesse.
+- Échec : la créature est renvoyée pendant 1 minute, ou jusqu’à ce qu’elle subisse des dégâts.
+- Renvoyée, elle consacre ses tours à te fuir le plus loin possible, ne peut pas entrer de son plein gré dans un espace à 9 m de toi ou moins et n’a plus de réaction.
+- Ses seules actions : Se précipiter, ou tenter de se libérer de ce qui l’empêche de bouger. Si elle n’a nulle part où fuir, elle peut Esquiver.
+- Tant qu’elle est renvoyée, sa vraie forme est visible, même cachée par une illusion, une métamorphose ou un autre effet.`,en:`- Action, holy symbol raised: each fey and each fiend 30 feet from you or closer, if it hears you, makes a Wisdom save.
+- Failure: the creature is turned for 1 minute, or until something damages it.
+- While turned, it devotes its turns to fleeing you as far as possible, can’t willingly enter a space 30 feet from you or closer and has no reactions.
+- Its only actions: Dash, or trying to break free from whatever keeps it from moving. With nowhere to flee, it can Dodge.
+- As long as it is turned, its true form shows, even if an illusion, shapechanging or another effect was hiding it.`}]}}},conquete:{page:44,feats:{"oath spells":{fr:`- Ces sorts sont toujours préparés, ne comptent pas dans ton nombre de sorts préparés et sont pour toi des sorts de paladin. Tu les reçois à ces niveaux de paladin :
+- Niveau 3 : injonction, armure d’Agathys.
+- Niveau 5 : immobiliser un humanoïde, arme spirituelle.
+- Niveau 9 : peur, jeter une malédiction.
+- Niveau 13 : peau de pierre, dominer une bête.
+- Niveau 17 : nuage mortel, dominer un humanoïde.`,en:`- These spells are always prepared, don’t count toward your number of prepared spells and are paladin spells for you. You get them at these paladin levels:
+- Level 3: command, armor of Agathys.
+- Level 5: hold person, spiritual weapon.
+- Level 9: fear, bestow curse.
+- Level 13: stoneskin, dominate beast.
+- Level 17: cloudkill, dominate person.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:`- Ton serment te donne deux usages de Canalisation d’énergie divine : Présence conquérante et Frappe guidée. Tu en choisis un à chaque utilisation.
+- Une utilisation par repos court ou long. Le DD est celui de tes sorts de paladin.`,en:`- Your oath gives you two uses for Channel Divinity: Conquering Presence and Guided Strike. You pick one each time.
+- One use per short or long rest. The DC is that of your paladin spells.`,nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Présence conquérante",nen:"Conquering Presence",niveau:3,fr:`- Action : chaque créature de ton choix, que tu vois à 9 m ou moins de toi, fait un jet de sauvegarde de Sagesse. En cas d’échec, elle est effrayée par toi pendant 1 minute.
+- Chaque fois qu’elle finit un de ses tours, elle peut refaire le jet ; une réussite met fin à l’effet pour elle.`,en:`- Action: each creature of your choice that you can see within 30 feet of you makes a Wisdom saving throw. On a failure, it is frightened of you for 1 minute.
+- Each time it ends one of its turns, it can repeat the save; a success ends the effect for it.`},{nfr:"Frappe guidée",nen:"Guided Strike",niveau:3,fr:"- Quand tu fais un jet d’attaque, tu peux y ajouter +10. Tu peux attendre de voir le dé, mais tu dois te décider avant que le MJ dise si l’attaque touche.",en:"- When you make an attack roll, you can add +10 to it. You can wait to see the die, but you must decide before the DM says whether the attack hits."}]},"aura of conquest":{fr:`- Une aura menaçante de 3 m de rayon t’entoure en permanence, sauf quand tu es neutralisé. Un abri total l’arrête. Son rayon passe à 9 m au niveau 18.
+- Dans l’aura, une créature effrayée par toi a une vitesse de 0. Commencer son tour dans l’aura lui inflige la moitié de ton niveau de paladin en dégâts psychiques.`,en:`- A menacing aura with a 10-foot radius surrounds you at all times, except when you are incapacitated. Total cover stops it. Its radius becomes 30 feet at 18th level.
+- In the aura, a creature frightened of you has a speed of 0. Starting its turn in the aura deals it psychic damage equal to half your paladin level.`},"scornful rebuke":{fr:"- Chaque fois que l’attaque d’une créature te touche, cette créature subit ton modificateur de Charisme en dégâts psychiques (minimum 1), sauf si tu es neutralisé.",en:"- Each time a creature’s attack hits you, that creature takes psychic damage equal to your Charisma modifier (minimum 1), unless you are incapacitated."},"invincible conqueror":{fr:`- Action : tu deviens l’incarnation de la conquête pendant 1 minute, avec les trois effets suivants.
+- Tu as la résistance à tous les dégâts.
+- Quand tu prends l’action Attaquer à ton tour, elle te donne une attaque de plus.
+- Tes attaques d’arme au corps à corps sont des coups critiques sur 19 ou 20 au d20.
+- Une utilisation par repos long.`,en:`- Action: you become the embodiment of conquest for 1 minute, with the three effects below.
+- You have resistance to all damage.
+- When you take the Attack action on your turn, it gives you one more attack.
+- Your melee weapon attacks are critical hits on a 19 or 20 on the d20.
+- One use per long rest.`}}},crown:{feats:{"oath spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de paladin pour toi.
+- Niveau 3 : duel forcé, injonction.
+- Niveau 5 : lien de protection, zone de vérité.
+- Niveau 9 : aura de vitalité, esprits gardiens.
+- Niveau 13 : bannissement, gardien de la foi.
+- Niveau 17 : cercle de pouvoir, coercition mystique.`,en:`- These spells are always prepared, never use up your prepared spells, and are paladin spells for you.
+- 3rd level: command, compelled duel.
+- 5th level: warding bond, zone of truth.
+- 9th level: aura of vitality, spirit guardians.
+- 13th level: banishment, guardian of faith.
+- 17th level: circle of power, geas.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity: champion challenge or turn the tide":{fr:`- Ton serment t’offre deux options ; tu décides laquelle utiliser à chaque Canalisation d’énergie divine.
+- Une utilisation, rendue par un repos court ou long. Le DD des sauvegardes est celui de tes sorts de paladin.`,en:`- Your oath offers you two options; you decide which to use with each Channel Divinity.
+- One use, restored by a short or long rest. Saves are made against your paladin spell save DC.`,options:[{nfr:"Défi du champion",nen:"Champion Challenge",niveau:3,fr:`- Par une action bonus, défie les créatures de ton choix que tu vois à 9 m ou moins : chacune fait un jet de sauvegarde de Sagesse.
+- Échec : elle ne peut pas s’éloigner de son plein gré à plus de 9 m de toi.
+- L’effet cesse pour elle si tu es neutralisé, si tu meurs ou si on la déplace à plus de 9 m de toi.`,en:`- As a bonus action, challenge the creatures you choose among those you see up to 30 feet away: each rolls a Wisdom save.
+- Failure: it can’t willingly go farther than 30 feet from you.
+- The effect stops for it if you are incapacitated, if you die or if something moves it farther than 30 feet from you.`},{nfr:"Inverser la marée",nen:"Turn the Tide",niveau:3,fr:"- Par une action bonus, soigne les créatures de ton choix à 9 m ou moins qui t’entendent : celles qui n’ont pas plus de la moitié de leurs PV récupèrent 1d6 + ton modificateur de Charisme PV (au moins 1).",en:"- As a bonus action, heal the creatures you choose up to 30 feet away who can hear you: those with no more than half their hit points regain 1d6 + your Charisma modifier hit points (at least 1)."}]},"divine allegiance":{fr:`- Quand une créature à 1,50 m ou moins de toi subit des dégâts, tu peux par ta réaction les encaisser à sa place : elle ne subit rien.
+- Rien ne peut réduire ni empêcher les dégâts que tu prends ainsi.`,en:`- When a creature no more than 5 feet from you takes damage, you can use your reaction to take it in their place: they suffer none.
+- Nothing can reduce or prevent the damage you take this way.`},"unyielding spirit":{fr:"- Tu as l’avantage aux jets de sauvegarde pour éviter d’être paralysé ou étourdi.",en:"- Saving throws that would keep you from being paralyzed or stunned are rolled with advantage."},"exalted champion":{fr:`- Par une action, tu deviens pendant 1 heure l’incarnation de ton serment. Une fois par repos long.
+- Tu résistes aux dégâts contondants, perforants et tranchants des armes non magiques.
+- Tes alliés à 9 m ou moins de toi ont l’avantage à leurs jets de sauvegarde contre la mort.
+- Toi et tes alliés à 9 m ou moins avez l’avantage aux jets de sauvegarde de Sagesse.
+- L’effet s’arrête plus tôt si tu es neutralisé ou si tu meurs.`,en:`- As an action, you embody your oath for 1 hour. Once per long rest.
+- You resist bludgeoning, piercing and slashing damage from nonmagical weapons.
+- Allies no more than 30 feet from you have advantage on their death saving throws.
+- You and allies no more than 30 feet away have advantage on Wisdom saving throws.
+- The effect stops early if you are incapacitated or die.`}}},devotion:{feats:{"oath spells":{fr:`- Toujours préparés, en plus de ta limite, dès que tu atteins le niveau de paladin indiqué.
+- Niveau 3 : Protection contre le mal et le bien, Sanctuaire.
+- Niveau 5 : Restauration inférieure, Zone de vérité.
+- Niveau 9 : Lueur d’espoir, Dissipation de la magie.
+- Niveau 13 : Liberté de mouvement, Gardien de la foi.
+- Niveau 17 : Communion, Colonne de flamme.`,en:`- Always prepared, on top of your limit, once you reach the listed paladin level.
+- Level 3: Protection from Evil and Good, Sanctuary.
+- Level 5: Lesser Restoration, Zone of Truth.
+- Level 9: Beacon of Hope, Dispel Magic.
+- Level 13: Freedom of Movement, Guardian of Faith.
+- Level 17: Commune, Flame Strike.`},"channel divinity":{fr:`- Tu as deux façons de plus d’utiliser ta Canalisation d’énergie divine ; une seule utilisation, rendue par un repos court ou long.
+- Les deux options sont décrites juste en dessous : Arme sacrée et Renvoi des impies.`,en:`- You gain two more ways to use your Channel Divinity; one use, back after a short or long rest.
+- Both options are described just below: Sacred Weapon and Turn the Unholy.`}}},glory:{page:53,feats:{"oath spells":{fr:`- Ces sorts de serment sont toujours préparés dès que tu atteins le niveau de paladin indiqué, sans compter dans tes sorts préparés. Ce sont tous des sorts de paladin pour toi.
+- Niveau 3 : balisage, héroïsme.
+- Niveau 5 : amélioration de caractéristique, arme magique.
+- Niveau 9 : hâte, protection contre l’énergie.
+- Niveau 13 : compulsion, liberté de mouvement.
+- Niveau 17 : communion, colonne de flamme.`,en:`- These oath spells stay prepared from the listed paladin level onward and take up none of your prepared spells. All of them are paladin spells for you.
+- 3rd level: guiding bolt, heroism.
+- 5th level: enhance ability, magic weapon.
+- 9th level: haste, protection from energy.
+- 13th level: compulsion, freedom of movement.
+- 17th level: commune, flame strike.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:"- Ton serment te donne deux façons d’utiliser ta Canalisation d’énergie divine (voir les options). Après une utilisation, il te faut un repos court ou long pour recommencer.",en:"- Your oath gives you two ways to use your Channel Divinity (see the options). After one use, you need a short or long rest before the next.",nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Athlète hors pair",nen:"Peerless Athlete",niveau:3,fr:`- Par une action bonus, tu deviens un athlète exceptionnel pendant 10 minutes.
+- Avantage aux tests de Force (Athlétisme) et de Dextérité (Acrobaties).
+- Tu portes, pousses, tires et soulèves deux fois plus de poids que d’habitude.
+- Tes sauts en longueur et en hauteur gagnent 3 m ; cette distance coûte du déplacement comme d’habitude.`,en:`- With a bonus action, you become an outstanding athlete for 10 minutes.
+- Advantage on Dexterity (Acrobatics) and Strength (Athletics) checks.
+- Your limits for carrying, pushing, dragging and lifting are doubled.
+- Your long jumps and high jumps gain 10 feet; that distance uses movement as usual.`},{nfr:"Châtiment inspirant",nen:"Inspiring Smite",niveau:3,fr:`- Juste après avoir blessé une créature avec ton Châtiment divin, une action bonus te permet de distribuer des PV temporaires : 2d8 + ton niveau de paladin en tout.
+- Tu partages ce total comme tu veux entre des créatures de ton choix à 9 m de toi au plus, toi compris.`,en:`- Right after hurting a creature with your Divine Smite, a bonus action lets you hand out temporary hit points: 2d8 + your paladin level in all.
+- You split that total as you wish between creatures you choose up to 30 feet away, yourself included.`}]},"aura of alacrity":{fr:`- Ta vitesse au sol augmente de 3 m.
+- Un allié qui commence son tour à 1,50 m de toi au plus gagne aussi 3 m de vitesse au sol jusqu’à la fin de ce tour, sauf si tu es neutralisé.
+- Au niveau 18, l’aura s’étend à 3 m.`,en:`- Your walking speed goes up by 10 feet.
+- An ally starting a turn no more than 5 feet from you also gains 10 feet of walking speed until that turn is over, except while you are incapacitated.
+- At 18th level, the aura extends to 10 feet.`},"glorious defense":{fr:`- Quand un jet d’attaque te touche, ou touche une autre créature que tu vois à 3 m de toi au plus, ta réaction ajoute à la CA de la cible ton modificateur de Charisme (+1 au minimum) contre cette attaque, ce qui peut la faire rater.
+- Si elle rate, la même réaction te permet une attaque d’arme contre l’attaquant, s’il est à portée de ton arme.
+- Nombre d’utilisations : ton modificateur de Charisme (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- When an attack roll hits you, or another creature that you see no more than 10 feet away, your reaction adds your Charisma modifier (at least +1) to the target’s AC for that attack, which may turn it into a miss.
+- If it does miss, the same reaction gives you a weapon attack against the attacker, as long as your weapon can reach.
+- Number of uses: your Charisma modifier (at least one). They all come back after a long rest.`},"living legend":{fr:`- Par une action bonus, tu gagnes ces avantages pendant 1 minute.
+- Tu as l’avantage à tous les tests de Charisme.
+- Une fois à chacun de tes tours, quand ton attaque d’arme rate, tu peux décider qu’elle touche.
+- Quand tu rates un jet de sauvegarde, ta réaction te permet de le relancer ; tu dois garder le nouveau résultat.
+- Une utilisation par repos long ; pour recommencer avant, dépense un emplacement de sort de niveau 5.`,en:`- With a bonus action, you gain these benefits for 1 minute.
+- You have advantage on every Charisma check.
+- Once during each of your turns, when your weapon attack misses, you can decide that it hits.
+- When you fail a saving throw, your reaction lets you roll it again; the new result stands.
+- One use per long rest; to do it again before then, spend a 5th-level spell slot.`}}},oathbreaker:{feats:{"oathbreaker spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de paladin pour toi.
+- Niveau 3 : blessure, représailles infernales.
+- Niveau 5 : couronne du dément, ténèbres.
+- Niveau 9 : animation des morts, jeter une malédiction.
+- Niveau 13 : confusion, flétrissement.
+- Niveau 17 : contagion, dominer un humanoïde.`,en:`- These spells are always prepared, never use up your prepared spells, and are paladin spells for you.
+- 3rd level: hellish rebuke, inflict wounds.
+- 5th level: crown of madness, darkness.
+- 9th level: animate dead, bestow curse.
+- 13th level: blight, confusion.
+- 17th level: contagion, dominate person.`},"channel divinity: control undead or dreadful aspect":{fr:`- Deux options s’ouvrent à toi ; chaque utilisation de ta Canalisation d’énergie divine déclenche l’une d’elles.
+- Une utilisation, rendue par un repos court ou long. Le DD des sauvegardes est celui de tes sorts de paladin.`,en:`- Two options are open to you; each use of your Channel Divinity triggers one of them.
+- One use, restored by a short or long rest. Saves are made against your paladin spell save DC.`,options:[{nfr:"Contrôle des morts-vivants",nen:"Control Undead",niveau:3,fr:`- Par une action, vise un mort-vivant que tu vois à 9 m ou moins : il fait un jet de sauvegarde de Sagesse.
+- Échec : il t’obéit pendant 24 heures, ou jusqu’à ce que tu réutilises cette option.
+- Un mort-vivant dont l’indice de dangerosité est égal ou supérieur à ton niveau de paladin y est immunisé.`,en:`- As an action, target an undead you see no more than 30 feet away: it rolls a Wisdom save.
+- Failure: it obeys you for 24 hours, or until you use this option again.
+- An undead whose challenge rating equals or exceeds your paladin level is immune.`},{nfr:"Aspect terrifiant",nen:"Dreadful Aspect",niveau:3,fr:`- Par une action, tu exhales une menace magique : chaque créature de ton choix à 9 m ou moins, si elle te voit, fait un jet de sauvegarde de Sagesse ou est effrayée par toi pendant 1 minute.
+- Une créature effrayée qui finit son tour à plus de 9 m de toi retente le jet ; une réussite met fin à l’effet pour elle.`,en:`- As an action, you give off a magical menace: each creature you choose up to 30 feet away, if it can see you, rolls a Wisdom save or is frightened of you for 1 minute.
+- A frightened creature that finishes its turn farther than 30 feet from you rolls again; a success ends the effect for it.`}]},"aura of hate":{fr:`- Toi, ainsi que les fiélons et les morts-vivants à 3 m ou moins de toi, ajoutez ton modificateur de Charisme (au moins +1) aux dégâts de vos attaques d’arme de corps à corps.
+- L’aura ne trie pas : un fiélon ou un mort-vivant ennemi en profite aussi.
+- Une créature ne profite de cette aura que d’un seul paladin à la fois.
+- Niveau 18 : l’aura s’étend à 9 m.`,en:`- You, along with fiends and undead no more than 10 feet from you, add your Charisma modifier (at least +1) to the damage of your melee weapon attacks.
+- The aura doesn’t sort friend from foe: an enemy fiend or undead benefits too.
+- A creature only benefits from one paladin’s aura of this kind at a time.
+- 18th level: the aura reaches 30 feet.`},"supernatural resistance":{fr:"- Tu résistes aux dégâts contondants, perforants et tranchants des armes non magiques.",en:"- You resist bludgeoning, piercing and slashing damage from nonmagical weapons."},"dread lord":{fr:`- Par une action, tu t’entoures pendant 1 minute d’une aura de ténèbres de 9 m de rayon. Une fois par repos long.
+- Dans l’aura, toute lumière vive devient une lumière faible.
+- Un ennemi effrayé par toi qui commence son tour dans l’aura subit 4d10 dégâts psychiques.
+- Toi et les créatures de ton choix dans l’aura êtes couverts d’une ombre épaisse : une créature qui dépend de la vue a un désavantage pour vous attaquer.
+- Tant que l’aura dure, tu peux par une action bonus lancer ses ombres sur une créature : attaque de sort au corps à corps, 3d10 + ton modificateur de Charisme dégâts nécrotiques.`,en:`- As an action, you wrap yourself for 1 minute in an aura of darkness with a 30-foot radius. Once per long rest.
+- Inside the aura, any bright light becomes dim light.
+- An enemy frightened of you that starts its turn in the aura takes 4d10 psychic damage.
+- You and creatures you choose in the aura are cloaked in thick shadow: a creature that depends on sight has disadvantage when attacking you or them.
+- While the aura lasts, you can use a bonus action to send its shadows at a creature: melee spell attack, 3d10 + your Charisma modifier necrotic damage.`}}},redemption:{page:45,feats:{"oath spells":{fr:`- Ces sorts de serment sont toujours préparés dès que tu atteins le niveau de paladin indiqué, sans compter dans tes sorts préparés. Ce sont tous des sorts de paladin pour toi.
+- Niveau 3 : sanctuaire, sommeil.
+- Niveau 5 : apaisement des émotions, immobiliser un humanoïde.
+- Niveau 9 : contresort, motif hypnotique.
+- Niveau 13 : sphère résiliente d’Otiluke, peau de pierre.
+- Niveau 17 : immobiliser un monstre, mur de force.`,en:`- These oath spells stay prepared from the listed paladin level onward and take up none of your prepared spells. All of them are paladin spells for you.
+- 3rd level: sanctuary, sleep.
+- 5th level: calm emotions, hold person.
+- 9th level: counterspell, hypnotic pattern.
+- 13th level: Otiluke’s resilient sphere, stoneskin.
+- 17th level: hold monster, wall of force.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:"- Ton serment te donne deux façons d’utiliser ta Canalisation d’énergie divine (voir les options). Après une utilisation, il te faut un repos court ou long pour recommencer.",en:"- Your oath gives you two ways to use your Channel Divinity (see the options). After one use, you need a short or long rest before the next.",nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Émissaire de la paix",nen:"Emissary of Peace",niveau:3,fr:"- Par une action bonus, une présence divine t’accompagne : +5 à tes tests de Charisme (Persuasion) pendant 10 minutes.",en:"- With a bonus action, a divine presence goes with you: +5 to your Charisma (Persuasion) checks for 10 minutes."},{nfr:"Réprimander la violence",nen:"Rebuke the Violent",niveau:3,fr:`- Juste après qu’un attaquant à 9 m de toi au plus a blessé une autre créature que toi avec une attaque, ta réaction lui impose un jet de sauvegarde de Sagesse.
+- Échec : il subit autant de dégâts radiants qu’il vient d’en infliger. Réussite : la moitié.`,en:`- Right after an attacker no more than 30 feet away has hurt a creature besides you with an attack, your reaction makes it roll a Wisdom saving throw.
+- Failure: it suffers as much radiant damage as it just dealt. Success: half of that.`}]},"aura of the guardian":{fr:`- Quand une créature à 3 m de toi au plus subit des dégâts, ta réaction peut te les faire subir à sa place, par magie.
+- Seuls les dégâts passent sur toi, pas les effets qui les accompagnent. Rien ne peut réduire ces dégâts.
+- Au niveau 18, la portée passe à 9 m.`,en:`- When a creature no more than 10 feet away suffers damage, your reaction can magically make you suffer it instead.
+- Only the damage moves to you, not any effects that come with it. Nothing can lower that damage.
+- At 18th level, the range becomes 30 feet.`},"protective spirit":{fr:"- En combat, si tu n’es pas neutralisé et qu’il te reste moins de la moitié de tes PV à la fin de ton tour, tu récupères des PV : 1d6 + la moitié de ton niveau de paladin.",en:"- If your turn in combat finishes while you are below half your hit points and not incapacitated, you get back hit points: 1d6 + half your paladin level."},"emissary of redemption":{fr:`- Tu résistes à tous les dégâts que t’infligent les autres créatures : attaques, sorts et tout autre effet.
+- Une créature qui te touche avec une attaque subit en dégâts radiants la moitié des dégâts qu’elle t’inflige.
+- Si tu attaques une créature, lui lances un sort ou la blesses autrement que par cette capacité, tu perds ces deux avantages contre elle jusqu’à la fin de ton prochain repos long.`,en:`- You resist all damage that other creatures deal to you: attacks, spells and any other effect.
+- When a creature’s attack hits you, it suffers radiant damage equal to half of what it deals to you.
+- If you attack a creature, cast a spell on it or hurt it in some way other than this feature, both benefits stop working against it until you complete a long rest.`}}},vengeance:{page:99,feats:{"oath spells":{fr:`- Ces sorts de serment sont toujours préparés dès que tu atteins le niveau de paladin indiqué, sans compter dans tes sorts préparés. Ce sont tous des sorts de paladin pour toi.
+- Niveau 3 : fléau, marque du chasseur.
+- Niveau 5 : immobiliser un humanoïde, pas brumeux.
+- Niveau 9 : hâte, protection contre l’énergie.
+- Niveau 13 : bannissement, porte dimensionnelle.
+- Niveau 17 : immobiliser un monstre, scrutation.`,en:`- These oath spells stay prepared from the listed paladin level onward and take up none of your prepared spells. All of them are paladin spells for you.
+- 3rd level: bane, hunter’s mark.
+- 5th level: hold person, misty step.
+- 9th level: haste, protection from energy.
+- 13th level: banishment, dimension door.
+- 17th level: hold monster, scrying.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:"- Ton serment te donne deux façons d’utiliser ta Canalisation d’énergie divine (voir les options). Après une utilisation, il te faut un repos court ou long pour recommencer.",en:"- Your oath gives you two ways to use your Channel Divinity (see the options). After one use, you need a short or long rest before the next.",nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Conspuer l’ennemi",nen:"Abjure Enemy",niveau:3,fr:`- Par une action, symbole sacré en main, tu accuses une créature que tu vois à 18 m de toi au plus. Elle fait un jet de sauvegarde de Sagesse, sauf si elle est immunisée à la peur. Les fiélons et les morts-vivants le font avec un désavantage.
+- Échec : elle est effrayée pendant 1 minute ; tant qu’elle l’est, sa vitesse est de 0 et aucun bonus ne peut l’augmenter.
+- Réussite : elle perd la moitié de sa vitesse pendant 1 minute.
+- Dans les deux cas, l’effet s’arrête dès qu’elle subit des dégâts.`,en:`- With an action, holy symbol in hand, you accuse a creature that you see no more than 60 feet away. It rolls a Wisdom saving throw, except if it is immune to fear. Fiends and undead roll it with disadvantage.
+- Failure: it is frightened for 1 minute; meanwhile its speed is 0 and no bonus can raise it.
+- Success: its speed is halved for 1 minute.
+- Either way, the effect stops as soon as it suffers damage.`},{nfr:"Jurer inimitié",nen:"Vow of Enmity",niveau:3,fr:`- Par une action bonus, désigne une créature que tu vois à 3 m de toi au plus : tu as l’avantage à tes jets d’attaque contre elle.
+- Durée : 1 minute ; l’effet s’arrête avant si elle tombe à 0 PV ou inconsciente.`,en:`- With a bonus action, single out a creature that you see no more than 10 feet away: your attack rolls against it have advantage.
+- Duration: 1 minute, or until it falls unconscious or to 0 hit points.`}]},"relentless avenger":{fr:`- Quand ton attaque d’opportunité touche, tu peux te déplacer juste après, dans la même réaction, de la moitié de ta vitesse au plus.
+- Ce déplacement ne déclenche pas d’attaques d’opportunité.`,en:`- When your opportunity attack hits, you can move right afterward, within the same reaction, covering half your speed at most.
+- Nobody gets an opportunity attack because of this movement.`},"soul of vengeance":{fr:`- Quand la créature visée par ton Jurer inimitié porte une attaque, ta réaction te permet de l’attaquer avec ton arme, si elle est à portée.
+- À noter : dans la version originale, cette attaque se fait forcément avec une arme de corps à corps.`,en:`- When the creature under your Vow of Enmity attacks, your reaction lets you strike it with your weapon, provided it is close enough.
+- Note: in the original version, this attack has to be made with a melee weapon.`},"avenging angel":{fr:`- Par une action, tu deviens un ange vengeur pendant 1 heure. Des ailes te donnent une vitesse de vol de 18 m.
+- Une aura menaçante t’entoure sur 9 m de rayon. La première fois d’un combat qu’un ennemi y entre ou y commence son tour, il fait un jet de sauvegarde de Sagesse. S’il échoue, tu l’effraies pendant 1 minute ; subir des dégâts le libère avant.
+- Les jets d’attaque contre une créature ainsi effrayée ont l’avantage.
+- Une utilisation par repos long.`,en:`- With an action, you turn into an avenging angel for 1 hour. Wings give you a flying speed of 60 feet.
+- A menacing aura surrounds you in a 30-foot radius. The first time in a battle that an enemy comes in or begins its turn there, it rolls a Wisdom saving throw. If it fails, it is frightened of you for 1 minute; suffering damage frees it sooner.
+- Attack rolls against a creature frightened this way have advantage.
+- One use per long rest.`}}},watchers:{page:54,feats:{"oath spells":{fr:`- Ces sorts sont toujours préparés et ne comptent pas dans ton quota de sorts préparés ; ce sont des sorts de paladin pour toi.
+- Niveau 3 : alarme, détection de la magie.
+- Niveau 5 : rayon de lune, voir l’invisible.
+- Niveau 9 : contresort, non-détection.
+- Niveau 13 : aura de pureté, bannissement.
+- Niveau 17 : immobiliser un monstre, scrutation.`,en:`- These spells are always prepared, never use up your prepared spells, and are paladin spells for you.
+- 3rd level: alarm, detect magic.
+- 5th level: moonbeam, see invisibility.
+- 9th level: counterspell, nondetection.
+- 13th level: aura of purity, banishment.
+- 17th level: hold monster, scrying.`,nfr:"Sorts de serment",nen:"Oath Spells",niveau:3},"channel divinity":{fr:`- Ton serment te donne les deux options ci-dessous ; à chaque utilisation de ta Canalisation d’énergie divine, tu en choisis une.
+- Une utilisation, rendue par un repos court ou long.
+- Le DD des sauvegardes est celui de tes sorts de paladin.`,en:`- Your oath gives you the two options below; each time you use your Channel Divinity, you pick one of them.
+- One use, restored by a short or long rest.
+- Saves are made against your paladin spell save DC.`,nfr:"Canalisation d’énergie divine",nen:"Channel Divinity",niveau:3,options:[{nfr:"Volonté du guetteur",nen:"Watcher’s Will",niveau:3,fr:`- Par une action, choisis des créatures que tu vois à 9 m ou moins, jusqu’à ton modificateur de Charisme (au moins une).
+- Pendant 1 minute, elles et toi avez l’avantage aux jets de sauvegarde d’Intelligence, de Sagesse et de Charisme.`,en:`- As an action, pick creatures you see up to 30 feet away, as many as your Charisma modifier at most (at least one).
+- For 1 minute, they and you roll Intelligence, Wisdom and Charisma saves with advantage.`},{nfr:"Renvoi des extraplanaires",nen:"Abjure the Extraplanar",niveau:3,fr:`- Par une action, tu brandis ton symbole sacré : chaque aberration, céleste, élémentaire, fée ou fiélon à 9 m ou moins qui t’entend fait un jet de sauvegarde de Sagesse.
+- En cas d’échec, la créature est renvoyée pendant 1 minute, ou jusqu’à ce qu’elle subisse des dégâts.
+- Renvoyée, elle passe ses tours à s’éloigner de toi autant qu’elle le peut et ne termine jamais volontairement son déplacement à 9 m de toi ou moins.
+- Comme action, elle ne peut que Foncer ou essayer d’échapper à un effet qui la retient sur place ; sans endroit où aller, elle peut Esquiver.`,en:`- As an action, you raise your holy symbol: any aberration, celestial, elemental, fey or fiend that hears you, up to 30 feet away, makes a Wisdom save.
+- A creature that fails is turned; this lasts 1 minute, or ends as soon as something damages it.
+- While turned, it spends its turns getting as far from you as possible, and never chooses to stop 30 feet or less from you.
+- Its action can only be a Dash or an attempt to break out of something holding it in place; with nowhere to go, it may Dodge.`}]},"aura of the sentinel":{fr:`- Tant que tu n’es pas neutralisé, toi et les créatures de ton choix à 3 m ou moins ajoutez ton bonus de maîtrise à vos jets d’initiative.
+- Au niveau 18, l’aura s’étend à 9 m.`,en:`- Unless you are incapacitated, you and the creatures you pick up to 10 feet away add your proficiency bonus to your initiative rolls.
+- At 18th level, the aura reaches 30 feet.`},"vigilant rebuke":{fr:"- Quand tu réussis un jet de sauvegarde d’Intelligence, de Sagesse ou de Charisme, ou qu’une créature que tu vois à 9 m ou moins en réussit un, ta réaction inflige 2d8 + ton modificateur de Charisme dégâts de force à la créature qui a imposé ce jet.",en:"- When you, or a creature you see up to 30 feet away, pass an Intelligence, Wisdom or Charisma save, your reaction strikes whoever imposed that save with force damage: 2d8 + your Charisma modifier."},"mortal bulwark":{fr:`- Par une action bonus, tu gagnes tous les effets suivants pendant 1 minute.
+- Vision véritable sur 36 m.
+- Avantage à tes jets d’attaque contre les aberrations, célestes, élémentaires, fées et fiélons.
+- Quand ton attaque touche une créature et lui inflige des dégâts, tu peux aussi lui imposer un jet de sauvegarde de Charisme contre le DD de tes sorts. Échec : elle est bannie dans son plan d’origine, si elle n’y est pas déjà. Réussite : cette capacité ne peut plus la bannir pendant 24 heures.
+- Une fois par repos long ; ensuite, un emplacement de sort de niveau 5 permet de recommencer.`,en:`- A bonus action gives you all of the following for 1 minute.
+- Truesight out to 120 feet.
+- Advantage when you attack aberrations, celestials, elementals, fey and fiends.
+- When your attack hits and damages a creature, you may also have it make a Charisma save against your spell DC. Failure: it is banished to its home plane, unless it is already there. Success: this feature can’t banish it for the next 24 hours.
+- Once per long rest; beyond that, a 5th-level spell slot lets you do it again.`}}}}},d={plus:{"fighting style":[{fr:`- Tu gagnes la vision aveugle dans un rayon de 3 m.
+- Dans ce rayon, tout ce qui n’est pas derrière un abri total est comme visible pour toi, même si tu es aveuglé ou dans les ténèbres.
+- Tu y vois aussi les créatures invisibles, sauf celles qui ont réussi à se cacher de toi.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- You gain blindsight in a 10-foot radius.
+- In that radius, whatever lacks total cover is as good as visible to you, even while you are blinded or in the dark.
+- Invisible creatures there are visible to you too, except those that have managed to hide from you.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat à l’aveugle",nen:"Blind Fighting",niveau:2},{fr:`- Tu apprends deux tours de magie au choix dans la liste du druide. Pour toi, ce sont des sorts de rôdeur, et leur caractéristique d’incantation est la Sagesse.
+- À chaque niveau de rôdeur gagné, tu peux changer l’un des deux contre un autre tour de magie de la liste du druide.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Pick two cantrips on the druid list: you learn them. For you they are ranger spells, cast with Wisdom.
+- Each ranger level gained lets you trade one of the two for a different druid cantrip.
+- Optional: take it only in agreement with your DM.`,nfr:"Guerrier druidique",nen:"Druidic Warrior",niveau:2},{fr:`- Une arme qui a la propriété lancer se dégaine dans le même geste que l’attaque que tu fais avec elle.
+- Quand tu touches par une attaque à distance avec une arme lancée, tu as +2 au jet de dégâts.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Drawing a weapon with the thrown property is included in the attack made with it.
+- Hitting at range with a weapon you throw gives you +2 on the damage roll.
+- Optional: take it only in agreement with your DM.`,nfr:"Combat aux armes de lancer",nen:"Thrown Weapon Fighting",niveau:2}]},optional:{src:"Tasha",page:56,feats:{"deft explorer":{fr:`- Tu reçois Astucieux au niveau 1, Vagabond au niveau 6 et Infatigable au niveau 10 (niveaux de rôdeur).
+- Remplace Explorateur-né : tu perds tout bénéfice de cette capacité et tu ne remplis plus les conditions qui la demandent.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- You receive Canny at 1st level, Roving at 6th level, and Tireless at 10th level (ranger levels).
+- Replaces Natural Explorer: you lose every benefit of that feature and no longer meet requirements that call for it.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Explorateur habile",nen:"Deft Explorer",niveau:1,options:[{nfr:"Astucieux",nen:"Canny",niveau:1,fr:`- Choisis une compétence que tu maîtrises : ton bonus de maîtrise compte double dans tous les tests de caractéristique qui l’utilisent.
+- Tu apprends aussi deux langues au choix, que tu sais parler, lire et écrire.`,en:`- Name one skill you are proficient in: ability checks using it count your proficiency bonus twice.
+- You also learn two languages you pick, spoken and written.`},{nfr:"Vagabond",nen:"Roving",niveau:6,fr:`- Ta vitesse de marche augmente de 1,50 m.
+- Tu gagnes une vitesse d’escalade et une vitesse de nage, toutes deux égales à ta vitesse de marche.`,en:`- You walk 5 feet faster.
+- You also gain speeds for climbing and swimming, both matching your walking speed.`},{nfr:"Infatigable",nen:"Tireless",niveau:10,fr:`- Action : tu te donnes 1d8 + ton modificateur de Sagesse PV temporaires (minimum 1).
+- Tu peux le faire autant de fois que ton bonus de maîtrise ; un repos long te rend toutes les utilisations.
+- De plus, chaque repos court terminé réduit ton épuisement d’un niveau.`,en:`- Action: give yourself 1d8 + your Wisdom modifier temporary hit points (minimum 1).
+- You can do so as often as your proficiency bonus; a long rest gives back every use.
+- On top of that, each short rest you complete lowers your exhaustion by one level.`}]},"favored foe":{fr:`- Quand ton jet d’attaque touche une créature, tu peux la marquer comme ton ennemi juré. La marque dure 1 minute et demande ta concentration, comme pour un sort.
+- À chacun de tes tours, la première fois que tu touches cette cible et que tu lui infliges des dégâts, tu peux ajouter 1d4 à ces dégâts. Cela vaut aussi pour l’attaque qui pose la marque.
+- Le dé passe à 1d6 au niveau 6, puis à 1d8 au niveau 14 (niveaux de rôdeur).
+- Tu peux marquer une cible autant de fois que ton bonus de maîtrise ; un repos long te rend toutes les utilisations.
+- Remplace Ennemi juré : tu perds tout bénéfice de cette capacité et tu ne remplis plus les conditions qui la demandent. Tueur implacable, lui, fonctionne avec cette marque.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- When your attack roll hits a creature, you may mark it as your favored enemy. The mark lasts 1 minute and requires your concentration, like a spell.
+- Once on each of your turns, the first hit that damages this target may deal 1d4 more damage. The very attack that places the mark counts too.
+- The die becomes 1d6 at 6th level, then 1d8 at 14th level (ranger levels).
+- You can mark a target as often as your proficiency bonus; a long rest gives back every use.
+- Replaces Favored Enemy: you lose every benefit of that feature and no longer meet requirements that call for it. Foe Slayer, however, does work with this mark.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Adversaire favori",nen:"Favored Foe",niveau:1},"additional ranger spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts du rôdeur, rangés par niveau de sort (et non par niveau de personnage).
+- Niveau 1 : Enchevêtrement, Frappe ardente.
+- Niveau 2 : Aide, Amélioration de caractéristique, Bourrasque, Arme magique, Convocation de bête.
+- Niveau 3 : Arme élémentaire, Fusion dans la pierre, Revigorer, Convocation de fée.
+- Niveau 4 : Dominer une bête, Convocation d’élémentaire.
+- Niveau 5 : Restauration supérieure.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The ranger list also includes these spells, sorted by spell level (not character level).
+- Level 1: Entangle, Searing Smite.
+- Level 2: Aid, Enhance Ability, Gust of Wind, Magic Weapon, Summon Beast.
+- Level 3: Elemental Weapon, Meld into Stone, Revivify, Summon Fey.
+- Level 4: Dominate Beast, Summon Elemental.
+- Level 5: Greater Restoration.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts de rôdeur supplémentaires",nen:"Additional Ranger Spells",niveau:2},"spellcasting focus":{fr:`- Un focaliseur druidique peut te servir de focaliseur d’incantation pour tes sorts de rôdeur.
+- Exemples : un brin de gui ou de houx ; une baguette ou un sceptre en if ou dans un autre bois spécial ; un bâton tiré d’un seul tenant d’un arbre vivant ; un objet qui mêle plumes, fourrure, os et dents d’animaux sacrés.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Your ranger spells can be cast through a druidic focus, which serves as their spellcasting focus.
+- Examples: a mistletoe or holly sprig; a wand or rod of yew or some other special wood; a staff taken in one piece from a living tree; an item combining the feathers, fur, bones, and teeth of sacred animals.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Focaliseur d’incantation",nen:"Spellcasting Focus",niveau:2},"primal awareness":{fr:`- Tu apprends les sorts ci-dessous aux niveaux de rôdeur indiqués, si tu ne les connais pas déjà. Ils ne comptent pas dans ton nombre de sorts de rôdeur connus.
+- Niveau 3 : Communication avec les animaux.
+- Niveau 5 : Sens animal.
+- Niveau 9 : Communication avec les plantes.
+- Niveau 13 : Localiser une créature.
+- Niveau 17 : Communion avec la nature.
+- Tu peux lancer chacun d’eux une fois sans dépenser d’emplacement de sort ; il faut ensuite un repos long pour pouvoir relancer ce sort ainsi.
+- Remplace Vigilance primitive : tu perds tout bénéfice de cette capacité et tu ne remplis plus les conditions qui la demandent.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- You learn the spells below at the ranger levels shown, unless you know them already. They are extra: your number of ranger spells known ignores them.
+- 3rd level: Speak with Animals.
+- 5th level: Beast Sense.
+- 9th level: Speak with Plants.
+- 13th level: Locate Creature.
+- 17th level: Commune with Nature.
+- Each one can be cast a single time with no spell slot spent; it then takes a long rest before that spell can be cast this way again.
+- Replaces Primeval Awareness: you lose every benefit of that feature and no longer meet requirements that call for it.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Conscience primitive",nen:"Primal Awareness",niveau:3},"martial versatility":{fr:`- À chaque niveau de rôdeur qui te donne Amélioration de caractéristiques, tu peux échanger un style de combat que tu connais contre un autre style ouvert aux rôdeurs.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every ranger level that gives you Ability Score Improvement also lets you trade one fighting style you know for a different style open to rangers.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence martiale",nen:"Martial Versatility",niveau:4},"nature's veil":{fr:`- Action bonus : tu deviens invisible par magie, avec tout ton équipement porté ou transporté, jusqu’au début de ton tour suivant.
+- Tu peux le faire autant de fois que ton bonus de maîtrise ; un repos long te rend toutes les utilisations.
+- Remplace Camouflage naturel : tu perds tout bénéfice de cette capacité et tu ne remplis plus les conditions qui la demandent.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Bonus action: magic turns you invisible, together with all the gear you wear or carry; this ends when your next turn begins.
+- You can do so as often as your proficiency bonus; a long rest gives back every use.
+- Replaces Hide in Plain Sight: you lose every benefit of that feature and no longer meet requirements that call for it.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Voile de la nature",nen:"Nature’s Veil",niveau:10},"primal companion":{fr:`- Réservé au Maître des bêtes. Tu invoques par magie une bête primitive, amicale envers toi et tes compagnons, qui obéit à tes ordres.
+- Choisis son profil (terre, mer ou ciel) et l’animal qu’elle est, en accord avec ce profil. Elle porte toujours des marques primitives, signe de son origine magique.
+- En combat, elle agit pendant ton tour. Elle se déplace et utilise sa réaction d’elle-même, mais sa seule action est Esquiver, sauf si tu lui donnes un ordre.
+- Ordre par une action bonus : elle fait une autre action, de son profil ou non. Ordre pendant ton action Attaquer : tu renonces à une de tes attaques et elle fait l’action Attaquer.
+- Si tu es neutralisé, elle choisit librement son action, sans se limiter à Esquiver.
+- Si elle est morte depuis 1 heure au plus, tu peux, par une action, la toucher et dépenser un emplacement de sort de niveau 1 ou plus : elle revient à la vie 1 minute plus tard, avec tous ses PV.
+- Après un repos long, tu peux en invoquer une autre, dont tu choisis le profil et l’apparence, dans un espace inoccupé à 1,50 m de toi ou moins ; l’ancienne disparaît alors. La bête disparaît aussi si tu meurs.
+- Remplace Compagnon du rôdeur : tu perds tout bénéfice de cette capacité et tu ne remplis plus les conditions qui la demandent.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Beast Master only. Your magic calls a primal beast that is friendly toward you and your allies and follows your orders.
+- Pick its stat block (land, sea, or sky) and which animal it is, in keeping with that stat block. It always shows primal markings, a sign of its magical origin.
+- In a fight, it acts on your turn. It moves and uses its reaction by itself, but Dodge is its sole action unless you give an order.
+- Order with a bonus action: it takes a different action, from its stat block or not. Order during your Attack action: you give up one of your attacks and it takes the Attack action.
+- While you are incapacitated, it picks its action freely, not just Dodge.
+- If it has been dead for 1 hour at most, you may use an action to touch it and spend a spell slot of level 1 or higher: it comes back to life 1 minute later with full hit points.
+- After a long rest, you may call another one, picking its stat block and looks, into an unoccupied space no more than 5 feet away; the former one then vanishes. Your death also makes the beast vanish.
+- Replaces Ranger’s Companion: you lose every benefit of that feature and no longer meet requirements that call for it.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Compagnon primitif",nen:"Primal Companion",niveau:3,options:[{nfr:"Bête de la terre",nen:"Beast of the Land",niveau:3,fr:`- Bête de taille Moyenne. CA 13 + ton bonus de maîtrise (armure naturelle). PV : 5 + 5 × ton niveau de rôdeur, avec autant de dés de vie (d8) que ton niveau de rôdeur.
+- Vitesse 12 m, escalade 12 m.
+- FOR 14 (+2), DEX 14 (+2), CON 15 (+2), INT 8 (-1), SAG 14 (+2), CHA 11 (+0).
+- Vision dans le noir 18 m, Perception passive 12. Elle comprend les langues que tu parles. Pas d’indice de dangerosité. Son bonus de maîtrise est égal au tien.
+- Charge : si elle avance d’au moins 6 m en ligne droite vers une cible puis la touche avec Broyage pendant le même tour, l’attaque inflige 1d6 dégâts tranchants de plus. Si la cible est une créature, elle tombe aussi à terre si elle rate un jet de sauvegarde de Force (DD de tes sorts).
+- Lien primitif : ton bonus de maîtrise peut s’ajouter à chacun de ses tests de caractéristique et de ses jets de sauvegarde.
+- Action, Broyage : attaque d’arme au corps à corps contre une cible, allonge 1,50 m. Bonus pour toucher : ton modificateur d’attaque de sort. Dégâts tranchants : 1d8 + 2 + ton bonus de maîtrise.`,en:`- Medium beast. AC 13 + your proficiency bonus (natural armor). HP: 5 + 5 × your ranger level, with as many Hit Dice (d8) as your ranger level.
+- Speed 40 feet, climb 40 feet.
+- STR 14 (+2), DEX 14 (+2), CON 15 (+2), INT 8 (-1), WIS 14 (+2), CHA 11 (+0).
+- Darkvision 60 feet, passive Perception 12. It understands every language you speak. No challenge rating. Its proficiency bonus is the same as yours.
+- Charge: after going 20 feet or more in a straight line toward a target, a Maul that hits it in the same turn deals 1d6 more slashing damage. If that target is a creature, it also falls prone if it fails a Strength saving throw (DC: your spell save DC).
+- Primal Bond: your proficiency bonus can be added to each of its ability checks and saving throws.
+- Action, Maul: melee weapon attack against one target, reach 5 feet. Bonus to hit: your spell attack modifier. Slashing damage: 1d8 + 2 + your proficiency bonus.`},{nfr:"Bête de la mer",nen:"Beast of the Sea",niveau:3,fr:`- Bête de taille Moyenne. CA 13 + ton bonus de maîtrise (armure naturelle). PV : 5 + 5 × ton niveau de rôdeur, avec autant de dés de vie (d8) que ton niveau de rôdeur.
+- Vitesse 1,50 m, nage 18 m.
+- FOR 14 (+2), DEX 14 (+2), CON 15 (+2), INT 8 (-1), SAG 14 (+2), CHA 11 (+0).
+- Vision dans le noir 18 m, Perception passive 12. Elle comprend les langues que tu parles. Pas d’indice de dangerosité. Son bonus de maîtrise est égal au tien.
+- Amphibie : elle respire à l’air libre comme sous l’eau.
+- Lien primitif : ton bonus de maîtrise peut s’ajouter à chacun de ses tests de caractéristique et de ses jets de sauvegarde.
+- Action, Frappe entravante : attaque d’arme au corps à corps contre une cible, allonge 1,50 m. Bonus pour toucher : ton modificateur d’attaque de sort. Dégâts perforants ou contondants, au choix : 1d6 + 2 + ton bonus de maîtrise.
+- La cible touchée est aussi agrippée (DD pour s’échapper : le DD de tes sorts). Tant qu’elle l’est, la bête ne peut pas viser quelqu’un d’autre avec cette attaque.`,en:`- Medium beast. AC 13 + your proficiency bonus (natural armor). HP: 5 + 5 × your ranger level, with as many Hit Dice (d8) as your ranger level.
+- Speed 5 feet, swim 60 feet.
+- STR 14 (+2), DEX 14 (+2), CON 15 (+2), INT 8 (-1), WIS 14 (+2), CHA 11 (+0).
+- Darkvision 60 feet, passive Perception 12. It understands every language you speak. No challenge rating. Its proficiency bonus is the same as yours.
+- Amphibious: it breathes in air as well as underwater.
+- Primal Bond: your proficiency bonus can be added to each of its ability checks and saving throws.
+- Action, Binding Strike: melee weapon attack against one target, reach 5 feet. Bonus to hit: your spell attack modifier. Piercing or bludgeoning damage, as you prefer: 1d6 + 2 + your proficiency bonus.
+- The target it hits is also grappled (DC to escape: your spell save DC). While that lasts, the beast cannot aim this attack at anyone else.`},{nfr:"Bête du ciel",nen:"Beast of the Sky",niveau:3,fr:`- Bête de taille Petite. CA 13 + ton bonus de maîtrise (armure naturelle). PV : 4 + 4 × ton niveau de rôdeur, avec autant de dés de vie (d6) que ton niveau de rôdeur.
+- Vitesse 3 m, vol 18 m.
+- FOR 6 (-2), DEX 16 (+3), CON 13 (+1), INT 8 (-1), SAG 14 (+2), CHA 11 (+0).
+- Vision dans le noir 18 m, Perception passive 12. Elle comprend les langues que tu parles. Pas d’indice de dangerosité. Son bonus de maîtrise est égal au tien.
+- Survol : quitter en volant l’allonge d’un ennemi ne provoque pas d’attaque d’opportunité contre elle.
+- Lien primitif : ton bonus de maîtrise peut s’ajouter à chacun de ses tests de caractéristique et de ses jets de sauvegarde.
+- Action, Lacération : attaque d’arme au corps à corps contre une cible, allonge 1,50 m. Bonus pour toucher : ton modificateur d’attaque de sort. Dégâts tranchants : 1d4 + 3 + ton bonus de maîtrise.`,en:`- Small beast. AC 13 + your proficiency bonus (natural armor). HP: 4 + 4 × your ranger level, with as many Hit Dice (d6) as your ranger level.
+- Speed 10 feet, fly 60 feet.
+- STR 6 (-2), DEX 16 (+3), CON 13 (+1), INT 8 (-1), WIS 14 (+2), CHA 11 (+0).
+- Darkvision 60 feet, passive Perception 12. It understands every language you speak. No challenge rating. Its proficiency bonus is the same as yours.
+- Flyby: flying out of the reach of an enemy never exposes it to an opportunity attack.
+- Primal Bond: your proficiency bonus can be added to each of its ability checks and saving throws.
+- Action, Shred: melee weapon attack against one target, reach 5 feet. Bonus to hit: your spell attack modifier. Slashing damage: 1d4 + 3 + your proficiency bonus.`}]}}},subclass:{arpenteur:{page:48,feats:{"horizon walker magic":{fr:`- À certains niveaux, tu apprends un sort de plus. C’est un sort de rôdeur pour toi, et il s’ajoute à ton nombre de sorts connus sans compter dedans.
+- Niveau 3 : Protection contre le mal et le bien. Niveau 5 : Pas brumeux. Niveau 9 : Hâte. Niveau 13 : Bannissement. Niveau 17 : Cercle de téléportation.`,en:`- At certain levels, you learn an extra spell. It’s a ranger spell for you, and it comes on top of your number of spells known.
+- 3rd level: Protection from Evil and Good. 5th level: Misty Step. 9th level: Haste. 13th level: Banishment. 17th level: Teleportation Circle.`},"detect portal":{fr:`- Par une action, tu sens par magie la distance et la direction du portail planaire le plus proche, s’il est à 1,5 km de toi ou moins.
+- Une utilisation par repos court ou long.`,en:`- As an action, magic tells you how far and which way the closest planar portal lies, if it’s within 1 mile.
+- One use per short or long rest.`},"planar warrior":{fr:`- Par une action bonus, désigne une créature que tu vois à 9 m de toi ou moins.
+- La prochaine fois que tu la touches ce tour-ci avec une attaque d’arme, tous les dégâts de l’attaque deviennent des dégâts de force, et elle subit 1d8 dégâts de force de plus (2d8 dès le niveau 11 de rôdeur).`,en:`- As a bonus action, single out a creature you can see 30 feet from you or closer.
+- The next time a weapon attack of yours hits it this turn, all of the attack’s damage turns into force damage, and it takes 1d8 more force damage (2d8 from 11th level as a ranger).`},"ethereal step":{fr:`- Par une action bonus, tu lances Forme éthérée sans emplacement de sort, mais le sort s’arrête à la fin de ce tour.
+- Une utilisation par repos court ou long.`,en:`- As a bonus action, you cast Etherealness with no spell slot, but the spell stops when this turn ends.
+- One use per short or long rest.`},"distant strike":{fr:`- Quand tu prends l’action Attaquer, tu peux te téléporter de 3 m au plus avant chaque attaque, dans un espace libre que tu vois.
+- Si tu attaques au moins deux créatures différentes pendant cette action, tu as droit à une attaque de plus contre une troisième.`,en:`- When you take the Attack action, you can, before every attack, teleport 10 feet at most into an empty space in your sight.
+- If you attack at least two different creatures during that action, you get one more attack against a third.`},"spectral defense":{fr:"- Quand une attaque te blesse, tu peux utiliser ta réaction pour avoir la résistance à tous ses dégâts pendant ce tour.",en:"- When an attack hurts you, you can use your reaction to be resistant to all of its damage during this turn."}}},drakewarden:{page:15,feats:{"draconic gift":{fr:`- Tu apprends le tour de magie Thaumaturgie, qui compte pour toi comme un sort de rôdeur.
+- Tu sais parler, lire et écrire une langue de plus : le draconique ou une autre, à ton choix.`,en:`- You learn the Thaumaturgy cantrip, which counts as one of your ranger spells.
+- You can speak, read and write one more language: Draconic or another, as you choose.`},"drake companion":{fr:`- Par une action, tu invoques ton drake dans un espace inoccupé de ton choix, à 9 m ou moins. Il est amical avec toi et tes compagnons, et t’obéit. Son apparence est à ton goût, sans effet sur son profil.
+- Essence draconique : à chaque invocation, choisis acide, feu, foudre, froid ou poison. Ce type fixe son immunité et les dégâts de ses Frappes imprégnées.
+- En combat, il partage ton initiative et joue juste après toi. Il se déplace et utilise sa réaction de lui-même, mais ne fait que l’action Esquiver, sauf si tu dépenses une action bonus pour lui en ordonner une autre, de son profil ou non. Si tu es neutralisé, il choisit librement son action.
+- Il disparaît à 0 PV, à ta mort ou quand tu l’invoques de nouveau. Ce qu’il portait reste sur place.
+- Une invocation par repos long. Pour recommencer avant, dépense un emplacement de sort de niveau 1 ou plus.
+- Profil (BM = ton bonus de maîtrise, qui est aussi le sien) : dragon de taille Petite, CA 14 + BM (armure naturelle), vitesse 12 m.
+- PV : 5 + 5 fois ton niveau de rôdeur ; il a autant de dés de vie (d10) que ton niveau de rôdeur.
+- FOR 16 (+3), DEX 12 (+1), CON 15 (+2), INT 8 (−1), SAG 14 (+2), CHA 8 (−1).
+- Jets de sauvegarde : DEX +1 + BM, SAG +2 + BM. Immunité aux dégâts de son essence.
+- Vision dans le noir 18 m, Perception passive 12. Langue : draconique. Pas de dangerosité.
+- Action, Morsure : attaque d’arme de corps à corps, +3 + BM pour toucher, allonge 1,50 m, une cible, 1d6 + BM dégâts perforants.
+- Réaction, Frappes imprégnées : quand une autre créature, que le drake voit à 9 m ou moins de lui, touche une cible avec une attaque d’arme, cette cible subit 1d6 dégâts de plus, du type de l’essence.`,en:`- With an action, you summon your drake into an unoccupied space of your choice, no more than 30 feet away. It is a friend to you and your companions, and does as you say. Its looks are up to you, with no effect on its statistics.
+- Draconic Essence: at each summoning, choose acid, cold, fire, lightning or poison. This type sets its immunity and what its Infused Strikes deal.
+- In combat, it uses your initiative and acts right after you. It moves and uses its reaction by itself, but only takes the Dodge action, unless you spend a bonus action to order a different one, from its stat block or not. If you are incapacitated, it picks its action freely.
+- It disappears at 0 hit points, at your death or when you summon it again. What it carried or wore stays behind.
+- One summoning per long rest. To do it again sooner, spend a spell slot (1st level at least).
+- Stat block (PB = your proficiency bonus, which is also its own): Small dragon, AC 14 + PB (natural armor), speed 40 feet.
+- Hit points: 5 + 5 times your ranger level; it has as many Hit Dice (d10) as your ranger level.
+- STR 16 (+3), DEX 12 (+1), CON 15 (+2), INT 8 (−1), WIS 14 (+2), CHA 8 (−1).
+- Saving throws: DEX +1 + PB, WIS +2 + PB. Immunity to the damage of its essence.
+- Darkvision 60 feet, passive Perception 12. Language: Draconic. No challenge rating.
+- Action, Bite: melee weapon attack, +3 + PB to hit, reach 5 feet, one target, 1d6 + PB piercing damage.
+- Reaction, Infused Strikes: when another creature, seen by the drake no more than 30 feet from it, lands a weapon attack on a target, that target takes 1d6 more damage, of the type of the essence.`},"bond of fang and scale":{fr:`- Quand tu l’invoques, ton drake a maintenant des ailes et une vitesse de vol égale à sa vitesse au sol.
+- Il passe à la taille Moyenne. Il peut te servir de monture si tu es de taille Moyenne ou plus petite, mais il ne peut pas utiliser ce vol tant que tu es sur son dos.
+- Sa Morsure inflige 1d6 dégâts de plus, du type choisi pour son essence draconique.
+- Tant qu’il est invoqué, tu as la résistance à ce type de dégâts.`,en:`- When you summon it, your drake now has wings and a flying speed that matches its walking speed.
+- It becomes Medium. It can serve as your mount if you are Medium or smaller, but it cannot use this flight as long as you are on its back.
+- Its Bite deals 1d6 more damage, of the type picked for its Draconic Essence.
+- As long as it is summoned, you have resistance to that damage type.`},"drake's breath":{fr:`- Par une action, toi ou ton drake soufflez un cône de 9 m. Choisis le type de dégâts : acide, feu, foudre, froid ou poison, même différent de l’essence du drake.
+- Les créatures dans le cône font un jet de sauvegarde de Dextérité (DD de tes sorts) : 8d6 dégâts en cas d’échec, la moitié en cas de réussite.
+- Au niveau 15 de rôdeur, le souffle inflige 10d6.
+- Une fois par repos long. Pour recommencer avant, dépense un emplacement de sort de niveau 3 ou plus.`,en:`- With an action, either you or your drake breathes out a 30-foot cone. Pick the damage type: acid, cold, fire, lightning or poison, even one that differs from the drake’s essence.
+- Creatures in the cone make a Dexterity saving throw (your spell save DC): 8d6 damage on a failure, half on a success.
+- At 15th ranger level, the breath deals 10d6.
+- Once per long rest. To do it again sooner, spend a spell slot (3rd level at least).`},"perfected bond":{fr:`- Tant qu’il est invoqué, ton drake est de taille Grande, et il peut désormais voler avec toi sur son dos.
+- Sa Morsure inflige encore 1d6 dégâts du type de son essence, soit 2d6 supplémentaires en tout.
+- Réaction : quand ton drake ou toi subissez des dégâts en étant à 9 m ou moins l’un de l’autre, tu donnes à l’un de vous deux, au choix, la résistance contre ces dégâts-là.
+- Cette réaction s’utilise autant de fois que ton bonus de maîtrise ; tout revient à la fin d’un repos long.`,en:`- As long as it is summoned, your drake is Large, and it can now fly with you on its back.
+- Its Bite deals yet another 1d6 damage of its essence’s type, which makes 2d6 additional damage in all.
+- Reaction: when your drake or you take damage while no more than 30 feet apart, you give one of the two, as you choose, resistance against that damage only.
+- This reaction can be used as many times as your proficiency bonus; every use comes back at the end of a long rest.`}}},"fey-wanderer":{page:58,feats:{"dreadful strikes":{fr:`- Quand tu touches une créature avec une arme, tu peux lui infliger 1d4 dégâts psychiques de plus (1d6 dès le niveau 11 de rôdeur).
+- Une même créature ne peut subir ces dégâts qu’une fois par tour.`,en:`- When one of your weapon hits lands on a creature, you can add 1d4 psychic damage (1d6 from 11th level as a ranger).
+- The same creature can suffer this damage just once a turn.`},"fey wanderer magic":{fr:`- À certains niveaux, tu apprends un sort de plus. C’est un sort de rôdeur pour toi, et il ne compte pas dans ton nombre de sorts connus.
+- Niveau 3 : Charme-personne. Niveau 5 : Pas brumeux. Niveau 9 : Dissipation de la magie. Niveau 13 : Porte dimensionnelle. Niveau 17 : Tromperie.
+- Tu portes aussi une marque de la Féerie, à choisir ou à tirer au d6 :
+- 1 : des papillons illusoires volettent autour de toi pendant tes repos courts et longs.
+- 2 : à chaque aube, des fleurs fraîches de la saison poussent dans tes cheveux.
+- 3 : tu dégages un léger parfum de cannelle, de lavande, de muscade ou d’une autre plante ou épice apaisante.
+- 4 : ton ombre danse quand personne ne la regarde directement.
+- 5 : des cornes ou des bois te poussent sur la tête.
+- 6 : à chaque aube, ta peau et tes cheveux prennent les couleurs de la saison.`,en:`- At certain levels, you learn an extra spell. It’s a ranger spell for you, and it’s left out of your number of spells known.
+- 3rd level: Charm Person. 5th level: Misty Step. 9th level: Dispel Magic. 13th level: Dimension Door. 17th level: Mislead.
+- You also bear a mark of the Feywild, chosen or rolled on a d6:
+- 1: butterflies made of illusion flit about you during your short and long rests.
+- 2: at every dawn, fresh flowers of the season grow in your hair.
+- 3: you give off a light scent of cinnamon, lavender, nutmeg or some other soothing herb or spice.
+- 4: your shadow dances when nobody looks straight at it.
+- 5: horns or antlers grow on your head.
+- 6: at every dawn, your skin and hair take on the season’s colors.`},"otherworldly glamour":{fr:`- Tu ajoutes ton modificateur de Sagesse (minimum +1) à tous tes tests de Charisme.
+- Tu gagnes aussi la maîtrise d’une compétence au choix : Persuasion, Représentation ou Supercherie.`,en:`- You add your Wisdom modifier (minimum +1) to all your Charisma checks.
+- You also become proficient in one skill, either Deception, Performance or Persuasion.`},"beguiling twist":{fr:`- Tu as l’avantage aux jets de sauvegarde contre les états charmé et effrayé.
+- Quand toi ou une créature que tu vois à 36 m de toi ou moins réussit un tel jet de sauvegarde, tu peux utiliser ta réaction pour viser une autre créature que tu vois à 36 m de toi ou moins : elle fait un jet de sauvegarde de Sagesse (DD de tes sorts).
+- Échec : elle est charmée ou effrayée par toi (à toi de choisir) pendant 1 minute. Elle refait la sauvegarde à la fin de chacun de ses tours et se libère dès qu’elle réussit.`,en:`- You have advantage on saves against the charmed and frightened conditions.
+- When you, or a creature you see no more than 120 feet away, make such a save successfully, you can use your reaction to target another creature you see no more than 120 feet away: it makes a Wisdom saving throw (your spell save DC).
+- Failure: it is charmed by you or frightened of you (you choose) for 1 minute. It rolls the save again when each of its turns ends and breaks free as soon as it succeeds.`},"fey reinforcements":{fr:`- Tu connais le sort Convocation de fée. Il ne compte pas dans ton nombre de sorts de rôdeur connus et tu le lances sans composante matérielle.
+- Une fois par repos long, tu peux le lancer sans emplacement de sort.
+- À chaque lancement, tu peux décider qu’il ne demande pas de concentration ; il dure alors 1 minute.`,en:`- You know the Summon Fey spell. It’s left out of your number of ranger spells known and needs no material component when you cast it.
+- Once per long rest, you can cast it with no spell slot.
+- With each casting, you can decide that it needs no concentration; it then lasts 1 minute.`},"misty wanderer":{fr:`- Tu peux lancer Pas brumeux sans emplacement de sort. Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.
+- À chaque Pas brumeux, tu peux emmener une créature consentante que tu vois à 1,50 m de toi ou moins. Elle arrive dans un espace libre de ton choix, à 1,50 m au plus de ton point d’arrivée.`,en:`- You can cast Misty Step with no spell slot. Uses: your Wisdom modifier (minimum 1), all restored by a long rest.
+- With every Misty Step, you can take along a willing creature you see no more than 5 feet away. It lands in an empty space you pick, at most 5 feet from where you arrive.`}}},"maitre-betes":{page:105,feats:{"ranger's companion":{fr:`- Tu as pour compagnon une bête de taille M ou inférieure et de FP 1/4 ou moins.
+- Ton bonus de maîtrise s’ajoute à sa CA, à ses attaques, à ses dégâts, ainsi qu’aux sauvegardes et compétences qu’elle maîtrise. Ses PV maximum sont ceux de son espèce, ou 4 fois ton niveau de rôdeur si c’est mieux ; elle dépense ses dés de vie aux repos courts.
+- Elle joue à ton initiative et n’agit que sur ton ordre verbal. Lui dire où se déplacer est gratuit ; lui faire Attaquer, Foncer, Se désengager, Esquiver ou Aider te prend ton action. Si tu as Attaque supplémentaire, lui ordonner d’Attaquer te laisse porter toi-même une attaque d’arme.
+- Si tu es absent ou neutralisé, elle agit seule, pour se protéger et te protéger. Ses réactions, comme l’attaque d’opportunité, se passent toujours d’ordre.
+- Si tu voyages seul avec elle sur ton terrain de prédilection, tu avances discrètement à allure normale.
+- Si elle meurt, passe 8 heures à te lier à une autre bête, non hostile envers toi et répondant aux mêmes conditions.
+- À noter : d’après l’erratum officiel, si tu ne lui donnes aucun ordre, elle prend l’action Esquiver.`,en:`- Your companion is a beast of Medium size or smaller and of CR 1/4 or less.
+- Your proficiency bonus is added to its AC, its attacks and its damage, plus the saves and skills it is proficient in. Its maximum hit points are those of its kind, or 4 times your ranger level if that is better; it spends its Hit Dice on short rests.
+- It plays on your initiative and only acts on your spoken order. Telling it where to go is free; having it Attack, Dash, Disengage, Dodge or Help takes your action. If you have Extra Attack, an order to Attack leaves you one weapon attack of your own.
+- If you are away or incapacitated, it acts by itself, to protect itself and you. Its reactions, such as opportunity attacks, never need an order.
+- When you travel with it alone across your favored terrain, you stay stealthy at a normal pace.
+- If it dies, spend 8 hours bonding with another beast, one that isn’t hostile to you and meets the same conditions.
+- Note: under the official erratum, if you give it no order, it takes the Dodge action.`},"exceptional training":{fr:`- À ton tour, si ton compagnon n’attaque pas, une action bonus te suffit pour lui faire Foncer, Se désengager, Esquiver ou Aider à son propre tour.
+- À noter : l’erratum officiel ajoute que les attaques de la bête comptent comme magiques face aux résistances et immunités aux attaques et dégâts non magiques.`,en:`- On your turn, if your companion isn’t attacking, a bonus action is enough to have it Dash, Disengage, Dodge or Help on its own turn.
+- Note: the official erratum adds that the beast’s attacks count as magical against resistance and immunity to nonmagical attacks and damage.`},"bestial fury":{fr:"- Quand tu ordonnes à ton compagnon d’Attaquer, il porte deux attaques, ou utilise ses attaques multiples s’il en possède.",en:"- When you order your companion to Attack, it attacks twice, or uses its Multiattack if it has one."},"share spells":{fr:"- Un sort que tu lances sur toi peut aussi affecter ton compagnon, s’il est à 9 m de toi ou moins.",en:"- A spell you cast on yourself can affect your companion too, provided it is no more than 30 feet from you."}}},swarmkeeper:{page:59,feats:{"gathered swarm":{fr:`- Un essaim d’esprits de la nature intangibles vit dans ton espace, sur toi ou autour de toi, jusqu’à ta mort. Choisis son apparence ou lance 1d4 : 1 insectes grouillants, 2 minuscules créatures de brindilles, 3 oiseaux voletants, 4 pixies joueuses.
+- Une fois à chacun de tes tours, juste après avoir touché une créature avec une attaque, tu peux demander à l’essaim une de ces trois aides :
+- il inflige 1d6 dégâts perforants à la cible ;
+- la cible fait un jet de sauvegarde de Force (DD de tes sorts) ; si elle échoue, l’essaim la déplace à l’horizontale de 4,50 m au plus, dans la direction que tu veux ;
+- il te déplace toi-même à l’horizontale de 1,50 m, dans la direction que tu veux.`,en:`- A swarm of intangible nature spirits lives in your space, on you or around you, until your death. Pick its look or roll 1d4: 1 crawling insects, 2 tiny twig blights, 3 flapping birds, 4 mischievous pixies.
+- Once on each of your turns, just after one of your attacks hits a creature, you can ask the swarm for one of these three kinds of help:
+- it deals 1d6 piercing damage to the target;
+- the target makes a Strength saving throw (your spell save DC); if it fails, the swarm shifts it horizontally, 15 feet at most, whichever way you want;
+- it shifts you yourself horizontally by 5 feet, whichever way you want.`},"swarmkeeper magic":{fr:`- Tu apprends le tour de magie Main du mage si tu ne le connais pas déjà. Quand tu le lances, la main est formée par ton essaim.
+- À certains niveaux, tu apprends aussi un sort de plus. C’est un sort de rôdeur pour toi, et il ne compte pas dans ton nombre de sorts connus.
+- Niveau 3 : Lueurs féeriques. Niveau 5 : Toile d’araignée. Niveau 9 : Forme gazeuse. Niveau 13 : Œil magique. Niveau 17 : Fléau d’insectes.`,en:`- You learn the Mage Hand cantrip unless you already have it. When you cast it, the hand is made of your swarm.
+- At certain levels, you also learn an extra spell. It’s a ranger spell for you, and it’s left out of your number of spells known.
+- 3rd level: Faerie Fire. 5th level: Web. 9th level: Gaseous Form. 13th level: Arcane Eye. 17th level: Insect Plague.`},"writhing tide":{fr:`- Par une action bonus, une partie de l’essaim te soulève : tu as une vitesse de vol de 3 m et tu peux rester en vol stationnaire, pendant 1 minute ou jusqu’à ce que tu sois neutralisé.
+- Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- As a bonus action, part of the swarm carries you: you have a 10-foot flying speed and can hover, for 1 minute or until you become incapacitated.
+- Uses: your proficiency bonus, all restored by a long rest.`},"mighty swarm":{fr:`- Les dégâts d’Essaim rassemblé passent à 1d8.
+- Une créature qui rate sa sauvegarde contre le déplacement par l’essaim peut en plus être mise à terre, si tu le veux.
+- Quand l’essaim te déplace, il te donne un abri partiel jusqu’au début de ton tour suivant.`,en:`- Gathered Swarm’s damage goes up to 1d8.
+- A creature that fails its save against being shifted by the swarm can also be knocked prone, if you want.
+- When the swarm shifts you, you have half cover from it until your next turn starts.`},"swarming dispersal":{fr:`- Quand tu subis des dégâts, tu peux utiliser ta réaction pour avoir la résistance contre eux. Tu te fonds alors dans ton essaim et te téléportes avec lui dans un espace libre que tu vois à 9 m ou moins.
+- Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- When you’re dealt damage, you can use your reaction to be resistant to it. You then melt into your swarm and teleport along with it to an empty space you see no more than 30 feet away.
+- Uses: your proficiency bonus, all restored by a long rest.`}}},traqueur:{page:49,feats:{"gloom stalker magic":{fr:`- À certains niveaux, tu apprends un sort de plus. C’est un sort de rôdeur pour toi, et il s’ajoute à ton nombre de sorts connus sans compter dedans.
+- Niveau 3 : Déguisement. Niveau 5 : Corde enchantée. Niveau 9 : Peur. Niveau 13 : Invisibilité supérieure. Niveau 17 : Apparence trompeuse.`,en:`- At certain levels, you learn an extra spell. It’s a ranger spell for you, and it comes on top of your number of spells known.
+- 3rd level: Disguise Self. 5th level: Rope Trick. 9th level: Fear. 13th level: Greater Invisibility. 17th level: Seeming.`},"dread ambusher":{fr:`- Tu ajoutes ton modificateur de Sagesse à tes jets d’initiative.
+- Au premier tour que tu joues dans chaque combat, ta vitesse de marche augmente de 3 m jusqu’à la fin du tour.
+- Si tu prends l’action Attaquer pendant ce tour, elle comprend une attaque d’arme de plus. Si celle-ci touche, elle inflige 1d8 dégâts de plus, du type de l’arme.`,en:`- You add your Wisdom modifier to your initiative rolls.
+- On the first turn you play in each combat, your walking speed goes up by 10 feet until the turn ends.
+- If you take the Attack action during that turn, it includes one more weapon attack. If this one hits, it deals 1d8 more damage, of the weapon’s type.`},"umbral sight":{fr:`- Tu as la vision dans le noir à 18 m. Si ta race te la donne déjà, sa portée gagne 9 m.
+- Dans l’obscurité, tu es invisible pour les créatures qui comptent sur leur vision dans le noir pour te voir.`,en:`- You have darkvision out to 60 feet. If your race already gives it to you, its range gains 30 feet.
+- In darkness, you’re invisible to creatures that count on their darkvision to see you.`},"iron mind":{fr:"- Tu maîtrises les jets de sauvegarde de Sagesse. Si c’était déjà le cas, choisis à la place ceux d’Intelligence ou de Charisme.",en:"- You’re proficient in Wisdom saving throws. If you already were, choose Intelligence or Charisma saves instead."},"stalker's flurry":{fr:"- Une fois à chacun de tes tours, si une de tes attaques d’arme rate, tu peux en faire une autre aussitôt, dans la même action.",en:"- Once on each of your turns, if one of your weapon attacks misses, you can make another right away, within the same action."},"shadowy dodge":{fr:`- Quand une créature t’attaque sans avoir l’avantage, tu peux utiliser ta réaction pour lui donner un désavantage à ce jet d’attaque.
+- Décide-toi avant de savoir si l’attaque touche.`,en:`- When a creature attacks you without having advantage, you can use your reaction to give it disadvantage on that attack roll.
+- Make up your mind before knowing whether the attack hits.`}}},tueur:{page:50,feats:{"monster slayer magic":{fr:`- Sorts de rôdeur appris en plus, hors de ton nombre de sorts connus.
+- Niveau 3 : Protection contre le mal et le bien. Niveau 5 : Zone de vérité. Niveau 9 : Cercle magique. Niveau 13 : Bannissement. Niveau 17 : Immobiliser un monstre.`,en:`- Ranger spells learned as extras, outside your number of spells known.
+- Level 3: Protection from Evil and Good. Level 5: Zone of Truth. Level 9: Magic Circle. Level 13: Banishment. Level 17: Hold Monster.`},"hunter's sense":{fr:`- Action : tu apprends les immunités, résistances et vulnérabilités aux dégâts d’une créature visible à 18 m au plus.
+- Si elle est protégée de la divination, tu crois qu’elle n’en a aucune.
+- Utilisations : ton modificateur de Sagesse (minimum 1), toutes rendues par un repos long.`,en:`- Action: you learn the damage immunities, resistances and vulnerabilities of a visible creature 60 feet away at most.
+- If it is shielded from divination, you believe it has none.
+- Uses: your Wisdom modifier (minimum 1), all restored by a long rest.`},"slayer's prey":{fr:`- Action bonus : une créature visible à 18 m au plus devient ta proie.
+- À chaque tour, ta première attaque d’arme qui la touche inflige 1d6 dégâts de plus.
+- Dure jusqu’à ton prochain repos court ou long, ou jusqu’à ce que tu désignes une autre proie.`,en:`- Bonus action: a visible creature 60 feet away at most becomes your prey.
+- Each turn, your first weapon attack to hit it deals 1d6 more damage.
+- Lasts until your next short or long rest, or until you name another prey.`},"supernatural defense":{fr:"- Tu ajoutes 1d6 aux sauvegardes que t’impose ta proie (Proie du tueur) et aux tests de caractéristique pour échapper à sa prise quand elle t’agrippe.",en:"- You add 1d6 to saves your prey (Slayer’s Prey) imposes on you and to ability checks to escape its hold when it grapples you."},"magic user's nemesis":{fr:`- Réaction, quand tu vois une créature à 18 m au plus lancer un sort ou se téléporter : elle fait une sauvegarde de Sagesse contre le DD de tes sorts.
+- Échec : le sort ou la téléportation n’aboutit pas et est perdu.
+- Une fois par repos court ou long.`,en:`- Reaction, when you see a creature 60 feet away at most cast a spell or teleport: it makes a Wisdom save against your spell save DC.
+- Failure: the spell or teleport comes to nothing and is lost.
+- Once per short or long rest.`},"slayer's counter":{fr:`- Réaction, quand ta proie (Proie du tueur) t’impose une sauvegarde : tu fais une attaque d’arme contre elle, juste avant ton jet.
+- Si tu touches, ta sauvegarde réussit d’office, en plus des effets normaux de l’attaque.`,en:`- Reaction, when your prey (Slayer’s Prey) imposes a save on you: you make one weapon attack against it, just before your roll.
+- If you hit, your save succeeds automatically, on top of the attack’s normal effects.`}}}}},c={optional:{src:"Tasha",page:62,feats:{"steady aim":{fr:`- Action bonus : ton prochain jet d’attaque de ce tour a un avantage.
+- Tu ne dois pas t’être déplacé pendant ce tour.
+- Une fois l’action bonus faite, ta vitesse est de 0 jusqu’à la fin du tour.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Bonus action: the next attack roll you make this turn has advantage.
+- It is only possible if you have not moved so far this turn.
+- Afterward, your speed drops to 0 for the rest of the turn.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Visée stable",nen:"Steady Aim",niveau:3}}},subclass:{assassin:{page:109,feats:{"bonus proficiencies":{fr:"- Tu maîtrises le matériel d’empoisonneur et les accessoires de déguisement.",en:"- You become proficient with the disguise kit and the poisoner’s kit."},assassinate:{fr:`- Tu as l’avantage pour attaquer une créature tant que son premier tour du combat n’a pas eu lieu.
+- Tout coup qui touche une créature surprise est un coup critique.`,en:`- You have advantage when attacking a creature that is still waiting for its first turn of the combat.
+- Any hit you land on a surprised creature is a critical hit.`},"infiltration expertise":{fr:`- En 7 jours et pour 25 po, tu te crées à coup sûr une fausse identité : passé, métier, relations, vêtements et papiers d’apparence officielle.
+- Il ne peut pas s’agir de l’identité de quelqu’un qui existe.
+- Sous ce déguisement, les autres te prennent pour ce personnage tant qu’ils n’ont pas de raison évidente d’en douter.`,en:`- With 7 days and 25 gp, you never fail to build a false identity: past, trade, contacts, clothes and official-looking papers.
+- It can’t be the identity of somebody who exists.
+- Under this disguise, others take you for that person as long as they have no obvious cause for doubt.`},impostor:{fr:`- Après au moins 3 heures passées à étudier la voix, l’écriture et les manières d’une personne, tu les imites à la perfection.
+- Un observateur peu attentif n’y voit rien.
+- Face à une créature méfiante qui se doute de quelque chose, tu as l’avantage à tes tests de Charisme (Supercherie) pour ne pas être démasqué.`,en:`- After no less than 3 hours studying someone’s voice, handwriting and manners, you imitate them perfectly.
+- A casual observer sees nothing wrong.
+- Against a wary creature that suspects something, you have advantage on Charisma (Deception) checks to keep from being found out.`},"death strike":{fr:`- Une créature surprise que ton attaque touche tente une sauvegarde de Constitution, DD 8 + ton modificateur de Dextérité + ton bonus de maîtrise.
+- En cas d’échec, les dégâts de l’attaque sont doublés.`,en:`- When your attack hits a surprised creature, it rolls a Constitution save, DC 8 + Dexterity modifier + proficiency bonus.
+- On a failure, the attack’s damage is doubled.`}}},bretteur:{page:52,feats:{"fancy footwork":{fr:"- À ton tour, une créature visée par une de tes attaques de corps à corps perd ses attaques d’opportunité contre toi jusqu’à la fin de ce tour.",en:"- On your turn, a creature targeted by one of your melee attacks loses its opportunity attacks against you until the end of that turn."},"rakish audacity":{fr:`- Tu ajoutes ton modificateur de Charisme à tes jets d’initiative.
+- Ton Attaque sournoise marche aussi sans avantage quand trois conditions sont réunies : la cible est à 1,50 m ou moins de toi, il n’y a pas d’autre créature à 1,50 m ou moins de toi, et ton jet d’attaque ne subit pas de désavantage.
+- Le reste des règles d’Attaque sournoise ne change pas.`,en:`- You add your Charisma modifier to your initiative rolls.
+- Your Sneak Attack also works without advantage when three conditions are met: the target is within 5 feet of you, there is no other creature within 5 feet of you, and your attack roll does not suffer disadvantage.
+- All the other Sneak Attack rules stay the same.`},panache:{fr:`- Action : ton test de Charisme (Persuasion) affronte le test de Sagesse (Perspicacité) de la créature visée, qui doit t’entendre et partager une langue avec toi.
+- Si tu gagnes et qu’elle est hostile : pendant 1 minute, elle a un désavantage pour attaquer quelqu’un d’autre que toi, et ses attaques d’opportunité ne peuvent viser que toi. Cela cesse avant si un de tes compagnons l’attaque ou l’affecte avec un sort, ou si plus de 18 m vous séparent.
+- Si tu gagnes et qu’elle n’est pas hostile : tu la charmes pendant 1 minute, et elle te voit comme une connaissance amicale. Cela cesse aussitôt si toi ou tes compagnons lui faites du mal.`,en:`- Action: your Charisma (Persuasion) check is contested by the Wisdom (Insight) check of the targeted creature, which must hear you and share a language with you.
+- If you win and it is hostile: for 1 minute, it has disadvantage when attacking anyone but you, and its opportunity attacks can only target you. This stops sooner if one of your companions attacks it or affects it with a spell, or if more than 60 feet separate you.
+- If you win and it is not hostile: you charm it for 1 minute, and it sees you as a friendly acquaintance. This stops at once if you or your companions harm it.`},"elegant maneuver":{fr:"- Action bonus à ton tour : tu as l’avantage au prochain test de Force (Athlétisme) ou de Dextérité (Acrobaties) que tu fais pendant ce tour.",en:"- Bonus action on your turn: you have advantage on the next Strength (Athletics) or Dexterity (Acrobatics) check you make during that turn."},"master duelist":{fr:`- Quand tu rates un jet d’attaque, tu peux le refaire avec l’avantage.
+- Une utilisation par repos court ou long.`,en:`- When you miss an attack roll, you can make it again with advantage.
+- One use per short or long rest.`}}},conspirateur:{page:53,feats:{"master of intrigue":{fr:`- Tu maîtrises les accessoires de déguisement, le matériel de contrefaçon et un jeu au choix. Tu apprends aussi deux langues au choix.
+- Après avoir écouté une créature parler pendant 1 minute, tu reproduis parfaitement son accent et sa façon de s’exprimer. Tu peux ainsi passer pour quelqu’un du pays, à condition d’en connaître la langue.`,en:`- You’re proficient with the disguise kit, the forgery kit and one gaming set you pick. You also learn two languages you pick.
+- After listening to a creature talk for 1 minute, you reproduce its accent and way of talking perfectly. You can thus pass for a local, on condition that you know the language.`},"master of tactics":{fr:`- Tu peux prendre l’action Aider par une action bonus.
+- Quand tu aides ainsi un allié à attaquer une créature, elle peut être à 9 m de toi au lieu de 1,50 m, si elle te voit ou t’entend.`,en:`- You can take the Help action as a bonus action.
+- When you use Help for an ally’s attack on a creature, it can be 30 feet from you instead of 5 feet, if it sees or hears you.`},"insightful manipulator":{fr:`- Hors combat, observe une créature ou échange avec elle pendant au moins 1 minute. Choisis ensuite deux éléments à comparer aux tiens, parmi ses valeurs d’Intelligence, de Sagesse et de Charisme et ses niveaux de classe (si elle en a).
+- Pour chacun, le MJ te dit si elle est au-dessus de toi, en dessous ou à égalité.
+- Le MJ peut aussi te révéler un bout de son passé ou un de ses traits de personnalité, s’il y en a.`,en:`- Outside combat, watch a creature or deal with it for at least 1 minute. Then choose two items to compare with yours, among its Intelligence, Wisdom and Charisma scores and its class levels (if it has any).
+- For each one, the DM tells you whether it is above you, below you or level with you.
+- The DM can also reveal a piece of its past or one of its personality traits, if there are any.`},misdirection:{fr:"- Quand une attaque te vise et qu’une créature à 1,50 m de toi ou moins t’abrite contre elle, tu peux utiliser ta réaction pour que l’attaque prenne cette créature pour cible au lieu de toi.",en:"- When an attack targets you and a creature 5 feet from you or closer gives you cover against it, you can use your reaction to have the attack target that creature instead of you."},"soul of deceit":{fr:`- Personne ne peut lire tes pensées, par télépathie ou autrement, sans ta permission.
+- Tu peux montrer de fausses pensées : ton test de Charisme (Supercherie) doit alors battre le test de Sagesse (Perspicacité) de celui qui sonde ton esprit.
+- La magie qui détecte les mensonges te déclare sincère si tu le souhaites, quoi que tu dises, et aucune magie ne peut t’obliger à dire la vérité.`,en:`- Nobody can read your thoughts, by telepathy or otherwise, without your permission.
+- You can show false thoughts: your Charisma (Deception) check must then beat the Wisdom (Insight) check of whoever is probing your mind.
+- Magic that detects lies calls you sincere if you wish, whatever you say, and no magic can force the truth out of you.`}}},eclaireur:{page:54,feats:{skirmisher:{fr:`- Dès qu’un ennemi finit son tour à 1,50 m de toi au plus, ta réaction te permet de te déplacer de la moitié de ta vitesse au plus.
+- Ce déplacement ne déclenche pas d’attaques d’opportunité.`,en:`- When an enemy finishes its turn no more than 5 feet from you, your reaction lets you move, covering half your speed at most.
+- Nobody gets an opportunity attack because of this movement.`},survivalist:{fr:`- Tu maîtrises Survie et Nature, si tu ne les maîtrisais pas déjà.
+- Ton bonus de maîtrise est doublé pour tous les tests qui utilisent l’une de ces deux compétences.`,en:`- You are proficient in the Nature and Survival skills, if you were not already.
+- Your proficiency bonus is doubled for every check that uses one of these two skills.`},"superior mobility":{fr:`- Ta vitesse au sol augmente de 3 m.
+- Tes vitesses de nage et d’escalade, si tu en as, augmentent d’autant.`,en:`- Your walking speed goes up by 10 feet.
+- Your swimming and climbing speeds, if you have any, go up by as much.`},"ambush master":{fr:`- Tu as l’avantage aux jets d’initiative.
+- Au premier round d’un combat, la première créature que tu touches se retrouve exposée : tous les jets d’attaque contre elle, les tiens comme ceux de tes alliés, ont l’avantage jusqu’au début de ton tour suivant.`,en:`- You roll initiative with advantage.
+- In round one of a fight, the earliest creature you hit is left exposed: every attack roll against it, yours or an ally’s, has advantage until your next turn starts.`},"sudden strike":{fr:`- Quand tu fais l’action Attaquer à ton tour, une action bonus te donne une attaque de plus.
+- Cette attaque peut profiter de ton Attaque sournoise même si tu l’as déjà utilisée pendant ce tour, mais jamais deux fois sur la même cible dans un tour.`,en:`- When you use the Attack action on your turn, a bonus action gives you one more attack.
+- That attack can benefit from Sneak Attack even if you already used it this turn, but never twice on one target in the same turn.`}}},enqueteur:{page:54,feats:{"ear for deceit":{fr:"- Quand tu fais un test de Sagesse (Perspicacité) pour savoir si une créature ment, le d20 compte toujours au moins 8 : tout résultat plus bas (7 ou moins) devient un 8.",en:"- When a Wisdom (Insight) check is meant to tell you if a creature is lying, the d20 always counts as at least 8: any lower result (7 or less) becomes an 8."},"eye for detail":{fr:"- Une action bonus te suffit pour l’un de ces tests : Intelligence (Investigation) pour trouver ou comprendre des indices, ou Sagesse (Perception) pour remarquer un objet caché ou une créature cachée.",en:"- A bonus action is enough for one of these checks: Intelligence (Investigation) to find or make sense of clues, or Wisdom (Perception) to notice a hidden object or creature."},"insightful fighting":{fr:`- Par une action bonus, étudie une créature que tu vois et qui n’est pas neutralisée : ton test de Sagesse (Perspicacité) contre son test de Charisme (Supercherie).
+- Si tu gagnes, ton Attaque sournoise marche contre elle même sans avantage à ton jet d’attaque, mais pas si tu as un désavantage.
+- Durée : 1 minute ; l’effet s’arrête avant si tu réussis cette capacité sur une autre cible.`,en:`- With a bonus action, study a creature that you see and that is not incapacitated: your Wisdom (Insight) check against its Charisma (Deception) check.
+- If you win, your Sneak Attack works against it even with no advantage on your attack roll, but not if you have disadvantage.
+- Duration: 1 minute; it stops sooner if you succeed with this feature on another target.`},"steady eye":{fr:"- Tu as l’avantage aux tests de Sagesse (Perception) et d’Intelligence (Investigation) pendant un tour où ton déplacement ne dépasse pas la moitié de ta vitesse.",en:"- You have advantage on Wisdom (Perception) and Intelligence (Investigation) checks during a turn in which your movement stays within half your speed."},"unerring eye":{fr:`- Par une action, tu perçois s’il y a, à 9 m de toi au plus, des illusions, des métamorphes sous une autre forme que la leur ou toute autre magie faite pour tromper les sens.
+- Il ne faut être ni aveuglé ni assourdi.
+- Tu sais qu’on cherche à te tromper, mais pas ce qui est caché ni sa vraie nature.
+- Nombre d’utilisations : ton modificateur de Sagesse (1 au minimum). Elles reviennent toutes après un repos long.`,en:`- With an action, you perceive whether there are, up to 30 feet away, illusions, shapechangers in a form that is not their own or any other magic made to fool the senses.
+- You must be neither blinded nor deafened.
+- You know that something is trying to fool you, but not what is hidden or what it truly is.
+- Number of uses: your Wisdom modifier (at least one). They all come back after a long rest.`},"eye for weakness":{fr:"- Contre une créature soumise à ta Sagacité au combat, ton Attaque sournoise inflige 3d6 dégâts de plus.",en:"- Against a creature affected by your Insightful Fighting, your Sneak Attack deals 3d6 more damage."}}},"escroc-arcanique":{page:109,feats:{spellcasting:{fr:`- Tu lances des sorts de magicien. Ta caractéristique d’incantation est l’Intelligence : DD de sauvegarde = 8 + bonus de maîtrise + modificateur d’Intelligence ; attaque de sort = bonus de maîtrise + modificateur d’Intelligence.
+- Tours de magie : 3, soit main du mage et 2 au choix dans la liste du magicien, puis 1 de plus au niveau 10 (4 en tout).
+- Nombre de sorts connus selon ton niveau de roublard : 3 au niveau 3, 4 au niveau 4, 5 au niveau 7, 6 au niveau 8, 7 au niveau 10, 8 au niveau 11, 9 au niveau 13, 10 au niveau 14, 11 au niveau 16, 12 au niveau 19, 13 au niveau 20.
+- Tes 3 premiers sorts sont de niveau 1, dont 2 au moins d’enchantement ou d’illusion. Les suivants viennent aussi de ces deux écoles, sauf ceux des niveaux 8, 14 et 20, d’école libre. Il te faut toujours des emplacements du niveau du sort appris.
+- À chaque niveau de roublard gagné, tu peux échanger un sort connu contre un autre sort de magicien, d’un niveau pour lequel tu as des emplacements. Il est d’enchantement ou d’illusion, sauf s’il remplace un sort appris au niveau 8, 14 ou 20.
+- Lancer un sort de niveau 1 ou plus coûte un emplacement de son niveau ou d’un niveau supérieur. Tous les emplacements reviennent après un repos long.
+- Emplacements de niveau 1 : 2 au niveau 3, 3 au niveau 4, 4 au niveau 7.
+- Emplacements de niveau 2 : 2 au niveau 7, 3 au niveau 10.
+- Emplacements de niveau 3 : 2 au niveau 13, 3 au niveau 16.
+- Emplacements de niveau 4 : 1 au niveau 19.
+- À noter : l’erratum officiel étend l’exception des niveaux 8, 14 et 20 au remplacement du sort d’école libre appris au niveau 3.`,en:`- You cast wizard spells. Your spellcasting ability is Intelligence: save DC = 8 + proficiency bonus + Intelligence modifier; spell attack = proficiency bonus + Intelligence modifier.
+- Cantrips: 3, meaning mage hand and 2 you choose from the wizard list, then 1 more at 10th level (4 in all).
+- Number of spells known by rogue level: 3 at level 3, 4 at level 4, 5 at level 7, 6 at level 8, 7 at level 10, 8 at level 11, 9 at level 13, 10 at level 14, 11 at level 16, 12 at level 19, 13 at level 20.
+- Your first 3 spells are 1st level, at least 2 of them enchantment or illusion. Later ones also come from these two schools, except those of levels 8, 14 and 20, which can be of any school. You always need slots of the learned spell’s level.
+- With each rogue level gained, you can trade a known spell for another wizard spell, of a level you have slots for. It is enchantment or illusion, except when it replaces a spell learned at level 8, 14 or 20.
+- Casting a spell of 1st level or higher costs a slot of its level or above. All slots come back after a long rest.
+- 1st-level slots: 2 at level 3, 3 at level 4, 4 at level 7.
+- 2nd-level slots: 2 at level 7, 3 at level 10.
+- 3rd-level slots: 2 at level 13, 3 at level 16.
+- 4th-level slots: 1 at level 19.
+- Note: the official erratum extends the exception for levels 8, 14 and 20 to replacing the any-school spell learned at level 3.`},"mage hand legerdemain":{fr:`- Quand tu lances main du mage, tu peux rendre la main invisible. Elle gagne aussi des usages en plus.
+- Elle peut glisser l’objet qu’elle tient dans un contenant porté ou transporté par une autre créature, ou y prendre un objet.
+- Elle peut se servir d’outils de voleur à distance, pour ouvrir une serrure ou désamorcer un piège.
+- La créature ne s’aperçoit de rien si ton test de Dextérité (Escamotage) bat son test de Sagesse (Perception).
+- Tu peux aussi diriger la main avec l’action bonus de ta Ruse.`,en:`- When you cast mage hand, you can turn the hand invisible. It also gains some extra uses.
+- It can slip the object it holds into a container that another creature wears or carries, or take an object out of it.
+- It can work thieves’ tools from afar, to open a lock or disable a trap.
+- The creature notices nothing if your Dexterity (Sleight of Hand) check beats its Wisdom (Perception) check.
+- You can also direct the hand with the bonus action from Cunning Action.`},"magic ambush":{fr:"- Si une créature ne te voit pas parce que tu es caché quand tu lui lances un sort, elle a un désavantage à toutes ses sauvegardes contre ce sort pendant ce tour.",en:"- If you are hidden from a creature at the moment you target it with a spell, all its saves against that spell have disadvantage for this turn."},"versatile trickster":{fr:"- À ton tour, par une action bonus, ta main du mage distrait une créature à 1,50 m d’elle au plus : jusqu’à la fin du tour, tu as l’avantage quand tu l’attaques.",en:"- On your turn, with a bonus action, your mage hand distracts a creature no more than 5 feet from the hand: for the rest of the turn, you have advantage when you attack it."},"spell thief":{fr:`- Quand une créature lance un sort qui te vise ou te prend dans sa zone, ta réaction, juste après, lui impose un jet de sauvegarde avec sa caractéristique d’incantation, contre le DD de tes sorts.
+- Si elle échoue, son sort n’a aucun effet sur toi.
+- Tu lui voles aussi ce sort s’il est de niveau 1 au moins et d’un niveau que tu peux lancer, même s’il n’est pas de magicien. Pendant 8 heures, tu le connais et tu le lances avec tes emplacements ; elle, elle ne peut plus le lancer.
+- Une utilisation par repos long.`,en:`- When a creature casts a spell that targets you or catches you in its area, your reaction, right afterward, makes it roll a save with its spellcasting ability, against your spell DC.
+- If it fails, its spell does nothing to you.
+- You also steal that spell if it is at least 1st level and of a level you can cast, wizard spell or not. For 8 hours, you know it and cast it with your own slots, while the creature is unable to cast it.
+- One use per long rest.`}}},phantom:{page:62,feats:{"whispers of the dead":{fr:`- À la fin d’un repos court ou long, tu peux acquérir la maîtrise d’une compétence ou d’un outil que tu n’as pas.
+- Tu la gardes jusqu’à ce que tu réutilises cette capacité pour en prendre une autre que tu n’as pas.`,en:`- At the end of a short or long rest, you can acquire proficiency in a skill or with a tool you don’t have.
+- You keep it until you use this feature again to take another one you don’t have.`},"wails from the grave":{fr:`- À ton tour, juste après avoir infligé tes dégâts d’Attaque sournoise à une créature, choisis une deuxième créature que tu vois à 9 m ou moins de la première.
+- Lance la moitié de tes dés d’Attaque sournoise (arrondie au supérieur) : elle subit le total en dégâts nécrotiques.
+- Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- On your turn, right after dealing your Sneak Attack damage to a creature, choose a second one you see no more than 30 feet from the first.
+- Roll half your Sneak Attack dice (rounded up): it takes the total as necrotic damage.
+- Uses: your proficiency bonus, all restored by a long rest.`},"tokens of the departed":{fr:`- Quand une créature que tu vois meurt à 9 m de toi ou moins, tu peux utiliser ta réaction pour faire apparaître dans ta main libre une babiole d’âme, un objet de taille Très petite. Le MJ en choisit l’aspect ou te fait lancer sur la table des babioles du Manuel des joueurs.
+- Maximum : autant de babioles que ton bonus de maîtrise. Une fois ce maximum atteint, tu ne peux plus en créer.
+- Tant que tu en portes une, tu as l’avantage aux jets de sauvegarde de Constitution et contre la mort.
+- À ton tour, quand tu infliges des dégâts d’Attaque sournoise, tu peux détruire une babiole que tu portes pour utiliser aussitôt Lamentations de la tombe sans en dépenser une utilisation.
+- Par une action, tu peux détruire une de tes babioles, où qu’elle soit, et poser une question à l’esprit qui lui est lié. Il t’apparaît et répond le plus brièvement possible, dans une langue connue de lui de son vivant. Il peut mentir et ne sait que ce qu’il savait en vie (au MJ d’en décider).`,en:`- When a creature you see dies no more than 30 feet from you, you can use your reaction to make a soul trinket, a Tiny object, appear in your free hand. The DM picks its look or lets you roll on the Player’s Handbook trinket table.
+- Maximum: as many trinkets as your proficiency bonus. Once at that maximum, you can’t make more.
+- While you carry one, you have advantage on Constitution saves and on death saves.
+- On your turn, when dealing Sneak Attack damage, you can destroy a trinket you carry to use Wails from the Grave at once and spend no use of it.
+- Destroying a trinket of yours, wherever it is, takes an action and lets you put one question to the spirit tied to it. It appears before you and answers as briefly as it can, in a language from its lifetime. It may lie and only knows what it knew in life (the DM decides).`},"ghost walk":{fr:`- Par une action bonus, tu prends une forme spectrale pendant 10 minutes, ou jusqu’à ce que tu y mettes fin par une action bonus.
+- Sous cette forme, tu as une vitesse de vol de 3 m avec vol stationnaire, et les jets d’attaque contre toi ont un désavantage.
+- Tu traverses les créatures et les objets comme un terrain difficile, mais tu subis 1d10 dégâts de force si tu finis ton tour à l’intérieur.
+- Une utilisation par repos long ; pour recommencer avant, détruis une de tes babioles d’âme dans la même action bonus.`,en:`- As a bonus action, you take on a ghostly form for 10 minutes, or until you stop it with a bonus action.
+- In this form, you have a 10-foot flying speed with hover, and attack rolls against you have disadvantage.
+- You pass through creatures and objects as through difficult terrain, but take 1d10 force damage if your turn ends inside one.
+- One use per long rest; to do it again sooner, destroy one of your soul trinkets within the same bonus action.`},"death's friend":{fr:`- Lamentations de la tombe peut infliger ses dégâts nécrotiques à la première créature en plus de la deuxième.
+- À la fin d’un repos long, si tu n’as aucune babiole d’âme, il en apparaît une dans ta main.`,en:`- Wails from the Grave can deal its necrotic damage to the first creature as well as the second.
+- When you finish a long rest with no soul trinket left, one appears in your hand.`}}},soulknife:{page:63,feats:{"psionic power":{fr:`- Tu as des dés d’énergie psionique, en nombre égal à deux fois ton bonus de maîtrise. Ce sont des d6, puis des d8 au niveau 5, des d10 au niveau 11 et des d12 au niveau 17 de roublard. Un pouvoir qui demande un dé est impossible quand tous sont dépensés.
+- Un repos long te les rend tous. Une fois par repos court ou long, tu peux aussi en récupérer un par une action bonus.
+- Aptitude renforcée : quand tu rates un test de caractéristique fait avec une compétence ou un outil que tu maîtrises, tu peux lancer un dé d’énergie et l’ajouter au test. Le dé n’est dépensé que si le test devient réussi.
+- Murmures psychiques : par une action, choisis des créatures que tu vois, au maximum ton bonus de maîtrise, et lance un dé d’énergie. Pendant autant d’heures que le résultat, chacune peut échanger avec toi par télépathie, dans les deux sens et sans action, tant que vous êtes à 1,5 km l’un de l’autre ou moins.
+- Il n’y a pas besoin de langue commune, mais une créature qui ne parle aucune langue ne peut pas s’en servir. Chacune peut couper le lien quand elle veut, sans action.
+- Après chaque repos long, le premier usage des Murmures ne dépense pas le dé ; les suivants le dépensent.`,en:`- You have Psionic Energy dice, their number being two times your proficiency bonus. They’re d6s, then d8s at 5th level, d10s at 11th level and d12s at 17th level as a rogue. A power that calls for a die is impossible once all of them are spent.
+- A long rest gives them all back. Once per short or long rest, you can also recover one as a bonus action.
+- Psi-Bolstered Knack: when you fail an ability check made with a skill or tool you’re proficient in, you can roll an energy die and add it to the check. The die is spent only if the check becomes a success.
+- Psychic Whispers: as an action, pick creatures you can see, at most your proficiency bonus, and roll an energy die. For as many hours as the result, each one can exchange telepathic messages with you, both ways and with no action, while the two of you are 1 mile apart or less.
+- No shared language is needed, but a creature that speaks no language at all can’t use it. Each one can cut the link whenever it wants, with no action.
+- After each long rest, the first use of the Whispers doesn’t spend the die; later ones do.`},"psychic blades":{fr:`- Quand tu prends l’action Attaquer, tu peux former une lame psychique dans ta main libre et attaquer avec.
+- C’est une arme magique courante de corps à corps, avec les propriétés finesse et lancer : portée normale 18 m, pas de portée longue. Elle inflige 1d6 + le modificateur de caractéristique de l’attaque en dégâts psychiques.
+- Elle disparaît dès que l’attaque a touché ou raté, et ses dégâts ne laissent aucune marque.
+- Après cette attaque, au même tour, tu peux attaquer par une action bonus avec une deuxième lame, au corps à corps ou à distance, si ton autre main est libre. Son dé de dégâts est 1d4 au lieu de 1d6.`,en:`- When you take the Attack action, you can shape a psychic blade in your free hand and attack with it.
+- It’s a magic simple melee weapon that has finesse and thrown: normal range 60 feet, no long range. It deals 1d6 + the attack’s ability modifier in psychic damage.
+- It disappears as soon as the attack has hit or missed, and its damage leaves no trace.
+- Following that attack, on the same turn, you can use a bonus action to attack with a second blade, in melee or at range, if your other hand is free. Its damage die is 1d4 in place of 1d6.`},"soul blades":{fr:`- Frappes guidées : quand une attaque avec tes Lames psychiques rate, tu peux lancer un dé d’énergie psionique et l’ajouter au jet d’attaque. Le dé n’est dépensé que si l’attaque touche grâce à lui.
+- Téléportation psychique : par une action bonus, crée une Lame psychique, dépense un dé d’énergie psionique et lance-le. Tu jettes la lame vers un espace libre que tu vois, à une distance maximale de 3 m × le résultat, puis tu t’y téléportes et la lame disparaît.`,en:`- Homing Strikes: when an attack with your Psychic Blades misses, you can roll a Psionic Energy die and add it to the attack roll. The die is spent only if it turns the attack into a hit.
+- Psychic Teleportation: as a bonus action, create a Psychic Blade, spend a Psionic Energy die and roll it. You toss the blade toward an empty space you can see, at a maximum distance of 10 feet × the result, then you teleport there and the blade disappears.`},"psychic veil":{fr:`- Par une action, tu deviens invisible par magie avec tout ce que tu portes, pendant 1 heure ou jusqu’à ce que tu y mettes fin (sans action).
+- L’invisibilité cesse aussitôt que tu infliges des dégâts à une créature ou que tu lui imposes un jet de sauvegarde.
+- Une utilisation par repos long ; pour recommencer avant, dépense un dé d’énergie psionique.`,en:`- As an action, magic turns you invisible with all you wear and carry, for 1 hour or until you stop it (no action).
+- The invisibility breaks as soon as you damage a creature or make one roll a saving throw.
+- One use per long rest; to do it again sooner, spend a Psionic Energy die.`},"rend mind":{fr:`- Quand tes Lames psychiques infligent des dégâts d’Attaque sournoise à une créature, tu peux l’obliger à faire un jet de sauvegarde de Sagesse (DD 8 + ton bonus de maîtrise + ton modificateur de Dextérité).
+- Échec : elle est étourdie pendant 1 minute. Elle refait la sauvegarde à la fin de chacun de ses tours et se libère dès qu’elle réussit.
+- Une utilisation par repos long ; pour recommencer avant, dépense trois dés d’énergie psionique.`,en:`- When a creature takes Sneak Attack damage from your Psychic Blades, you can make it roll a Wisdom saving throw (DC 8 + your proficiency bonus + your Dexterity modifier).
+- Failure: it is stunned for 1 minute. It rolls the save again when each of its turns ends and breaks free as soon as it succeeds.
+- One use per long rest; to do it again sooner, spend three Psionic Energy dice.`}}}}},p={plus:{"pact boon":[{fr:`- Ton protecteur te remet une amulette, le talisman, qui aide la personne qui la porte.
+- Quand le porteur rate un test de caractéristique, il peut ajouter un d4 au jet, ce qui peut le faire réussir.
+- Utilisations : autant que ton bonus de maîtrise ; un repos long que tu termines les rend toutes.
+- Talisman perdu : une cérémonie de 1 heure, faisable pendant un repos court ou long, t’en procure un nouveau et détruit l’ancien.
+- Le talisman tombe en cendres à ta mort.
+- Option facultative : à prendre en accord avec ton MJ.`,en:`- Your patron hands you an amulet, the talisman, which helps the person wearing it.
+- Whoever wears it may add a d4 to an ability check they have just failed, which can make it succeed.
+- Uses: as many as your proficiency bonus; completing a long rest gives you all of them back.
+- Lost talisman: a ceremony of 1 hour, which fits within a short or long rest, brings you a new one and destroys the old one.
+- Your death reduces the talisman to ash.
+- Optional: take it only in agreement with your DM.`,nfr:"Pacte du talisman",nen:"Pact of the Talisman",niveau:3}],"eldritch invocations":[{fr:`- Action, quand quelqu’un d’autre porte ton talisman : tu te téléportes dans l’espace inoccupé le plus proche de cette personne. Le porteur peut, de la même façon, consacrer son action à se téléporter vers toi.
+- Vous devez être tous deux sur le même plan d’existence.
+- Nombre de téléportations : autant que ton bonus de maîtrise ; un repos long que tu termines les rend toutes.
+- Prérequis : Pacte du talisman et niveau 12 d’occultiste.`,en:`- Action, while your talisman is worn by another person: you teleport into the nearest unoccupied space to that person. The wearer may likewise spend an action teleporting to you.
+- Both of you must be on the same plane of existence.
+- Number of teleportations: as many as your proficiency bonus; completing a long rest gives you all of them back.
+- Prerequisite: Pact of the Talisman, and at least level 12 as a warlock.`,nfr:"Lien du talisman",nen:"Bond of the Talisman",niveau:12},{fr:"- Tu as un avantage aux jets de sauvegarde de Constitution que tu fais pour garder ta concentration sur un sort.",en:"- Constitution saving throws have advantage when you roll them to keep concentrating on a spell.",nfr:"Esprit occulte",nen:"Eldritch Mind",niveau:2},{fr:`- Ton Codex des Ombres (le livre du Pacte du grimoire) gagne une page nouvelle : avec ton accord, une créature peut, par une action, y écrire son nom. La page contient au plus autant de noms que ton bonus de maîtrise.
+- Tu peux lancer Envoi de message vers une créature inscrite, sans emplacement de sort ni composantes matérielles. Pour cela, tu écris ton message sur la page.
+- La créature entend le message dans sa tête. Sa réponse éventuelle s’inscrit sur la page au lieu d’arriver dans ton esprit. Ces écrits s’effacent après 1 minute.
+- Par une action, tu peux toucher un nom de la page pour l’effacer par magie.
+- Prérequis : Pacte du grimoire et niveau 5 d’occultiste.`,en:`- Your Book of Shadows gets an extra page: if you allow it, a creature may spend an action writing its name there. The page holds no more names than your proficiency bonus.
+- You may cast Sending to a creature named there, with no spell slot and no material components. For this, you write your message on the page.
+- The creature hears the message in its head. Any reply shows up on the page rather than reaching you mentally. These writings fade after 1 minute.
+- Touching a name on the page, as an action, lets you wipe it away by magic.
+- Prerequisite: Pact of the Tome, and at least level 5 as a warlock.`,nfr:"Scribe lointain",nen:"Far Scribe",niveau:5},{fr:`- Ton Codex des Ombres (le livre du Pacte du grimoire) gagne une page nouvelle : avec ton accord, une créature peut, par une action, y écrire son nom. La page contient au plus autant de noms que ton bonus de maîtrise.
+- Quand une créature inscrite tombe à 0 PV sans être tuée sur le coup, elle passe par magie à 1 PV à la place.
+- Cet effet sert une seule fois, toutes créatures inscrites confondues, puis de nouveau quand tu as terminé un repos long.
+- Par une action, tu peux toucher un nom de la page pour l’effacer par magie.
+- Prérequis : Pacte du grimoire et niveau 9 d’occultiste.`,en:`- Your Book of Shadows gets an extra page: if you allow it, a creature may spend an action writing its name there. The page holds no more names than your proficiency bonus.
+- Whenever a creature named there falls to 0 hit points without dying on the spot, magic brings it to 1 hit point instead.
+- This works a single time for all named creatures together, then again once you have completed a long rest.
+- Touching a name on the page, as an action, lets you wipe it away by magic.
+- Prerequisite: Pact of the Tome, and at least level 9 as a warlock.`,nfr:"Don des protecteurs",nen:"Gift of the Protectors",niveau:9},{fr:`- Quand tu lances Appel de familier, le familier invoqué reçoit une part de ton pouvoir occulte et gagne les avantages suivants.
+- Déplacement : une vitesse de vol ou de nage, au choix, de 12 m.
+- Attaque : par une action bonus, tu lui ordonnes de faire l’action Attaquer. Ses attaques d’arme comptent comme magiques contre l’immunité et la résistance aux attaques non magiques.
+- Sauvegarde : s’il impose un jet de sauvegarde, le DD est celui de tes sorts.
+- Défense : quand il subit des dégâts, tu peux, par ta réaction, lui donner la résistance à ces dégâts.
+- Prérequis : Pacte de la chaîne.`,en:`- Casting Find Familiar puts a share of your eldritch power into the familiar, which gains the benefits below.
+- Movement: a speed of 40 feet, either flying or swimming, as you prefer.
+- Attack: a bonus action lets you order it to take the Attack action. Its weapon attacks count as magical against immunity and resistance to nonmagical attacks.
+- Saving throws: any it imposes use your spell save DC.
+- Defense: whenever it takes damage, your reaction can give it resistance to that damage.
+- Prerequisite: Pact of the Chain.`,nfr:"Investiture du maître des chaînes",nen:"Investment of the Chain Master",niveau:3},{fr:`- Quand le porteur de ton talisman rate un jet de sauvegarde, il peut ajouter un d4 au jet, ce qui peut le faire réussir.
+- Utilisations : autant que ton bonus de maîtrise ; un repos long que tu termines les rend toutes.
+- Prérequis : Pacte du talisman et niveau 7 d’occultiste.`,en:`- Whoever wears your talisman may add a d4 to a saving throw they have just failed, which can make it succeed.
+- Uses: as many as your proficiency bonus; completing a long rest gives you all of them back.
+- Prerequisite: Pact of the Talisman, and at least level 7 as a warlock.`,nfr:"Protection du talisman",nen:"Protection of the Talisman",niveau:7},{fr:`- Réaction, quand le porteur de ton talisman est touché par un attaquant que tu vois à 9 m de toi ou moins : cet attaquant subit des dégâts psychiques égaux à ton bonus de maîtrise.
+- Tu le repousses aussi de 3 m au maximum, en l’éloignant du porteur.
+- Prérequis : Pacte du talisman.`,en:`- Reaction, when an attacker you see no more than 30 feet away hits whoever wears your talisman: that attacker takes psychic damage equal to your proficiency bonus.
+- You also push the attacker as far as 10 feet, away from the wearer.
+- Prerequisite: Pact of the Talisman.`,nfr:"Réprimande du talisman",nen:"Rebuke of the Talisman",niveau:3},{fr:`- Tu peux lancer Animation des morts sans emplacement de sort.
+- Une fois fait, il te faut un repos long avant de pouvoir le relancer ainsi.
+- Prérequis : occultiste de niveau 5.`,en:`- You may cast Animate Dead with no spell slot.
+- Having done so, you need a long rest before casting it that way again.
+- Prerequisite: 5th-level warlock.`,nfr:"Servitude éternelle",nen:"Undying Servitude",niveau:5},{fr:`- Toute arme que tu crées avec ton Pacte de la lame peut servir de focaliseur d’incantation à tes sorts d’occultiste.
+- Elle a +1 pour toucher et +1 aux dégâts, à moins d’être une arme magique qui donne déjà un bonus à ces jets.
+- Tu peux aussi lui donner la forme d’un arc court, d’un arc long, d’une arbalète légère ou d’une arbalète lourde.
+- Prérequis : Pacte de la lame.`,en:`- Any weapon created through your Pact of the Blade works as a spellcasting focus for warlock spells.
+- It has +1 to attack and damage rolls, except if it is a magic weapon already granting a bonus to them.
+- It may also take the shape of a shortbow, a longbow, a light crossbow, or a heavy crossbow.
+- Prerequisite: Pact of the Blade.`,nfr:"Arme de pacte améliorée",nen:"Improved Pact Weapon",niveau:3},{fr:`- Dormir ne t’est plus nécessaire, et rien ne peut t’endormir de force.
+- Pour profiter d’un repos long, il te suffit de 8 heures d’activité légère : lecture de ton Codex des Ombres, tour de garde, etc.
+- Prérequis : Pacte du grimoire.`,en:`- Sleep is no longer something you need, and nothing can force it on you.
+- A long rest takes 8 hours of light activity instead: studying your Book of Shadows, standing guard, and so on.
+- Prerequisite: Pact of the Tome.`,nfr:"Aspect de la lune",nen:"Aspect of the Moon",niveau:3},{fr:`- Une fois par tour, si tu touches une créature avec ton arme de pacte, tu peux dépenser un emplacement de sort d’occultiste : l’attaque inflige 1d8 dégâts de force de plus, et encore 1d8 pour chaque niveau de l’emplacement.
+- Cette dépense te permet aussi de mettre la cible à terre, sauf si sa taille dépasse Très Grande.
+- Prérequis : Pacte de la lame et niveau 5 d’occultiste.`,en:`- Once per turn, on a hit with your pact weapon, you may spend a warlock spell slot: the attack deals 1d8 more force damage, and a further 1d8 for each level of that slot.
+- Spending the slot also lets you knock the target down (prone), unless it is bigger than Huge.
+- Prerequisite: Pact of the Blade, and at least level 5 as a warlock.`,nfr:"Attaque occulte",nen:"Eldritch Smite",niveau:5},{fr:`- Tant que ton familier est à 30 m de toi ou moins, les dés lancés pour savoir combien de PV tu récupères donnent toujours leur maximum.
+- Prérequis : Pacte de la chaîne.`,en:`- With your familiar no more than 100 feet away, dice that determine how many hit points you recover always give their highest result.
+- Prerequisite: Pact of the Chain.`,nfr:"Don des immortels",nen:"Gift of the Ever-Living Ones",niveau:3},{fr:`- Tu respires sous l’eau, et ta vitesse de nage est égale à ta vitesse de marche.
+- Tu peux lancer Respiration aquatique une fois sans emplacement de sort ; un repos long te rend cette possibilité.
+- Prérequis : occultiste de niveau 5.`,en:`- Water is breathable to you, and you swim as fast as you walk.
+- Water Breathing can be cast a single time with no spell slot; a long rest restores this option.
+- Prerequisite: 5th-level warlock.`,nfr:"Don des profondeurs",nen:"Gift of the Depths",niveau:5},{fr:`- Une fois à chacun de tes tours, si ton Explosion occulte touche une créature, tu peux l’attirer de 3 m vers toi, en ligne droite.
+- Prérequis : tour de magie Explosion occulte.`,en:`- Once on each of your turns, hitting someone with Eldritch Blast lets you drag them 10 feet toward you in a straight line.
+- Prerequisite: Eldritch Blast cantrip.`,nfr:"Étreinte de Hadar",nen:"Grasp of Hadar",niveau:2},{fr:`- Tu peux lancer Liberté de mouvement une fois sans emplacement de sort, sur toi seulement ; un repos long te rend cette possibilité.
+- Prérequis : occultiste de niveau 7.`,en:`- Freedom of Movement can be cast a single time with no spell slot, on yourself only; a long rest restores this option.
+- Prerequisite: 7th-level warlock.`,nfr:"Fuite de l’escamoteur",nen:"Trickster’s Escape",niveau:7},{fr:`- Une fois à chacun de tes tours, si ton Explosion occulte touche une créature, tu peux lui retirer 3 m de vitesse. Le malus dure jusqu’à la fin de ton tour suivant.
+- Prérequis : tour de magie Explosion occulte.`,en:`- Once on each of your turns, hitting someone with Eldritch Blast lets you take 10 feet off their speed. The penalty lasts through the end of your following turn.
+- Prerequisite: Eldritch Blast cantrip.`,nfr:"Lance de léthargie",nen:"Lance of Lethargy",niveau:2},{fr:`- Action bonus : la cible que tu as maudite subit des dégâts psychiques égaux à ton modificateur de Charisme (minimum 1). Les créatures de ton choix que tu vois à 1,50 m ou moins d’elle en subissent autant.
+- La malédiction doit venir du sort Maléfice ou d’une capacité d’occultiste, comme Malédiction du magelame ou Sombre présage.
+- Tu dois voir la cible maudite, qui doit être à 9 m de toi ou moins.
+- Prérequis : occultiste de niveau 5, sort Maléfice ou capacité d’occultiste qui permet de maudire.`,en:`- Bonus action: the target you have cursed takes psychic damage equal to your Charisma modifier (minimum 1). So does every creature you choose among those you see no more than 5 feet from it.
+- The curse must come from the Hex spell or from a warlock feature, for example Hexblade’s Curse or Sign of Ill Omen.
+- The cursed target has to be visible to you and no more than 30 feet away.
+- Prerequisite: 5th-level warlock, the Hex spell or a warlock feature that lays a curse.`,nfr:"Maléfice accablant",nen:"Maddening Hex",niveau:5},{fr:`- Action bonus : tu te téléportes de 9 m au maximum, dans un espace inoccupé que tu vois, à 1,50 m ou moins de la cible que tu as maudite.
+- La malédiction doit venir du sort Maléfice ou d’une capacité d’occultiste, comme Malédiction du magelame ou Sombre présage.
+- Tu dois voir la cible maudite.
+- Prérequis : occultiste de niveau 7, sort Maléfice ou capacité d’occultiste qui permet de maudire.`,en:`- Bonus action: teleport no farther than 30 feet, into an unoccupied space you see, at most 5 feet from the target you have cursed.
+- The curse must come from the Hex spell or from a warlock feature, for example Hexblade’s Curse or Sign of Ill Omen.
+- The cursed target has to be visible to you.
+- Prerequisite: 7th-level warlock, the Hex spell or a warlock feature that lays a curse.`,nfr:"Maléfice implacable",nen:"Relentless Hex",niveau:7},{fr:`- Action bonus : une aura magique, semblable à un essaim de mouches, t’entoure dans un rayon de 1,50 m. Un abri total l’arrête.
+- Toute autre créature qui débute son tour dans l’aura subit des dégâts de poison égaux à ton modificateur de Charisme (minimum 0).
+- Pour tes tests de Charisme : avantage avec Intimidation, désavantage dans tous les autres cas.
+- L’aura dure jusqu’à ce que tu sois neutralisé ou que tu y mettes fin par une action bonus.
+- Il te faut ensuite un repos court ou long pour t’en resservir.
+- Prérequis : occultiste de niveau 5.`,en:`- Bonus action: a magical aura resembling a swarm of flies surrounds you in a 5-foot radius. Total cover stops it.
+- Any other creature whose turn begins inside the aura takes poison damage equal to your Charisma modifier (minimum 0).
+- For your Charisma checks: advantage with Intimidation, disadvantage in every other case.
+- The aura lasts until you are incapacitated or end it with a bonus action.
+- After that, you need a short or long rest to use it again.
+- Prerequisite: 5th-level warlock.`,nfr:"Voile de mouches",nen:"Cloak of Flies",niveau:5},{fr:`- Action : ta vue traverse les objets solides jusqu’à 9 m ; ils t’apparaissent comme des images transparentes et fantomatiques.
+- Si tu n’as pas la vision dans le noir, tu l’obtiens aussi, dans la limite de ces 9 m.
+- L’effet dure 1 minute et demande ta concentration, comme pour un sort.
+- Il te faut ensuite un repos court ou long pour t’en resservir.
+- Prérequis : occultiste de niveau 7.`,en:`- Action: your sight passes through solid objects as far as 30 feet; they look like see-through, ghostly images to you.
+- If you lack darkvision, you also gain it, within those 30 feet.
+- The effect lasts 1 minute and requires your concentration, like a spell.
+- After that, you need a short or long rest to use it again.
+- Prerequisite: 7th-level warlock.`,nfr:"Regard fantomatique",nen:"Ghostly Gaze",niveau:7},{fr:`- Réaction, quand tu subis des dégâts : la glace t’enferme jusqu’à la fin de ton prochain tour, puis elle fond.
+- Tu gagnes 10 PV temporaires par niveau d’occultiste ; ils absorbent d’abord les dégâts qui ont déclenché la réaction, autant que possible.
+- Juste après ces dégâts, tu deviens vulnérable aux dégâts de feu, ta vitesse tombe à 0 et tu es neutralisé.
+- Tout s’arrête quand la glace fond, y compris les PV temporaires qui restent.
+- Il te faut ensuite un repos court ou long pour t’en resservir.
+- Prérequis : occultiste de niveau 5.`,en:`- Reaction, on taking damage: ice encases you until your next turn ends, then it melts.
+- You get 10 temporary hit points for each warlock level; they first soak up the damage that set off the reaction, as far as they can.
+- Right after that damage, you become vulnerable to fire damage, your speed drops to 0, and you are incapacitated.
+- Everything stops when the ice melts, leftover temporary hit points included.
+- After that, you need a short or long rest to use it again.
+- Prerequisite: 5th-level warlock.`,nfr:"Tombe de Levistus",nen:"Tomb of Levistus",niveau:5},{fr:`- Tu peux lancer Invisibilité autant que tu veux, sans emplacement de sort.
+- Prérequis : occultiste de niveau 15.`,en:`- Invisibility can be cast as often as you like, with no spell slot.
+- Prerequisite: 15th-level warlock.`,nfr:"Voile d’ombres",nen:"Shroud of Shadow",niveau:15}]},optional:{src:"Tasha",page:70,feats:{"additional warlock spells":{fr:`- Ces sorts s’ajoutent à la liste de sorts de l’occultiste, rangés par niveau de sort (et non par niveau de personnage).
+- Tours de magie : Lame retentissante, Lame aux flammes vertes, Ferrage foudroyant, Piqûre mentale, Éruption de lames.
+- Niveau 3 : Forteresse d’intellect, Voile spirituel, Convocation de fée, Convocation de rejeton d’ombre, Convocation de mort-vivant.
+- Niveau 4 : Convocation d’aberration.
+- Niveau 5 : Tromperie, Entrave planaire, Cercle de téléportation.
+- Niveau 6 : Convocation de fiélon, Costume d’Outremonde de Tasha.
+- Niveau 7 : Songe du voile bleu.
+- Niveau 9 : Lame du désastre, Portail, Étrangeté.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- The warlock list also includes these spells, sorted by spell level (not character level).
+- Cantrips: Booming Blade, Green-Flame Blade, Lightning Lure, Mind Sliver, Sword Burst.
+- Level 3: Intellect Fortress, Spirit Shroud, Summon Fey, Summon Shadowspawn, Summon Undead.
+- Level 4: Summon Aberration.
+- Level 5: Mislead, Planar Binding, Teleportation Circle.
+- Level 6: Summon Fiend, Tasha’s Otherworldly Guise.
+- Level 7: Dream of the Blue Veil.
+- Level 9: Blade of Disaster, Gate, Weird.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Sorts d’occultiste supplémentaires",nen:"Additional Warlock Spells",niveau:1},"eldritch versatility":{fr:`- À chaque niveau d’occultiste qui te donne Amélioration de caractéristiques, tu peux faire un des trois échanges suivants.
+- Tour de magie : un tour de magie appris grâce à Magie de pacte est remplacé par un autre de la liste de l’occultiste.
+- Pacte : l’option choisie au niveau 3 est remplacée par une autre option de Pacte.
+- Arcanum mystique, à partir du niveau 12 : un de ces sorts est remplacé par un autre sort d’occultiste du même niveau.
+- Si l’échange te fait perdre le prérequis d’une de tes manifestations occultes, tu dois la remplacer aussitôt par une autre à laquelle tu as droit.
+- Capacité facultative : à prendre en accord avec ton MJ.`,en:`- Every warlock level that gives you Ability Score Improvement also lets you make one of these three swaps.
+- Cantrip: one you know through Pact Magic is exchanged for a different one on the warlock list.
+- Pact Boon: the option picked at 3rd level is exchanged for another Pact Boon option.
+- Mystic Arcanum, from 12th level on: one of those spells is exchanged for a different warlock spell of equal level.
+- Should the swap cost you the prerequisite of an Eldritch Invocation you have, you must immediately replace it with one you qualify for.
+- Optional feature: take it only in agreement with your DM.`,nfr:"Polyvalence occulte",nen:"Eldritch Versatility",niveau:4}}},subclass:{archifee:{page:114,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent ta liste de sorts d’occultiste : tu peux les choisir quand tu apprends un sort. Tu ne les connais pas d’office.
+- Niveau 1 : lueurs féeriques, sommeil.
+- Niveau 2 : apaisement des émotions, force fantasmagorique.
+- Niveau 3 : clignotement, croissance végétale.
+- Niveau 4 : dominer une bête, invisibilité supérieure.
+- Niveau 5 : dominer un humanoïde, apparence trompeuse.`,en:`- These spells join your warlock spell list: you can pick them when you learn a spell. You do not know them automatically.
+- 1st level: faerie fire, sleep.
+- 2nd level: calm emotions, phantasmal force.
+- 3rd level: blink, plant growth.
+- 4th level: dominate beast, greater invisibility.
+- 5th level: dominate person, seeming.`},"fey presence":{fr:`- Par une action, tu dégages une aura féerique dans un cube de 3 m d’arête qui part de toi. Chaque créature prise dedans fait un jet de sauvegarde de Sagesse (DD de tes sorts d’occultiste).
+- Tu charmes toutes celles qui échouent, ou tu les effraies toutes, à ton choix, jusqu’à la fin de ton prochain tour.
+- Une utilisation par repos court ou long.`,en:`- With an action, you give off a fey aura in a 10-foot cube that starts at you. Creatures caught inside roll a Wisdom saving throw against your warlock spell DC.
+- Those that fail are all charmed by you or all frightened of you, whichever you prefer, until your next turn is over.
+- One use per short or long rest.`},"misty escape":{fr:`- Quand tu subis des dégâts, ta réaction te rend invisible et te téléporte à 18 m au plus, dans un espace inoccupé que tu vois.
+- Tu restes invisible jusqu’au début de ton prochain tour ; attaquer ou lancer un sort y met fin avant.
+- Une utilisation par repos court ou long.`,en:`- When you suffer damage, your reaction makes you invisible and teleports you 60 feet at most, into a free space that you see.
+- The invisibility lasts until your next turn starts; attacking or casting a spell ends it sooner.
+- One use per short or long rest.`},"beguiling defenses":{fr:`- Tu ne peux plus être charmé.
+- Quand une autre créature essaie de te charmer, ta réaction lui renvoie le charme : si elle rate un jet de sauvegarde de Sagesse (DD de tes sorts d’occultiste), c’est toi qui la charmes.
+- Durée : 1 minute ; subir des dégâts la libère avant.`,en:`- Nothing can charm you any more.
+- When another creature tries to charm you, your reaction sends the charm back: if it fails a Wisdom saving throw (your warlock spell DC), you are the one charming it.
+- Duration: 1 minute; suffering damage frees it sooner.`},"dark delirium":{fr:`- Par une action, choisis une créature que tu vois à 18 m de toi au plus. Si elle rate un jet de sauvegarde de Sagesse (DD de tes sorts d’occultiste), tu la charmes ou tu l’effraies, à ton choix.
+- Durée : 1 minute, tant que tu gardes ta concentration (comme pour un sort). L’effet s’arrête dès que la cible subit des dégâts.
+- Pendant ce temps, elle se croit perdue dans un royaume de brume dont tu décides l’aspect. Elle ne voit et n’entend qu’elle-même, toi et l’illusion.
+- Une utilisation par repos court ou long.`,en:`- With an action, choose a creature that you see no more than 60 feet away. If it fails a Wisdom saving throw (your warlock spell DC), you charm or frighten it, whichever you prefer.
+- Duration: 1 minute, while you keep your concentration (as for a spell). The effect stops as soon as the target suffers damage.
+- Meanwhile, it believes it is lost in a realm of mist whose look is up to you. It sees and hears nothing but itself, you and the illusion.
+- One use per short or long rest.`}}},celeste:{page:56,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent ta liste de sorts d’occultiste : tu peux les choisir quand tu apprends un sort. Tu ne les connais pas d’office.
+- Niveau 1 : soin des blessures, balisage.
+- Niveau 2 : sphère de feu, restauration inférieure.
+- Niveau 3 : lumière du jour, revigorer.
+- Niveau 4 : gardien de la foi, mur de feu.
+- Niveau 5 : colonne de flamme, restauration supérieure.`,en:`- These spells join your warlock spell list: you can pick them when you learn a spell. You do not know them automatically.
+- 1st level: cure wounds, guiding bolt.
+- 2nd level: flaming sphere, lesser restoration.
+- 3rd level: daylight, revivify.
+- 4th level: guardian of faith, wall of fire.
+- 5th level: flame strike, greater restoration.`},"bonus cantrips":{fr:"- Tu apprends lumière et flamme sacrée. Ce sont des tours de magie d’occultiste pour toi, en plus du nombre de tours que tu peux connaître.",en:"- You learn light and sacred flame. They are warlock cantrips for you, on top of the number of cantrips you can know."},"healing light":{fr:`- Tu as une réserve de d6 égale à 1 + ton niveau d’occultiste.
+- Par une action bonus, soigne une créature que tu vois à 18 m de toi au plus : dépense des dés, sans dépasser ton modificateur de Charisme (1 dé au minimum). Elle récupère le total en PV.
+- La réserve se recharge entièrement après un repos long.`,en:`- You have a pool of d6s equal to 1 + your warlock level.
+- With a bonus action, heal a creature that you see no more than 60 feet away: spend dice, never more than your Charisma modifier (at least one die). It gets back the total in hit points.
+- The pool refills completely after a long rest.`},"radiant soul":{fr:`- Tu résistes aux dégâts radiants.
+- Quand un sort que tu lances inflige des dégâts de feu ou radiants, tu peux ajouter ton modificateur de Charisme à un seul de ses jets de dégâts de ce type, contre une seule de ses cibles.`,en:`- You resist radiant damage.
+- When a spell of yours deals radiant or fire damage, you can add your Charisma modifier to a single damage roll of that kind, against only one of its targets.`},"celestial resilience":{fr:`- À la fin de chaque repos court ou long, tu gagnes des PV temporaires : ton niveau d’occultiste + ton modificateur de Charisme.
+- Tu peux aussi en donner à 5 créatures au plus, que tu vois à la fin du repos : chacune gagne ton modificateur de Charisme + la moitié de ton niveau d’occultiste.`,en:`- Every short or long rest you complete gives you temporary hit points: your warlock level + your Charisma modifier.
+- You can also give some to 5 creatures at most, which you see when the rest is over: each one gains your Charisma modifier + half your warlock level.`},"searing vengeance":{fr:`- Au début de ton tour, au lieu de faire un jet de sauvegarde contre la mort, tu peux revenir au combat dans un éclat de lumière : tu récupères la moitié de ton maximum de PV et tu peux te relever aussitôt.
+- Chaque créature de ton choix à 9 m de toi au plus subit 2d8 + ton modificateur de Charisme dégâts radiants et reste aveuglée jusqu’à la fin de ce tour.
+- Une utilisation par repos long.`,en:`- At the start of your turn, in place of a death saving throw, you can come back to the fight in a flash of light: you get back half your maximum hit points and can stand up at once.
+- The creatures you choose up to 30 feet away suffer 2d8 + your Charisma modifier radiant damage and stay blinded until this turn is over.
+- One use per long rest.`}}},fathomless:{page:72,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent pour toi la liste de l’occultiste ; tu peux les choisir quand tu apprends un sort.
+- Niveau 1 : vague tonnante, création ou destruction d’eau.
+- Niveau 2 : silence, bourrasque.
+- Niveau 3 : tempête de neige, éclair.
+- Niveau 4 : convocation d’élémentaire (d’eau uniquement), contrôle de l’eau.
+- Niveau 5 : cône de froid, main de Bigby (elle prend la forme d’un tentacule).`,en:`- These spells join the warlock list for you; you can pick them when you learn a spell.
+- Level 1: thunderwave, create or destroy water.
+- Level 2: silence, gust of wind.
+- Level 3: sleet storm, lightning bolt.
+- Level 4: summon elemental (water only), control water.
+- Level 5: cone of cold, Bigby’s hand (it looks like a tentacle).`},"tentacle of the deeps":{fr:`- Action bonus : un tentacule spectral de 3 m de long surgit à un point que tu vois à 18 m ou moins de toi. Il reste 1 minute, ou jusqu’à ce que tu en crées un autre avec cette capacité.
+- Quand tu le crées, tu peux faire une attaque de sort au corps à corps contre une créature à 3 m ou moins de lui. Si tu touches : 1d8 dégâts de froid, et sa vitesse baisse de 3 m jusqu’au début de ton prochain tour.
+- À ton tour, une action bonus te permet de le déplacer de 9 m au plus et de refaire l’attaque.
+- Au niveau 10, les dégâts passent à 2d8.
+- Utilisations : autant que ton bonus de maîtrise, toutes récupérées après un repos long.`,en:`- Bonus action: a spectral tentacle, 10 feet long, rises at a point that you see within 60 feet of you. It stays for 1 minute, or until you make another one with this feature.
+- On creating it, you may target a single creature no more than 10 feet away from it with a melee spell attack. If you hit: 1d8 cold damage, and the target’s speed drops by 10 feet until your next turn starts.
+- On your turn, a bonus action lets you move it at most 30 feet and make the attack again.
+- At 10th level, the damage rises to 2d8.
+- Uses: as many as your proficiency bonus; a long rest restores them all.`},"gift of the sea":{fr:"- Tu as une vitesse de nage de 12 m et tu respires sous l’eau.",en:"- You breathe underwater and swim at a speed of 40 feet."},"oceanic soul":{fr:`- Tu as la résistance aux dégâts de froid.
+- Quand tu es entièrement immergé, tu comprends les paroles de toute créature elle aussi entièrement immergée, et elle comprend les tiennes.`,en:`- You have resistance to cold damage.
+- While fully underwater, you understand the speech of every creature that is fully underwater too, and it understands yours.`},"guardian coil":{fr:`- Réaction, quand toi ou une créature que tu vois subit des dégâts à 3 m ou moins de ton Tentacule des abysses : choisis l’une de ces créatures, et les dégâts qu’elle subit baissent de 1d8.
+- Au niveau 10, la réduction passe à 2d8.`,en:`- Reaction, when you or a creature you see takes damage within 10 feet of your Tentacle of the Deeps: choose one of those creatures, and the damage it takes drops by 1d8.
+- At 10th level, the reduction becomes 2d8.`},"grasping tentacles":{fr:`- Tu apprends tentacules noirs d’Evard. C’est pour toi un sort d’occultiste, qui ne compte pas dans ton nombre de sorts connus.
+- Tu peux le lancer une fois sans emplacement ; un repos long te rend cette possibilité.
+- Chaque fois que tu lances ce sort, tu gagnes autant de PV temporaires que ton niveau d’occultiste. Aucun dégât ne peut rompre ta concentration sur lui.`,en:`- You learn Evard’s black tentacles. For you it is a warlock spell, not counted in your number of spells known.
+- You can cast it once with no spell slot; a long rest gives this option back.
+- Each time you cast this spell, you gain as many temporary hit points as your warlock level. No damage can break your concentration on it.`},"fathomless plunge":{fr:`- Action : tu te téléportes avec, au plus, cinq autres créatures consentantes que tu vois à 9 m ou moins de toi.
+- Destination : une étendue d’eau que tu as déjà vue, grande au moins comme un étang et à 1,5 km au plus, ou un point à 9 m ou moins d’elle.
+- Chacun arrive dans un espace libre, à 9 m ou moins des autres.
+- Une utilisation par repos court ou long.`,en:`- Action: you teleport along with at most five other willing creatures that you see within 30 feet of you.
+- Destination: a body of water you have already seen, at least the size of a pond and at most 1 mile away, or a spot within 30 feet of it.
+- Everyone arrives in an unoccupied space, at most 30 feet from the others.
+- One use per short or long rest.`}}},fielon:{page:115,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent ta liste d’occultiste : tu peux les choisir quand tu apprends un sort.
+- Sorts de niveau 1 : Injonction, Mains brûlantes.
+- Sorts de niveau 2 : Cécité/surdité, Rayon ardent.
+- Sorts de niveau 3 : Boule de feu, Nuage puant.
+- Sorts de niveau 4 : Bouclier de feu, Mur de feu.
+- Sorts de niveau 5 : Colonne de flamme, Sanctification.`,en:`- These spells join your warlock list: you can pick them when you learn a spell.
+- 1st-level spells: Burning Hands, Command.
+- 2nd-level spells: Blindness/Deafness, Scorching Ray.
+- 3rd-level spells: Fireball, Stinking Cloud.
+- 4th-level spells: Fire Shield, Wall of Fire.
+- 5th-level spells: Flame Strike, Hallow.`}}},genie:{page:73,feats:{"expanded spell list":{fr:`- Ton protecteur est un génie noble. Choisis sa nature ou lance 1d4 : 1 dao (terre), 2 djinn (air), 3 éfrit (feu), 4 maride (eau).
+- Deux séries de sorts rejoignent ta liste d’occultiste, à choisir quand tu apprends un sort : ceux communs à tous les génies et ceux de la nature du tien.
+- Tous les génies : niveau 1 Détection du mal et du bien ; niveau 2 Force fantasmagorique ; niveau 3 Création de nourriture et d’eau ; niveau 4 Assassin imaginaire ; niveau 5 Création ; niveau 9 Souhait.
+- Dao : niveau 1 Sanctuaire ; niveau 2 Croissance d’épines ; niveau 3 Fusion dans la pierre ; niveau 4 Façonnage de la pierre ; niveau 5 Mur de pierre.
+- Djinn : niveau 1 Vague tonnante ; niveau 2 Bourrasque ; niveau 3 Mur de vent ; niveau 4 Invisibilité supérieure ; niveau 5 Apparence trompeuse.
+- Éfrit : niveau 1 Mains brûlantes ; niveau 2 Rayon ardent ; niveau 3 Boule de feu ; niveau 4 Bouclier de feu ; niveau 5 Colonne de flamme.
+- Maride : niveau 1 Nappe de brouillard ; niveau 2 Flou ; niveau 3 Tempête de neige ; niveau 4 Contrôle de l’eau ; niveau 5 Cône de froid.`,en:`- Your patron is a noble genie. Choose its nature or roll 1d4: 1 dao (earth), 2 djinni (air), 3 efreeti (fire), 4 marid (water).
+- Two sets of spells join your warlock list, to pick from when you learn a spell: those shared by all genies and those of your genie’s nature.
+- All genies: 1st level Detect Evil and Good; 2nd level Phantasmal Force; 3rd level Create Food and Water; 4th level Phantasmal Killer; 5th level Creation; 9th level Wish.
+- Dao: 1st level Sanctuary; 2nd level Spike Growth; 3rd level Meld into Stone; 4th level Stone Shape; 5th level Wall of Stone.
+- Djinni: 1st level Thunderwave; 2nd level Gust of Wind; 3rd level Wind Wall; 4th level Greater Invisibility; 5th level Seeming.
+- Efreeti: 1st level Burning Hands; 2nd level Scorching Ray; 3rd level Fireball; 4th level Fire Shield; 5th level Flame Strike.
+- Marid: 1st level Fog Cloud; 2nd level Blur; 3rd level Sleet Storm; 4th level Control Water; 5th level Cone of Cold.`},"genie's vessel":{fr:`- Tu reçois un catalyseur magique, un objet de taille Très petite qui te sert de focaliseur pour tes sorts d’occultiste. Choisis-le ou lance 1d6 : 1 lampe à huile, 2 urne, 3 bague à compartiment, 4 bouteille bouchée, 5 statuette creuse, 6 lanterne ornée. Ses deux pouvoirs demandent que tu le touches.
+- Repos en bouteille : par une action, tu disparais dans le catalyseur, qui reste là où tu étais. L’intérieur est un espace extradimensionnel cylindrique de 6 m de rayon et 6 m de haut, à l’image de l’objet, avec coussins, tables basses et température agréable. Tu entends ce qui se passe autour de l’objet comme si tu étais à sa place.
+- Tu peux y rester un nombre d’heures égal à deux fois ton bonus de maîtrise. Tu en sors plus tôt par une action bonus, si tu meurs ou si le catalyseur est détruit, et tu arrives dans l’espace libre le plus proche. Tu ne peux y entrer qu’une fois par repos long.
+- Les objets que tu y laisses y restent jusqu’à ce qu’on les sorte. Si le catalyseur est détruit, ils réapparaissent intacts dans les espaces libres les plus proches.
+- Courroux du génie : une fois à chacun de tes tours, quand un de tes jets d’attaque touche, tu peux ajouter des dégâts égaux à ton bonus de maîtrise. Leur type dépend de ton protecteur : contondants (dao), tonnerre (djinn), feu (éfrit), froid (maride).
+- Le catalyseur a une CA égale au DD de tes sorts et des PV égaux à ton niveau d’occultiste + ton bonus de maîtrise. Il est immunisé aux dégâts de poison et psychiques.
+- S’il est perdu ou détruit, une cérémonie de 1 heure, possible pendant un repos court ou long, t’en procure un autre ; l’ancien est détruit s’il existe encore. Il disparaît si tu meurs.`,en:`- You receive a magical vessel, a Tiny object that works as a spellcasting focus for your warlock spells. Choose it or roll 1d6: 1 oil lamp, 2 urn, 3 ring with a compartment, 4 stoppered bottle, 5 hollow statuette, 6 ornate lantern. Its two powers require you to be touching it.
+- Bottled Respite: as an action, you disappear into the vessel, which stays where you were. Inside is a cylindrical extradimensional space, 20 feet in radius and 20 feet high, that looks like the object, with cushions, low tables and a pleasant temperature. You hear what goes on around the object as though you stood in its place.
+- You can stay there for a number of hours equal to two times your proficiency bonus. You come out sooner with a bonus action, on your death or if the vessel is destroyed, and arrive in the closest empty space. You can go in only once per long rest.
+- Objects you leave there stay until someone takes them out. If the vessel is destroyed, they reappear undamaged in the closest empty spaces.
+- Genie’s Wrath: once on each of your turns, when one of your attack rolls hits, you can add damage equal to your proficiency bonus. Its type depends on your patron: bludgeoning (dao), thunder (djinni), fire (efreeti), cold (marid).
+- The vessel has an AC equal to your spell save DC, and hit points equal to your warlock level + your proficiency bonus. Poison and psychic damage do nothing to it.
+- If it is lost or destroyed, a 1-hour ceremony, possible during a short or long rest, gets you another; the old one is destroyed if it is still around. It vanishes if you die.`},"elemental gift":{fr:`- Tu as la résistance à un type de dégâts selon ton protecteur : contondants (dao), tonnerre (djinn), feu (éfrit), froid (maride).
+- Par une action bonus, tu obtiens pendant 10 minutes une vitesse de vol de 9 m, avec vol stationnaire. Utilisations : ton bonus de maîtrise, toutes rendues par un repos long.`,en:`- You’re resistant to one damage type based on your patron: bludgeoning (dao), thunder (djinni), fire (efreeti), cold (marid).
+- As a bonus action, you get a 30-foot flying speed with hover for 10 minutes. Uses: your proficiency bonus, all restored by a long rest.`},"sanctuary vessel":{fr:`- Quand tu entres dans ton catalyseur avec Repos en bouteille, tu peux emmener jusqu’à cinq créatures consentantes que tu vois à 9 m de toi ou moins.
+- Par une action bonus, tu fais sortir autant de créatures que tu veux. Tout le monde est expulsé si tu sors, si tu meurs ou si le catalyseur est détruit.
+- Quiconque passe au moins 10 minutes à l’intérieur, toi compris, gagne les bienfaits d’un repos court. Ceux qui dépensent des dés de vie pendant ce repos peuvent ajouter ton bonus de maîtrise aux PV récupérés.`,en:`- When you go into your vessel with Bottled Respite, you can bring up to five willing creatures you see no more than 30 feet away.
+- As a bonus action, you send out as many creatures as you like. Your exit, your death or the destruction of the vessel throws everybody out.
+- Whoever spends at least 10 minutes inside, you included, gets the benefits of a short rest. Those who spend Hit Dice during that rest can add your proficiency bonus to the hit points regained.`},"limited wish":{fr:`- Par une action, tu dis ton souhait à ton catalyseur et tu demandes l’effet d’un sort, de n’importe quelle classe, de niveau 6 ou moins et dont le temps d’incantation est de 1 action.
+- Le sort prend effet dans cette même action, sans que tu aies à remplir ses conditions, composantes coûteuses comprises.
+- Pour recommencer, tu dois d’abord finir 1d4 repos longs.`,en:`- As an action, you tell your vessel what you wish for and ask for the effect of one spell, from any class, of level 6 at most and cast with 1 action.
+- The spell happens within that same action, and you’re spared its requirements, costly components included.
+- To do it again, you must first finish 1d4 long rests.`}}},"grand-ancien":{page:115,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent ta liste de sorts d’occultiste : tu peux les choisir quand tu apprends un sort. Tu ne les connais pas d’office.
+- Niveau 1 : murmures dissonants, fou rire de Tasha.
+- Niveau 2 : détection des pensées, force fantasmagorique.
+- Niveau 3 : clairvoyance, envoi de message.
+- Niveau 4 : dominer une bête, tentacules noirs d’Evard.
+- Niveau 5 : dominer un humanoïde, télékinésie.`,en:`- These spells join your warlock spell list: you can pick them when you learn a spell. You do not know them automatically.
+- 1st level: dissonant whispers, Tasha’s hideous laughter.
+- 2nd level: detect thoughts, phantasmal force.
+- 3rd level: clairvoyance, sending.
+- 4th level: dominate beast, Evard’s black tentacles.
+- 5th level: dominate person, telekinesis.`},"awakened mind":{fr:`- Tu peux parler par télépathie à toute créature que tu vois à 9 m de toi au plus.
+- Pas besoin de langue commune : il suffit que la créature en comprenne une, n’importe laquelle.`,en:`- You can talk by telepathy to any creature that you see no more than 30 feet away.
+- No common language is needed: the creature just has to understand one, whichever it is.`},"entropic ward":{fr:`- Quand une créature fait un jet d’attaque contre toi, ta réaction lui donne un désavantage à ce jet.
+- Si l’attaque rate, tu as l’avantage à ton prochain jet d’attaque contre cette créature, s’il a lieu avant la fin de ton prochain tour.
+- Une utilisation par repos court ou long.`,en:`- When a creature rolls an attack against you, your reaction gives that roll disadvantage.
+- If the attack misses, your next attack roll against that creature has advantage, as long as you make it before your next turn is over.
+- One use per short or long rest.`},"thought shield":{fr:`- Personne ne peut lire tes pensées sans ton accord, ni par télépathie ni autrement.
+- Tu résistes aux dégâts psychiques. Une créature qui t’en inflige subit autant de dégâts que toi.`,en:`- Nobody can read your mind without your consent, by telepathy or any other way.
+- You resist psychic damage. A creature that deals some to you suffers as much damage as you do.`},"create thrall":{fr:`- Par une action, tu touches un humanoïde neutralisé : il est charmé par toi.
+- Trois choses y mettent fin : le sort lever une malédiction lancé sur lui, la suppression de son état charmé, ou une nouvelle utilisation de cette capacité.
+- Vous pouvez communiquer par télépathie tant que vous êtes sur le même plan d’existence.`,en:`- With an action, you touch an incapacitated humanoid: it is charmed by you.
+- Three things end this: the remove curse spell cast on it, the removal of its charmed condition, or a new use of this feature.
+- The two of you can communicate by telepathy for as long as you share the same plane of existence.`}}},magelame:{page:57,feats:{"expanded spell list":{fr:`- Ces sorts rejoignent pour toi la liste de l’occultiste ; tu peux les choisir quand tu apprends un sort.
+- Niveau 1 : frappe colérique, bouclier.
+- Niveau 2 : frappe lumineuse, flou.
+- Niveau 3 : clignotement, arme élémentaire.
+- Niveau 4 : frappe assommante, assassin imaginaire.
+- Niveau 5 : frappe du bannissement, cône de froid.`,en:`- These spells join the warlock list for you; you can pick them when you learn a spell.
+- Level 1: wrathful smite, shield.
+- Level 2: branding smite, blur.
+- Level 3: blink, elemental weapon.
+- Level 4: staggering smite, phantasmal killer.
+- Level 5: banishing smite, cone of cold.`},"hexblade's curse":{fr:`- Action bonus : tu maudis pendant 1 minute une créature que tu vois à 9 m ou moins de toi. L’effet cesse avant si elle meurt, si tu meurs ou si tu es neutralisé.
+- Tu ajoutes ton bonus de maîtrise à tes jets de dégâts contre elle.
+- Tes attaques contre elle sont des coups critiques sur 19 ou 20 au d20.
+- Si elle meurt, tu récupères ton niveau d’occultiste + ton modificateur de Charisme en PV (minimum 1).
+- Une utilisation par repos court ou long.`,en:`- Bonus action: for 1 minute, you curse a creature you can see within 30 feet of you. The effect stops sooner if it dies, if you die or if you are incapacitated.
+- You add your proficiency bonus to your damage rolls against it.
+- Your attacks against it are critical hits on a 19 or 20 on the d20.
+- If it dies, you recover hit points equal to your warlock level + your Charisma modifier (minimum 1).
+- One use per short or long rest.`},"hex warrior":{fr:`- Tu gagnes la maîtrise des armes de guerre, des boucliers et des armures intermédiaires.
+- À la fin de chaque repos long, tu peux toucher une arme que tu maîtrises, sans la propriété à deux mains. Jusqu’à la fin de ton repos long suivant, le Charisme peut remplacer la Force ou la Dextérité pour tes jets d’attaque et de dégâts avec elle.
+- Si tu prends plus tard Pacte de la lame, cela s’étend à toute arme de pacte que tu fais apparaître, de n’importe quel type.`,en:`- You gain proficiency with martial weapons, shields and medium armor.
+- At the end of each long rest, you can touch a weapon you are proficient with, without the two-handed property. Until the end of your following long rest, Charisma can replace Strength or Dexterity for your attack and damage rolls with it.
+- If you later take Pact of the Blade, this extends to any pact weapon you bring forth, of any type.`},"accursed specter":{fr:`- Quand tu tues un humanoïde, tu peux faire sortir de son cadavre un spectre à ton service (profil : spectre du Manuel des monstres).
+- Il apparaît avec la moitié de ton niveau d’occultiste en PV temporaires.
+- Lance l’initiative pour lui : il joue ses propres tours et suit tes ordres oraux. Il ajoute ton modificateur de Charisme à ses jets d’attaque (minimum +0).
+- Il disparaît à la fin de ton prochain repos long.
+- Une utilisation par repos long.`,en:`- When you kill a humanoid, you can make a specter rise from its corpse to serve you (statistics: the Monster Manual’s specter).
+- It appears with temporary hit points equal to half your warlock level.
+- Roll initiative for it: it plays its own turns and follows your spoken orders. It adds your Charisma modifier to its attack rolls (minimum +0).
+- It vanishes at the end of your next long rest.
+- One use per long rest.`},"armor of hexes":{fr:"- Réaction, quand la cible de ta Malédiction du magelame te touche avec un jet d’attaque : lance un d6. Avec un résultat de 4 ou plus, tu es épargné : l’attaque te rate, peu importe son propre résultat.",en:"- Reaction, when the target of your Hexblade’s Curse hits you with an attack roll: roll a d6. With a result of 4 or higher, you are spared: the attack misses you, whatever its own result."},"master of hexes":{fr:`- À la mort de la cible de ta Malédiction du magelame, tu peux passer la malédiction à une autre créature que tu vois à 9 m ou moins de toi, sauf si tu es neutralisé.
+- Si tu le fais, la mort de la première cible ne te rend pas de PV.`,en:`- When the target of your Hexblade’s Curse dies, you can pass the curse to another creature that you see within 30 feet of you, unless you are incapacitated.
+- If you do, the first target’s death doesn’t give you back any hit points.`}}},undead:{feats:{"expanded spell list":{fr:`- Ces sorts s’ajoutent à la liste des sorts d’occultiste : tu peux les choisir quand tu apprends un sort, mais ils ne sont pas connus d’office.
+- Niveau de sort 1 : fléau, simulacre de vie.
+- Niveau de sort 2 : cécité/surdité, force fantasmagorique.
+- Niveau de sort 3 : communication avec les morts, monture fantôme.
+- Niveau de sort 4 : invisibilité supérieure, protection contre la mort.
+- Niveau de sort 5 : coquille antivie, nuage mortel.`,en:`- These spells join the warlock spell list: you can choose them when you learn a spell, but you don’t know them automatically.
+- Spell level 1: bane, false life.
+- Spell level 2: blindness/deafness, phantasmal force.
+- Spell level 3: phantom steed, speak with dead.
+- Spell level 4: death ward, greater invisibility.
+- Spell level 5: antilife shell, cloudkill.`},"form of dread":{fr:`- Par une action bonus, tu prends pendant 1 minute une apparence qui rappelle ton protecteur.
+- À la transformation, tu gagnes 1d10 + ton niveau d’occultiste PV temporaires. Tant qu’elle dure, tu ne peux pas être effrayé.
+- Une fois à chacun de tes tours, quand tu touches une créature avec un jet d’attaque, tu peux l’obliger à faire un jet de sauvegarde de Sagesse contre le DD de tes sorts ; en cas d’échec, elle est effrayée par toi jusqu’à la fin de ton prochain tour.
+- Autant de transformations que ton bonus de maîtrise par repos long.`,en:`- As a bonus action, you take on for 1 minute an appearance that recalls your patron.
+- On transforming, you gain 1d10 + your warlock level temporary hit points. While it lasts, you can’t be frightened.
+- Once on each of your turns, when an attack roll of yours hits a creature, you can make it roll a Wisdom save against your spell save DC; on a failure, it is frightened of you up to the end of your next turn.
+- You can transform as many times as your proficiency bonus per long rest.`},"grave touched":{fr:`- Tu n’as plus besoin de manger, de boire ni de respirer.
+- Une fois à chacun de tes tours, quand tu touches une créature avec un jet d’attaque et que tu lances les dégâts, tu peux les changer en dégâts nécrotiques.
+- Sous ta Forme d’effroi, tu lances en plus un dé de dégâts supplémentaire pour ces dégâts nécrotiques.`,en:`- You no longer need to eat, drink or breathe.
+- Once on each of your turns, when an attack roll of yours hits a creature and you roll the damage, you can turn it into necrotic damage.
+- In your Form of Dread, you also roll one extra damage die for that necrotic damage.`},"necrotic husk":{fr:`- Tu résistes aux dégâts nécrotiques. Sous ta Forme d’effroi, tu y es immunisé.
+- Quand tu devrais tomber à 0 PV, tu peux par ta réaction rester à 1 PV et exploser d’énergie : chaque créature de ton choix à 9 m ou moins subit 2d10 + ton niveau d’occultiste dégâts nécrotiques, sans jet de sauvegarde. Tu gagnes ensuite 1 niveau d’épuisement.
+- Cette réaction ne revient qu’après 1d4 repos longs.`,en:`- You resist necrotic damage. In your Form of Dread, you are immune to it.
+- When you would fall to 0 hit points, you can use your reaction to stay at 1 hit point and burst with energy: each creature you choose up to 30 feet away takes 2d10 + your warlock level necrotic damage, with no saving throw. You then gain 1 level of exhaustion.
+- This reaction only comes back after 1d4 long rests.`},"spirit projection":{fr:`- Par une action, ton esprit quitte ton corps, qui reste inconscient et comme figé dans le temps. Durée : 1 heure au plus, avec ta concentration, comme pour un sort. Une fois par repos long.
+- L’esprit a la même apparence et le même profil que toi, mais pas tes possessions. Tout dégât ou effet subi par l’un touche aussi l’autre.
+- L’esprit et le corps résistent aux dégâts contondants, perforants et tranchants.
+- Tes sorts d’invocation et de nécromancie se passent de composantes verbales, somatiques et matérielles, sauf celles qui ont un prix.
+- Tu as une vitesse de vol égale à ta vitesse à pied, avec vol stationnaire. Tu traverses créatures et objets comme un terrain difficile ; finir ton tour dedans t’inflige 1d10 dégâts de force.
+- Sous ta Forme d’effroi, une fois à chacun de tes tours, infliger des dégâts nécrotiques à une créature te rend la moitié de ces dégâts en PV.
+- À la fin, ton esprit rejoint ton corps, ou ton corps est téléporté là où se trouve ton esprit, à ton choix.`,en:`- As an action, your spirit leaves your body, which stays unconscious and seemingly frozen in time. Duration: 1 hour at most, with your concentration, as for a spell. Once per long rest.
+- The spirit has your look and your statistics, but not your possessions. Any damage or effect suffered by one also reaches the other.
+- Spirit and body resist bludgeoning, piercing and slashing damage.
+- Your conjuration and necromancy spells need no verbal, somatic or material components, except those with a price.
+- You have a flying speed equal to your walking speed, and you can hover. You pass through creatures and objects as if they were difficult terrain; finishing your turn inside one deals you 1d10 force damage.
+- In your Form of Dread, once on each of your turns, dealing necrotic damage to a creature restores half that damage to you as hit points.
+- At the end, your spirit rejoins your body, or your body is teleported to where your spirit is, as you choose.`}}},undying:{feats:{"expanded spell list":{fr:`- Ces sorts s’ajoutent à la liste des sorts d’occultiste : tu peux les choisir quand tu apprends un sort, mais ils ne sont pas connus d’office.
+- Niveau de sort 1 : rayon empoisonné, simulacre de vie.
+- Niveau de sort 2 : cécité/surdité, silence.
+- Niveau de sort 3 : communication avec les morts, feindre la mort.
+- Niveau de sort 4 : aura de vie, protection contre la mort.
+- Niveau de sort 5 : contagion, légende.`,en:`- These spells join the warlock spell list: you can choose them when you learn a spell, but you don’t know them automatically.
+- Spell level 1: false life, ray of sickness.
+- Spell level 2: blindness/deafness, silence.
+- Spell level 3: feign death, speak with dead.
+- Spell level 4: aura of life, death ward.
+- Spell level 5: contagion, legend lore.`},"among the dead":{fr:`- Tu apprends le tour de magie épargner les mourants, qui est pour toi un tour de magie d’occultiste.
+- Tu as l’avantage aux jets de sauvegarde contre les maladies.
+- Un mort-vivant qui te vise directement avec une attaque ou un sort néfaste fait un jet de sauvegarde de Sagesse contre le DD de tes sorts. Un effet de zone qui t’englobe n’est pas concerné.
+- Échec : il doit choisir une autre cible ou renoncer, quitte à perdre son attaque ou son sort.
+- S’il réussit, ou si tu l’attaques ou le vises avec un sort néfaste, il est immunisé à cette protection pendant 24 heures.`,en:`- You learn the spare the dying cantrip, which is a warlock cantrip for you.
+- You have advantage on saving throws against diseases.
+- An undead that targets you directly with an attack or a harmful spell rolls a Wisdom save against your spell save DC. An area effect that includes you isn’t concerned.
+- Failure: it must pick another target or give up, even if that wastes its attack or spell.
+- If it succeeds, or if you attack it or target it with a harmful spell, it is immune to this protection for 24 hours.`},"defy death":{fr:`- Quand tu réussis un jet de sauvegarde contre la mort, ou que tu stabilises une créature avec épargner les mourants, tu récupères 1d8 + ton modificateur de Constitution PV (au moins 1).
+- Une fois par repos long.`,en:`- When you succeed on a death saving throw, or stabilize a creature with spare the dying, you regain 1d8 + your Constitution modifier hit points (at least 1).
+- Once per long rest.`},"undying nature":{fr:`- Tu peux retenir ton souffle indéfiniment, et tu te passes de nourriture, d’eau et de sommeil.
+- Le repos reste nécessaire pour réduire ton épuisement, et tes repos courts et longs gardent tous leurs bénéfices.
+- Tu ne vieillis que d’un an tous les 10 ans, et aucune magie ne peut te faire vieillir.`,en:`- You can hold your breath indefinitely, and you do without food, water and sleep.
+- Rest is still required to reduce your exhaustion, and your short and long rests keep all their benefits.
+- You age only one year every 10 years, and no magic can age you.`},"indestructible life":{fr:`- Par une action bonus, tu récupères 1d8 + ton niveau d’occultiste PV.
+- Si tu remets en place à ce moment-là une partie de ton corps qui a été tranchée, elle se rattache.
+- Une fois par repos court ou long.`,en:`- As a bonus action, you regain 1d8 + your warlock level hit points.
+- If at that moment you put a severed part of your body back in place, it reattaches.
+- Once per short or long rest.`}}}}},m={artificier:e,barbare:t,barde:n,clerc:a,druide:o,ensorceleur:s,guerrier:i,magicien:r,moine:u,paladin:l,rodeur:d,roublard:c,sorcier:p};export{e as artificier,t as barbare,n as barde,a as clerc,m as default,o as druide,s as ensorceleur,i as guerrier,r as magicien,u as moine,l as paladin,d as rodeur,c as roublard,p as sorcier};
